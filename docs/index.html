@@ -299,7 +299,7 @@ function applyFilters() {
     return re.test(norm(x.nom)) || re.test(norm(x.accroche));
   });
   if (qRaw && (mode === "rime" || mode === "assonance")) {
-    filtered.sort((a, b) => phonScore(b.nom, qRaw, mode) - phonScore(a.nom, qRaw, mode) || a.nom.localeCompare(b.nom, "fr"));
+    filtered.sort((a, b) => phonScore(b.nom, qRaw, mode) - phonScore(a.nom, qRaw, mode) || ((b.nom || "").toLowerCase().endsWith(qRaw.toLowerCase().slice(-2)) ? 1 : 0) - ((a.nom || "").toLowerCase().endsWith(qRaw.toLowerCase().slice(-2)) ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"));
   }
   countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
   renderBatch(true);
