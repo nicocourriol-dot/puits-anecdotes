@@ -1,5 +1,5 @@
-const CACHE = "puits-anecdotes-v16";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
+const CACHE = "puits-anecdotes-v17";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./rimes.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
