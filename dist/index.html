@@ -129,8 +129,8 @@
     <div class="row">
       <button class="type-btn active" data-type="">Tous</button>
       <button class="type-btn" data-type="REEL">Réel</button>
-      <button class="type-btn" data-type="FICTION">Fiction</button>
       <button class="type-btn" data-type="MYTHES">Mythes</button>
+      <button class="type-btn" data-type="FICTION">Fiction</button>
       <button class="type-btn" data-type="RIME">Rimes</button>
       <select id="src"><option value="">Toutes les sources</option></select>
       <button class="btn-random" id="rand">Hasard</button>
@@ -276,7 +276,7 @@ async function ensureRimesPool() {
   if (RIMES_POOL) return RIMES_POOL;
   const r = await fetch("./rimes.json");
   const arr = await r.json();
-  RIMES_POOL = arr.map(x => ({ nom: x.n, phon: x.p || "", type: "RIME", source: x.c ? "Dico (" + x.c + ")" : "Dico Rimes", accroche: x.p ? "/" + x.p + "/" : "Entrée dictionnaire" }));
+  RIMES_POOL = arr.map(x => ({ nom: x.n || "", phon: x.p || "", type: "RIME", source: x.s || "Dico Rimes", accroche: x.a || (x.p ? "/" + x.p + "/" : "Entrée dictionnaire") }));
   return RIMES_POOL;
 }
 
@@ -337,7 +337,8 @@ function matchExactWord(text,q){const k=normWord(q).trim();if(!k)return true;con
 function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)return text;const esc=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return String(text).replace(new RegExp(`(^|[^a-z0-9])(${esc})(?=$|[^a-z0-9])`,"gi"),(m,pre,w)=>`${pre}<mark>${w}</mark>`);}
 
 </script>
-<script>(function () {
+<script>
+(function () {
   const SILO_URLS = { REEL: "./reel.json", MYTHES: "./mythes.json", FICTION: "./fiction.json" };
   const SILO_CACHE = {};
   async function loadSiloFile(type) {
@@ -357,28 +358,39 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
     window.applyFilters = async function () {
       const active = document.querySelector(".type-btn.active");
       const t = active ? (active.dataset.type || "") : "";
-      if (t === "RIME" && typeof ensureRimesPool === "function") {
-        const pool = await ensureRimesPool();
-        const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
-        window.filtered = q ? pool.filter(x => (x.nom + " " + x.accroche).toLowerCase().includes(q)) : pool.slice();
-        if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-        if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
-        return;
+      if (t !== "RIME" && !SILO_URLS[t]) return origApply();
+
+      const pool = t === "RIME" && typeof ensureRimesPool === "function"
+        ? await ensureRimesPool()
+        : await loadSiloFile(t);
+      const qRaw = (document.getElementById("q")?.value || "").trim();
+      const q = qRaw.toLowerCase();
+      const mode = document.getElementById("searchMode")?.value || "mot";
+      const src = document.getElementById("src")?.value || "";
+
+      let res = pool.filter(x => {
+        if (src && x.source !== src) return false;
+        if (!qRaw) return true;
+        if (mode === "mot" || mode === "dico_rime") {
+          return (x.nom + " " + x.accroche).toLowerCase().includes(q);
+        }
+        if (typeof phonScore === "function") return phonScore(x.nom, qRaw, mode) > 0;
+        return (x.nom + " " + x.accroche).toLowerCase().includes(q);
+      });
+
+      if (qRaw && (mode === "rime" || mode === "assonance") && typeof phonScore === "function") {
+        res.sort((a, b) => phonScore(b.nom, qRaw, mode) - phonScore(a.nom, qRaw, mode) || a.nom.localeCompare(b.nom, "fr"));
       }
-      if (SILO_URLS[t]) {
-        const pool = await loadSiloFile(t);
-        const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
-        const src = document.getElementById("src")?.value || "";
-        window.filtered = pool.filter(x => (!q || (x.nom + " " + x.accroche).toLowerCase().includes(q)) && (!src || x.source === src));
-        if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-        if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
-        return;
-      }
-      return origApply();
+      if (typeof filtered !== "undefined") filtered = res;
+      window.filtered = res;
+      if (typeof countEl !== "undefined") countEl.textContent = res.length + " fiche" + (res.length > 1 ? "s" : "");
+      if (typeof renderBatch === "function") renderBatch(true);
     };
     document.querySelectorAll(".type-btn").forEach(btn => {
       btn.addEventListener("click", () => { setTimeout(() => window.applyFilters(), 0); });
     });
   }
-})();</script>\n</body>
+})();
+</script>
+</body>
 </html>
