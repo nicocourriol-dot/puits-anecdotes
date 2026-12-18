@@ -41,7 +41,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v1-v3";
+sw_js = """const CACHE = "puits-anecdotes-v1-v5";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -202,6 +202,7 @@ html = r"""<!DOCTYPE html>
 
   <div class="controls">
     <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
+    <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="rime">Mode : Rime (sur le nom)</option><option value="mot">Mode : Mot entier (nom + accroche)</option></select>
     <div class="row">
       <button class="type-btn active" data-type="">Tous</button>
       <button class="type-btn" data-type="REEL">Réel</button>
@@ -248,6 +249,10 @@ function highlight(text, q) {
   const re = new RegExp("(^|[^a-z0-9])(" + escK + ")(?=$|[^a-z0-9])", "gi");
   return safe.replace(re, (m, pre, w) => pre + "<mark>" + w + "</mark>");
 }
+
+
+const modeEl = document.getElementById("searchMode");
+if (modeEl) modeEl.addEventListener("change", () => renderBatch(true));
 
 function renderBatch(reset = false) {
   if (reset) { resEl.innerHTML = ""; shown = 0; }
