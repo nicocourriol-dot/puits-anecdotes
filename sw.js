@@ -1,4 +1,4 @@
-const CACHE = "puits-anecdotes-v11";
+const CACHE = "puits-anecdotes-v12";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

@@ -41,7 +41,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v11";
+sw_js = """const CACHE = "puits-anecdotes-v12";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -295,12 +295,14 @@ function rimeKey(t) {
     .replace(/[^a-z0-9\s-]/g, " ")
     .trim();
   const last = (clean.split(/[\s-]+/).filter(Boolean).pop() || "");
-  if (last.length < 2) return "";
-  let w = last.replace(/(es|s|x|t|d|p|z)$/i, "");
-  w = w.replace(/aire$/i, "er").replace(/ere$/i, "er").replace(/e$/i, "");
+  if (!last) return "";
+  let w = last.replace(/(es|s|x|z)$/i, "");
+  w = w.replace(/aire$/i, "er").replace(/ere$/i, "er");
   const m = w.match(/([aeiouy]+[^aeiouy]*)$/);
-  const tail = m ? m[1] : w;
-  return tail.length >= 2 ? tail : "";
+  let tail = m ? m[1] : w;
+  if (tail.endsWith("e") && tail.length > 2) tail = tail.slice(0, -1);
+  if (tail.length < 2) return last.slice(-2);
+  return tail;
 }
 
 function rimeScore(nom, qRaw) {
