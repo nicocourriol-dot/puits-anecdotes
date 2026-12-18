@@ -363,7 +363,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
         const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
         window.filtered = q ? pool.filter(x => (x.nom + " " + x.accroche).toLowerCase().includes(q)) : pool.slice();
         if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-        if (typeof renderBatch === "function") renderBatch(true);
+        if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
         return;
       }
       if (SILO_URLS[t]) {
@@ -372,7 +372,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
         const src = document.getElementById("src")?.value || "";
         window.filtered = pool.filter(x => (!q || (x.nom + " " + x.accroche).toLowerCase().includes(q)) && (!src || x.source === src));
         if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-        if (typeof renderBatch === "function") renderBatch(true);
+        if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
         return;
       }
       return origApply();
