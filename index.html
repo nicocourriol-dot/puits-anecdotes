@@ -236,7 +236,7 @@ applyFilters();
 
 function normWord(t){return (t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
 function matchExactWord(text,q){const k=normWord(q).trim();if(!k)return true;const esc=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp(`(^|[^a-z0-9])${esc}(?=$|[^a-z0-9])`,"i").test(normWord(text));}
-function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)return text;const esc=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return String(text).replace(new RegExp(`(^|[^a-z0-9])(${esc})(?=$|[^a-z0-9])`,"gi"),(m,pre,w)=>`${pre}<mark>${w}</mark>`);}
+function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)return text;const esc=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return String(text).replace(new RegExp('(^|[^\\p{L}\\p{N}])(' + `(^|[^a-z0-9])(${esc})(?=$|[^a-z0-9])` + ')(?=$|[^\\p{L}\\p{N}])','giu'),(m,pre,w)=>`${pre}<mark>${w}</mark>`);}
 
 </script>
 </body>
