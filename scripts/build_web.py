@@ -32,6 +32,13 @@ if lex_path.exists():
     elif isinstance(payload, dict) and "items" in payload:
         payload["items"].extend(lex_items)
 
+
+_stop = {"assassinat", "meurtre", "vol", "mort", "chapitre", "annexe", "glossaire"}
+if isinstance(payload, list):
+    payload = [x for x in payload if not (isinstance(x, dict) and str(x.get("nom", "")).strip().lower() in _stop)]
+elif isinstance(payload, dict) and isinstance(payload.get("items"), list):
+    payload["items"] = [x for x in payload["items"] if not (isinstance(x, dict) and str(x.get("nom", "")).strip().lower() in _stop)]
+
 json_str = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
 manifest = {
