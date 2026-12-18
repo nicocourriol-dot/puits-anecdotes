@@ -329,7 +329,7 @@ function frRhymeMatch(nom, qRaw, mode) {
     const vq = (q.match(/[aeiouy]+/g) || []).pop() || "";
     return Boolean(vw && vq && vw === vq);
   }
-  if (kq.length >= 2 && kw === kq) return true;
+  if (kq.length >= 1 && kw === kq) return true;
   if (q.length >= 4 && w.slice(-3) === q.slice(-3) && ph >= 2) return true;
   return ph >= 4;
 }
@@ -501,9 +501,9 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
           if (!nom || /[\s-]/.test(nom)) return false;
           const wTok = (typeof frLastToken === "function" ? frLastToken(nom) : nom.toLowerCase());
           if (!wTok || wTok === qTok) return false;
+          if (typeof frRhymeMatch === "function" && frRhymeMatch(nom, qRaw, mode)) return true;
           const wKey = (typeof frRhymeKey === "function" ? frRhymeKey(nom) : "");
-          if (qKey && wKey) return wKey === qKey;
-          return typeof frRhymeMatch === "function" ? frRhymeMatch(nom, qRaw, mode) : false;
+          return Boolean(qKey && wKey && wKey === qKey);
         });
       }
       if (typeof filtered !== "undefined") filtered = res;
