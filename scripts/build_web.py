@@ -52,7 +52,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v14";
+sw_js = """const CACHE = "puits-anecdotes-v15";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -317,7 +317,7 @@ function rimeKey(t) {
   return tail;
 }
 
-function rimeScore(nom, qRaw) {
+function phonScore(nom, qRaw, mode) {
   const norm = (t) => (t || "")
     .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
     .normalize("NFD")
@@ -329,12 +329,14 @@ function rimeScore(nom, qRaw) {
   const lastQ = (norm(qRaw).split(/[\s-]+/).filter(Boolean).pop() || "");
   if (!lastNom || !lastQ) return 0;
   let score = 0;
-  const maxLen = Math.min(lastNom.length, lastQ.length, 6);
+  const maxLen = Math.min(lastNom.length, lastQ.length, 8);
   for (let i = 1; i <= maxLen; i++) {
-    if (lastNom[lastNom.length - i] === lastQ[lastQ.length - i]) score += i * 10;
+    if (lastNom[lastNom.length - i] === lastQ[lastQ.length - i]) score += i * 25;
     else break;
   }
-  if (rimeKey(nom) === rimeKey(qRaw)) score += 25;
+  const keyFn = mode === "assonance" ? assonanceKey : rimeKey;
+  if (keyFn(nom) === keyFn(qRaw)) score += 40;
+  if (lastNom === lastQ) score += 200;
   return score;
 }
 
@@ -372,8 +374,8 @@ function applyFilters() {
     if (mode === "alliteration") { const lk = allitKey(qRaw); return Boolean(lk && allitKey(x.nom) === lk); }
     return re.test(norm(x.nom)) || re.test(norm(x.accroche));
   });
-  if (qRaw && mode === "rime") {
-    filtered.sort((a, b) => rimeScore(b.nom, qRaw) - rimeScore(a.nom, qRaw) || a.nom.localeCompare(b.nom, "fr"));
+  if (qRaw && (mode === "rime" || mode === "assonance")) {
+    filtered.sort((a, b) => phonScore(b.nom, qRaw, mode) - phonScore(a.nom, qRaw, mode) || a.nom.localeCompare(b.nom, "fr"));
   }
   countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
   renderBatch(true);
