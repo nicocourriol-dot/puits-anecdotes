@@ -41,7 +41,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v9";
+sw_js = """const CACHE = "puits-anecdotes-v10";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -296,9 +296,10 @@ function rimeKey(t) {
     .trim();
   const last = (clean.split(/[\s-]+/).filter(Boolean).pop() || "");
   if (last.length < 2) return "";
-  const m = last.match(/([aeiouy]+[^aeiouy]*)$/);
-  let tail = m ? m[1] : last;
-  tail = tail.replace(/(es|s|x|t|d|p|z)$/i, "");
+  let w = last.replace(/(es|s|x|t|d|p|z)$/i, "");
+  w = w.replace(/aire$/i, "er").replace(/ere$/i, "er").replace(/e$/i, "");
+  const m = w.match(/([aeiouy]+[^aeiouy]*)$/);
+  const tail = m ? m[1] : w;
   return tail.length >= 2 ? tail : "";
 }
 
