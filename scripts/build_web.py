@@ -369,7 +369,11 @@ async function ensureRimesPool() {
 }
 
 function cleanTitle(v) {
-  return String(v || "").replace(/^['"«»\s]+|['"«»\s]+$/g, "").trim();
+  return String(v || "")
+    .replace(/['"]{2,}/g, " ")
+    .replace(/^['"«»\s]+|['"«»\s]+$/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 function applyFilters() {
