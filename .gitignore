@@ -1,3 +1,8 @@
 data/*.bak
 __pycache__/
 *.pyc
+
+data/
+*.jsonl
+*.log
+__pycache__/
