@@ -231,109 +231,6 @@ function rimeKey(t) {
   return tail;
 }
 
-/* === FR_RHYME_ENGINE_V2 === */
-function frNormWord(s) {
-  return (s || "")
-    .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .trim();
-}
-function frLastToken(s) {
-  const parts = frNormWord(s).split(/[\s-]+/).filter(Boolean);
-  return parts.pop() || "";
-}
-function frRhymeKey(raw) {
-  let w = frLastToken(raw);
-  if (!w) return "";
-  w = w
-    .replace(/(aux|eaux)$/i, "o")
-    .replace(/(oux)$/i, "u")
-    .replace(/(eux)$/i, "oeur")
-    .replace(/(ies)$/i, "i")
-    .replace(/(es)$/i, (m, _1, off, str) => (off + m.length === str.length && str.length > 3 ? "" : "e"))
-    .replace(/[xz]$/i, "");
-  const rules = [
-    [/(tion|sion|xion|cion|ctio|ssio)$/i, "sion"],
-    [/(isme|ismes)$/i, "ism"],
-    [/(iste|istes)$/i, "ist"],
-    [/(ique|iques|oque|oques)$/i, "ik"],
-    [/(age|ages|ege|eges)$/i, "aj"],
-    [/(oir|oire|oires|oirs|oie|oies|oit|oits|ois|oi)$/i, "wa"],
-    [/(oin|oins|oing|oings)$/i, "oin"],
-    [/(ouin|ouins)$/i, "ouin"],
-    [/(ien|iens|yen|yens|ienne|iennes|ienn)$/i, "ien"],
-    [/(ion|ions|yon|yons)$/i, "ion"],
-    [/(euil|euille|euilles|ueil|ueille|ueilles)$/i, "oey"],
-    [/(ouil|ouille|ouilles)$/i, "uy"],
-    [/(eil|eille|eilles|ille|illes|il|ils)$/i, "ey"],
-    [/(ail|aille|ailles)$/i, "ay"],
-    [/(aire|aires|ere|eres|erre|erres|air|airs|er|ers|ez|ee|ees|et|ets|ai|aie|aies|ais|ait|aient)$/i, "e"],
-    [/(eau|eaux|aud|auds|aut|auts|ot|ots|os|au|aux|o)$/i, "o"],
-    [/(ain|ains|aim|aims|ein|eins|eint|eints|in|ins|im|ims|yn|yns|ym|yms|en|ens)$/i, "in"],
-    [/(an|ans|am|ams|en|ens|em|ems|ant|ants|ent|ents|aon|aons)$/i, "an"],
-    [/(on|ons|om|oms|ont|ond|onds)$/i, "on"],
-    [/(un|uns|um|ums)$/i, "un"],
-    [/(eur|eurs|eure|eures|euse|euses|eut|eux|oeur|oeurs)$/i, "oeur"],
-    [/(our|ours|oure|oures|ours|oor)$/i, "ur"],
-    [/(ar|ars|are|ares|ard|ards|art|arts|arr)$/i, "ar"],
-    [/(or|ors|ore|ores|ord|ords|ort|orts|orp|orps)$/i, "or"],
-    [/(ir|irs|ire|ires|yre|yres|yr)$/i, "ir"],
-    [/(ur|urs|ure|ures|ure|ur)$/i, "ur"],
-    [/(at|ats|as|ac|acs|aq|aqs|a)$/i, "a"],
-    [/(et|ette|ettes|ec|ecs|el|elle|elles|es|e)$/i, "e"],
-    [/(it|its|is|ic|ics|ie|ies|y|ys|i)$/i, "i"],
-    [/(ut|uts|us|uc|ucs|ue|ues|u)$/i, "u"],
-    [/(ou|ous|out|outs|oup|oups|oo)$/i, "u"],
-    [/(al|als|ale|ales|alle|alles)$/i, "al"],
-    [/(el|els|ele|eles|elle|elles)$/i, "el"],
-    [/(il|ils|ile|iles|ille|illes)$/i, "il"],
-    [/(ol|ols|ole|oles|olle|olles)$/i, "ol"],
-    [/(ul|uls|ule|ules|ulle|ulles)$/i, "ul"],
-    [/(am|ame|ames|amme|ammes)$/i, "am"],
-    [/(om|ome|omes|omme|ommes)$/i, "om"],
-    [/(um|ume|umes|umme|ummes)$/i, "um"],
-    [/(in|ine|ines|inne|innes)$/i, "in"],
-    [/(on|one|ones|onne|onnes)$/i, "on"],
-    [/(an|ane|anes|anne|annes)$/i, "an"],
-    [/(en|ene|enes|enne|ennes)$/i, "en"],
-    [/(ab|abs|ap|aps|af|afs|av|avs)$/i, "ab"],
-    [/(ob|obs|op|ops|of|ofs|ov|ovs)$/i, "ob"],
-    [/(ub|ubs|up|ups|uf|ufs|uv|uvs)$/i, "ub"],
-    [/(ad|ads|ade|ades|ate|ates)$/i, "ad"],
-    [/(od|ods|ode|odes|ote|otes)$/i, "od"],
-    [/(ud|uds|ude|udes|ute|utes)$/i, "ud"],
-    [/(ag|ags|ague|agues|ak|aks|ac|acs)$/i, "ag"],
-    [/(og|ogs|ogue|ogues|ok|oks|oc|ocs)$/i, "og"],
-    [/(ug|ugs|ugue|ugues|uk|uks|uc|ucs)$/i, "ug"]
-  ];
-  for (const [rx, rep] of rules) {
-    if (rx.test(w)) { w = w.replace(rx, rep); break; }
-  }
-  if (w.length >= 4) return w.slice(-4);
-  if (w.length >= 3) return w.slice(-3);
-  return w;
-}
-function frRhymeMatch(nom, qRaw, mode) {
-  const w = frLastToken(nom);
-  const q = frLastToken(qRaw);
-  if (!w || !q) return false;
-  if (/[\s-]/.test((nom || "").trim())) return false;
-  const kw = frRhymeKey(w);
-  const kq = frRhymeKey(q);
-  const ph = typeof phonScore === "function" ? phonScore(nom, qRaw, mode) : 0;
-  if (mode === "assonance") {
-    const vw = (w.match(/[aeiouy]+/g) || []).pop() || "";
-    const vq = (q.match(/[aeiouy]+/g) || []).pop() || "";
-    return Boolean(vw && vq && vw === vq);
-  }
-  if (kq.length >= 1 && kw === kq) return true;
-  if (q.length >= 4 && w.slice(-3) === q.slice(-3) && ph >= 2) return true;
-  return ph >= 4;
-}
-/* === /FR_RHYME_ENGINE_V2 === */
 function phonScore(nom, qRaw, mode) {
   const norm = (t) => (t || "")
     .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
@@ -405,7 +302,7 @@ function applyFilters() {
     filtered.sort((a, b) => phonScore(b.nom, qRaw, mode) - phonScore(a.nom, qRaw, mode) || ((b.nom || "").toLowerCase().endsWith(qRaw.toLowerCase().slice(-2)) ? 1 : 0) - ((a.nom || "").toLowerCase().endsWith(qRaw.toLowerCase().slice(-2)) ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"));
   }
   countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-        renderBatch(true);
+  renderBatch(true);
 }
 
 qEl.addEventListener("input", applyFilters);
@@ -482,7 +379,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
         const needle = norm(qRaw);
         /* ONLY_SINGLE_WORD_RIMES */ if (t === "RIME") {if (t === "RIME" && /[\s-]/.test((x.nom || "").trim())) return false;  if (/^rime/i.test(String(mode || "")) && x.nom.trim().includes(" ")) return false;
           const ph = typeof phonScore === "function" ? phonScore(x.nom, qRaw, mode) : 0;
-          const lastW = norm(x.nom).replace(/\([^)]*\)/g, '').trim().split(/[^a-z0-9]+/).filter(Boolean).pop() || ''; const lastQ = norm(qRaw).replace(/\([^)]*\)/g, '').trim().split(/[^a-z0-9]+/).filter(Boolean).pop() || ''; const tailMatch = lastQ.length >= 2 && (lastW.endsWith(lastQ.slice(-2)) || lastW.endsWith(lastQ.slice(-3))); return frRhymeMatch(x.nom, qRaw, mode);
+          const lastW = norm(x.nom).replace(/\([^)]*\)/g, '').trim().split(/[^a-z0-9]+/).filter(Boolean).pop() || ''; const lastQ = norm(qRaw).replace(/\([^)]*\)/g, '').trim().split(/[^a-z0-9]+/).filter(Boolean).pop() || ''; const tailMatch = lastQ.length >= 2 && (lastW.endsWith(lastQ.slice(-2)) || lastW.endsWith(lastQ.slice(-3))); return ph >= 3 && tailMatch;
         }
         if (typeof phonScore === "function") return phonScore(x.nom, qRaw, mode) >= 2;
         return hay.includes(needle);
@@ -493,41 +390,8 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
       }
       if (typeof filtered !== "undefined") filtered = res;
       window.filtered = res;
-      if (t === "RIME" && qRaw) {
-        const qTok = (typeof frLastToken === "function" ? frLastToken(qRaw) : qRaw.toLowerCase());
-        const qKey = (typeof frRhymeKey === "function" ? frRhymeKey(qRaw) : "");
-        const tail2 = qTok.slice(-2);
-        res = res.filter((x) => {
-          const nom = (x && x.nom ? String(x.nom) : "").trim();
-          if (!nom || /[\s-]/.test(nom)) return false;
-          const wTok = (typeof frLastToken === "function" ? frLastToken(nom) : nom.toLowerCase());
-          if (!wTok || wTok === qTok) return false;
-          const wKey = (typeof frRhymeKey === "function" ? frRhymeKey(nom) : "");
-          if (qKey && wKey && wKey === qKey) return true;
-          if (typeof frRhymeMatch === "function" && frRhymeMatch(nom, qRaw, mode)) return true;
-          return Boolean(tail2.length === 2 && wTok.endsWith(tail2));
-        });
-      }
-      if (typeof filtered !== "undefined") filtered = res;
-      window.filtered = res;
-      if (t === "RIME" && qRaw) {
-        const qTok = (typeof frLastToken === "function" ? frLastToken(qRaw) : qRaw.toLowerCase());
-        const qKey = (typeof frRhymeKey === "function" ? frRhymeKey(qRaw) : "");
-        res = res.filter((x) => {
-          const nom = (x && x.nom ? String(x.nom) : "").trim();
-          if (!nom || /[\s-]/.test(nom)) return false;
-          const wTok = (typeof frLastToken === "function" ? frLastToken(nom) : nom.toLowerCase());
-          if (!wTok || wTok === qTok) return false;
-          const wKey = (typeof frRhymeKey === "function" ? frRhymeKey(nom) : "");
-          if (qKey && wKey) return wKey === qKey;
-          return typeof frRhymeMatch === "function" ? frRhymeMatch(nom, qRaw, mode) : false;
-        });
-      }
-      if (typeof filtered !== "undefined") filtered = res;
-      window.filtered = res;
       if (typeof countEl !== "undefined") countEl.textContent = res.length + " fiche" + (res.length > 1 ? "s" : "");
-      if (typeof renderBatch === "function")  if (t === 'RIME' && qRaw) { const qk = typeof frRhymeKey === 'function' ? frRhymeKey(qRaw) : ''; res = res.filter(x => !/[\s-]/.test((x.nom||'').trim()) && typeof frRhymeMatch === 'function' && frRhymeMatch(x.nom, qRaw, mode) && (!qk || frRhymeKey(x.nom) === qk)); } } catch (e) { console.error(e); }
-      renderBatch(true);
+      if (typeof renderBatch === "function") renderBatch(true);
     };
     document.querySelectorAll(".type-btn").forEach(btn => {
       btn.addEventListener("click", () => { setTimeout(() => window.applyFilters(), 0); });
