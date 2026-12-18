@@ -41,7 +41,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v1-v5";
+sw_js = """const CACHE = "puits-anecdotes-v8";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -252,7 +252,7 @@ function highlight(text, q) {
 
 
 const modeEl = document.getElementById("searchMode");
-if (modeEl) modeEl.addEventListener("change", () => renderBatch(true));
+if (modeEl) modeEl.addEventListener("change", applyFilters);
 
 function renderBatch(reset = false) {
   if (reset) { resEl.innerHTML = ""; shown = 0; }
@@ -278,17 +278,35 @@ function renderBatch(reset = false) {
   moreEl.style.display = shown < filtered.length ? "block" : "none";
 }
 
+function rimeKey(t) {
+  const clean = (t || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .trim();
+  const last = (clean.split(/[\s-]+/).filter(Boolean).pop() || "");
+  if (!last) return "";
+  const m = last.match(/([aeiouy]+[^aeiouy]*)$/);
+  let tail = m ? m[1] : last;
+  tail = tail.replace(/(es|s|x|t|d|p|z)$/i, "");
+  return tail || last;
+}
+
 function applyFilters() {
-  const q = qEl.value.trim().toLowerCase();
-  const s = srcEl.value;
-  filtered = DATA.filter(x => {
+  const qRaw = qEl.value.trim();
+  const sVal = srcEl.value;
+  const mode = (modeEl && modeEl.value) || "rime";
+  const norm = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const rk = mode === "rime" ? rimeKey(qRaw) : "";
+  const k = norm(qRaw);
+  const re = k ? new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[^a-z0-9])", "i") : null;
+
+  filtered = DATA.filter((x) => {
     if (currentType && x.type !== currentType) return false;
-    if (s && x.source !== s) return false;
-    if (!q) return true;
-    const norm = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const k = norm(q).trim();
-    if (!k) return true;
-    const re = new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[^a-z0-9])", "i");
+    if (sVal && x.source !== sVal) return false;
+    if (!qRaw) return true;
+    if (mode === "rime") return Boolean(rk && rimeKey(x.nom) === rk);
     return re.test(norm(x.nom)) || re.test(norm(x.accroche));
   });
   countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
