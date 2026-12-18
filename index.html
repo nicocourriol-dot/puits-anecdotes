@@ -374,8 +374,15 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
         if (mode === "mot" || mode === "dico_rime") {
           return (x.nom + " " + x.accroche).toLowerCase().includes(q);
         }
+        const norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        const hay = norm(x.nom + " " + x.accroche);
+        const needle = norm(qRaw);
+        if (t === "RIME") {
+          const ph = typeof phonScore === "function" ? phonScore(x.nom, qRaw, mode) : 0;
+          return ph > 0 || hay.includes(needle);
+        }
         if (typeof phonScore === "function") return phonScore(x.nom, qRaw, mode) > 0;
-        return (x.nom + " " + x.accroche).toLowerCase().includes(q);
+        return hay.includes(needle);
       });
 
       if (qRaw && (mode === "rime" || mode === "assonance") && typeof phonScore === "function") {
