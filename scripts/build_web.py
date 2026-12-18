@@ -41,7 +41,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v1";
+sw_js = """const CACHE = "puits-anecdotes-v1-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -242,9 +242,11 @@ function esc(s) {
 
 function highlight(text, q) {
   const safe = esc(text);
-  if (!q) return safe;
-  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
-  return safe.replace(re, "<mark>$1</mark>");
+  const k = (q || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  if (!k) return safe;
+  const escK = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp("(^|[^a-z0-9])(" + escK + ")(?=$|[^a-z0-9])", "gi");
+  return safe.replace(re, (m, pre, w) => pre + "<mark>" + w + "</mark>");
 }
 
 function renderBatch(reset = false) {
@@ -278,7 +280,11 @@ function applyFilters() {
     if (currentType && x.type !== currentType) return false;
     if (s && x.source !== s) return false;
     if (!q) return true;
-    return x.nom.toLowerCase().includes(q) || x.accroche.toLowerCase().includes(q);
+    const norm = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const k = norm(q).trim();
+    if (!k) return true;
+    const re = new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[^a-z0-9])", "i");
+    return re.test(norm(x.nom)) || re.test(norm(x.accroche));
   });
   countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
   renderBatch(true);
