@@ -52,7 +52,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v15";
+sw_js = """const CACHE = "puits-anecdotes-v16";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -213,7 +213,7 @@ html = r"""<!DOCTYPE html>
 
   <div class="controls">
     <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
-    <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="rime">Mode : Rime (sur le nom)</option><option value="mot">Mode : Mot entier (nom + accroche)</option><option value="assonance">Mode : Assonance (voyelle + finale)</option><option value="alliteration">Mode : Allitération (attaque)</option></select>
+    <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="rime">Mode : Rime (sur le nom)</option><option value="mot">Mode : Mot entier (nom + accroche)</option><option value="assonance">Mode : Assonance (voyelle + finale)</option><option value="alliteration">Mode : Allitération (attaque)</option><option value="dico_rime">Mode : Dico Rimes (silo séparé)</option></select>
     <div class="row">
       <button class="type-btn active" data-type="">Tous</button>
       <button class="type-btn" data-type="REEL">Réel</button>
@@ -354,6 +354,16 @@ function allitKey(t) {
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const m = clean.match(/[a-z0-9]+/);
   return m ? m[0].slice(0, 2) : "";
+}
+
+
+let RIMES_POOL = null;
+async function ensureRimesPool() {
+  if (RIMES_POOL) return RIMES_POOL;
+  const r = await fetch("./rimes.json");
+  const arr = await r.json();
+  RIMES_POOL = arr.map(x => ({ nom: x.n, phon: x.p || "", type: "RIME", source: x.c ? "Dico (" + x.c + ")" : "Dico Rimes", accroche: x.p ? "/" + x.p + "/" : "Entrée dictionnaire" }));
+  return RIMES_POOL;
 }
 
 function applyFilters() {
