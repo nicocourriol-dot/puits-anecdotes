@@ -1,4 +1,4 @@
-const CACHE = "puits-1797630787";
+const CACHE = "puits-1797631175";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./rimes.json", "./mythes.json", "./fiction.json", "./reel.json"];
 
 self.addEventListener("install", (e) => {
