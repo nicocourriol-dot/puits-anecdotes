@@ -41,7 +41,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v12";
+sw_js = """const CACHE = "puits-anecdotes-v13";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -288,7 +288,8 @@ function renderBatch(reset = false) {
 }
 
 function rimeKey(t) {
-  const clean = (t || "")
+  const noParens = (t || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ");
+  const clean = noParens
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
@@ -306,7 +307,13 @@ function rimeKey(t) {
 }
 
 function rimeScore(nom, qRaw) {
-  const norm = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").trim();
+  const norm = (t) => (t || "")
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .trim();
   const lastNom = (norm(nom).split(/[\s-]+/).filter(Boolean).pop() || "");
   const lastQ = (norm(qRaw).split(/[\s-]+/).filter(Boolean).pop() || "");
   if (!lastNom || !lastQ) return 0;
