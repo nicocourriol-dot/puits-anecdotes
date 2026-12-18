@@ -1,0 +1,327 @@
+import json, os
+
+IDX = "data/puits_index.json"
+OUT_DIR = "dist"
+OUT_HTML = os.path.join(OUT_DIR, "index.html")
+OUT_MANIFEST = os.path.join(OUT_DIR, "manifest.webmanifest")
+OUT_SW = os.path.join(OUT_DIR, "sw.js")
+
+os.makedirs(OUT_DIR, exist_ok=True)
+
+with open(IDX, encoding="utf-8") as f:
+    data = json.load(f)
+
+payload = [
+    {
+        "nom": (x.get("nom") or "").strip(),
+        "accroche": (x.get("accroche") or "").strip(),
+        "type": (x.get("type") or "").strip(),
+        "source": (x.get("source") or "").strip(),
+    }
+    for x in data
+]
+
+json_str = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+
+manifest = {
+    "name": "Puits d'Anecdotes",
+    "short_name": "Anecdotes",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0d0d0f",
+    "theme_color": "#0d0d0f",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230d0d0f'/%3E%3Ctext x='96' y='124' font-size='96' text-anchor='middle' fill='%23a78bfa' font-family='sans-serif'%3EP%3C/text%3E%3C/svg%3E",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}
+
+sw_js = """const CACHE = "puits-anecdotes-v1";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(
+    caches.match(e.request).then((cached) =>
+      cached ||
+      fetch(e.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+          return res;
+        })
+        .catch(() => cached)
+    )
+  );
+});
+"""
+
+html = r"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anecdotes">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Puits d'Anecdotes</title>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --card: #16161a;
+    --border: #26262e;
+    --text: #e8e8ed;
+    --muted: #9494a3;
+    --accent: #a78bfa;
+    --reel: #34d399;
+    --fiction: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    padding: 16px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 1.25rem; letter-spacing: -0.02em; }
+  #count { font-size: 0.85rem; color: var(--muted); }
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 8px 0 12px;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+  }
+  input[type="search"] {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+  }
+  input[type="search"]:focus { border-color: var(--accent); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button, select {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  button.active {
+    background: var(--accent);
+    color: #0d0d0f;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  select { flex: 1; min-width: 150px; }
+  .btn-random {
+    margin-left: auto;
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  #results { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .title { font-weight: 700; font-size: 1.05rem; }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .badge.REEL { background: rgba(52,211,153,.15); color: var(--reel); }
+  .badge.FICTION { background: rgba(245,158,11,.15); color: var(--fiction); }
+  .source { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+  .accroche { font-size: 0.95rem; color: #d4d4dc; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  mark { background: rgba(167,139,250,.35); color: #fff; border-radius: 3px; padding: 0 2px; }
+  #more { width: 100%; margin-top: 16px; padding: 12px; display: none; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Puits d'Anecdotes</h1>
+    <span id="count"></span>
+  </header>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
+    <div class="row">
+      <button class="type-btn active" data-type="">Tous</button>
+      <button class="type-btn" data-type="REEL">Réel</button>
+      <button class="type-btn" data-type="FICTION">Fiction</button>
+      <select id="src"><option value="">Toutes les sources</option></select>
+      <button class="btn-random" id="rand">Hasard</button>
+    </div>
+  </div>
+
+  <div id="results"></div>
+  <button id="more">Afficher plus</button>
+
+<script>
+const DATA = __JSON_PAYLOAD__;
+const qEl = document.getElementById("q");
+const srcEl = document.getElementById("src");
+const resEl = document.getElementById("results");
+const countEl = document.getElementById("count");
+const moreEl = document.getElementById("more");
+const randEl = document.getElementById("rand");
+
+let currentType = "";
+let filtered = [];
+let shown = 0;
+const STEP = 30;
+
+const sources = [...new Set(DATA.map(x => x.source).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+sources.forEach(s => {
+  const opt = document.createElement("option");
+  opt.value = s;
+  opt.textContent = s.replace(/^Catégorie:/, "");
+  srcEl.appendChild(opt);
+});
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function highlight(text, q) {
+  const safe = esc(text);
+  if (!q) return safe;
+  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+  return safe.replace(re, "<mark>$1</mark>");
+}
+
+function renderBatch(reset = false) {
+  if (reset) { resEl.innerHTML = ""; shown = 0; }
+  const q = qEl.value.trim();
+  const slice = filtered.slice(shown, shown + STEP);
+  if (!slice.length && reset) {
+    resEl.innerHTML = '<div class="empty">Aucun résultat.</div>';
+  }
+  slice.forEach(x => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <div class="card-head">
+        <span class="title">${highlight(x.nom, q)}</span>
+        <span class="badge ${esc(x.type)}">${esc(x.type)}</span>
+      </div>
+      <div class="source">${esc(x.source.replace(/^Catégorie:/, ""))}</div>
+      <div class="accroche">${highlight(x.accroche, q)}</div>
+    `;
+    resEl.appendChild(div);
+  });
+  shown += slice.length;
+  moreEl.style.display = shown < filtered.length ? "block" : "none";
+}
+
+function applyFilters() {
+  const q = qEl.value.trim().toLowerCase();
+  const s = srcEl.value;
+  filtered = DATA.filter(x => {
+    if (currentType && x.type !== currentType) return false;
+    if (s && x.source !== s) return false;
+    if (!q) return true;
+    return x.nom.toLowerCase().includes(q) || x.accroche.toLowerCase().includes(q);
+  });
+  countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
+  renderBatch(true);
+}
+
+qEl.addEventListener("input", applyFilters);
+srcEl.addEventListener("change", applyFilters);
+moreEl.addEventListener("click", () => renderBatch(false));
+
+document.querySelectorAll(".type-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentType = btn.dataset.type;
+    applyFilters();
+  });
+});
+
+randEl.addEventListener("click", () => {
+  const pool = filtered.length ? filtered : DATA;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  filtered = [pick];
+  countEl.textContent = "Tirage au hasard";
+  renderBatch(true);
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+
+applyFilters();
+</script>
+</body>
+</html>
+"""
+
+html = html.replace("__JSON_PAYLOAD__", json_str)
+with open(OUT_HTML, "w", encoding="utf-8") as f:
+    f.write(html)
+with open(OUT_MANIFEST, "w", encoding="utf-8") as f:
+    json.dump(manifest, f, ensure_ascii=False, indent=2)
+with open(OUT_SW, "w", encoding="utf-8") as f:
+    f.write(sw_js)
+
+size_mb = os.path.getsize(OUT_HTML) / (1024 * 1024)
+print(f"OK : {len(payload)} fiches | index.html={size_mb:.2f} Mo + manifest + sw.js")
