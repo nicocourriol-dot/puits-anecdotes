@@ -41,7 +41,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v10";
+sw_js = """const CACHE = "puits-anecdotes-v11";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -303,6 +303,21 @@ function rimeKey(t) {
   return tail.length >= 2 ? tail : "";
 }
 
+function rimeScore(nom, qRaw) {
+  const norm = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").trim();
+  const lastNom = (norm(nom).split(/[\s-]+/).filter(Boolean).pop() || "");
+  const lastQ = (norm(qRaw).split(/[\s-]+/).filter(Boolean).pop() || "");
+  if (!lastNom || !lastQ) return 0;
+  let score = 0;
+  const maxLen = Math.min(lastNom.length, lastQ.length, 6);
+  for (let i = 1; i <= maxLen; i++) {
+    if (lastNom[lastNom.length - i] === lastQ[lastQ.length - i]) score += i * 10;
+    else break;
+  }
+  if (rimeKey(nom) === rimeKey(qRaw)) score += 25;
+  return score;
+}
+
 function applyFilters() {
   const qRaw = qEl.value.trim();
   const sVal = srcEl.value;
@@ -319,6 +334,9 @@ function applyFilters() {
     if (mode === "rime") return Boolean(rk && rimeKey(x.nom) === rk);
     return re.test(norm(x.nom)) || re.test(norm(x.accroche));
   });
+  if (qRaw && mode === "rime") {
+    filtered.sort((a, b) => rimeScore(b.nom, qRaw) - rimeScore(a.nom, qRaw) || a.nom.localeCompare(b.nom, "fr"));
+  }
   countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
   renderBatch(true);
 }
