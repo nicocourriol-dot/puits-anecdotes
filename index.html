@@ -494,7 +494,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
       if (typeof filtered !== "undefined") filtered = res;
       window.filtered = res;
       if (typeof countEl !== "undefined") countEl.textContent = res.length + " fiche" + (res.length > 1 ? "s" : "");
-      if (typeof renderBatch === "function") /* HARD_RIME_GUARD */ if (t === 'RIME' && qRaw) { const qk = typeof frRhymeKey === 'function' ? frRhymeKey(qRaw) : ''; res = res.filter(x => !/[\s-]/.test((x.nom||'').trim()) && typeof frRhymeMatch === 'function' && frRhymeMatch(x.nom, qRaw, mode) && (!qk || frRhymeKey(x.nom) === qk)); }
+      if (typeof renderBatch === "function") try { /* HARD_RIME_GUARD */ if (t === 'RIME' && qRaw) { const qk = typeof frRhymeKey === 'function' ? frRhymeKey(qRaw) : ''; res = res.filter(x => !/[\s-]/.test((x.nom||'').trim()) && typeof frRhymeMatch === 'function' && frRhymeMatch(x.nom, qRaw, mode) && (!qk || frRhymeKey(x.nom) === qk)); } } catch (e) { console.error(e); }
       renderBatch(true);
     };
     document.querySelectorAll(".type-btn").forEach(btn => {
