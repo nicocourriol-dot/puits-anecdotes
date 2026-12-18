@@ -1,3 +1,4 @@
+from pathlib import Path
 import json, os
 
 IDX = "data/puits_index.json"
@@ -21,6 +22,16 @@ payload = [
     for x in data
 ]
 
+
+lex_path = Path("data/lexique_punchlines.json")
+if lex_path.exists():
+    import json
+    lex_items = json.loads(lex_path.read_text(encoding="utf-8"))
+    if isinstance(payload, list):
+        payload.extend(lex_items)
+    elif isinstance(payload, dict) and "items" in payload:
+        payload["items"].extend(lex_items)
+
 json_str = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
 manifest = {
@@ -41,7 +52,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v13";
+sw_js = """const CACHE = "puits-anecdotes-v14";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -202,7 +213,7 @@ html = r"""<!DOCTYPE html>
 
   <div class="controls">
     <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
-    <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="rime">Mode : Rime (sur le nom)</option><option value="mot">Mode : Mot entier (nom + accroche)</option></select>
+    <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="rime">Mode : Rime (sur le nom)</option><option value="mot">Mode : Mot entier (nom + accroche)</option><option value="assonance">Mode : Assonance (voyelle + finale)</option><option value="alliteration">Mode : Allitération (attaque)</option></select>
     <div class="row">
       <button class="type-btn active" data-type="">Tous</button>
       <button class="type-btn" data-type="REEL">Réel</button>
@@ -327,6 +338,22 @@ function rimeScore(nom, qRaw) {
   return score;
 }
 
+function assonanceKey(t) {
+  const clean = (t || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, " ").trim();
+  const last = (clean.split(/[\s-]+/).filter(Boolean).pop() || "");
+  const m = last.match(/([aeiouy]+[^aeiouy]*)$/);
+  if (!m) return "";
+  return m[1].replace(/(es|s|x|z|e)$/i, "");
+}
+function allitKey(t) {
+  const clean = (t || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const m = clean.match(/[a-z0-9]+/);
+  return m ? m[0].slice(0, 2) : "";
+}
+
 function applyFilters() {
   const qRaw = qEl.value.trim();
   const sVal = srcEl.value;
@@ -341,6 +368,8 @@ function applyFilters() {
     if (sVal && x.source !== sVal) return false;
     if (!qRaw) return true;
     if (mode === "rime") return Boolean(rk && rimeKey(x.nom) === rk);
+    if (mode === "assonance") { const ak = assonanceKey(qRaw); return Boolean(ak && assonanceKey(x.nom) === ak); }
+    if (mode === "alliteration") { const lk = allitKey(qRaw); return Boolean(lk && allitKey(x.nom) === lk); }
     return re.test(norm(x.nom)) || re.test(norm(x.accroche));
   });
   if (qRaw && mode === "rime") {
