@@ -7,3 +7,4 @@ data/
 *.log
 __pycache__/
 archive_scripts/
+data/quarantaine_mots/
