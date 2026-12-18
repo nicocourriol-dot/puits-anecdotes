@@ -381,7 +381,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
           const ph = typeof phonScore === "function" ? phonScore(x.nom, qRaw, mode) : 0;
           return ph > 0 || hay.includes(needle);
         }
-        if (typeof phonScore === "function") return phonScore(x.nom, qRaw, mode) > 0;
+        if (typeof phonScore === "function") return phonScore(x.nom, qRaw, mode) >= 2;
         return hay.includes(needle);
       });
 
