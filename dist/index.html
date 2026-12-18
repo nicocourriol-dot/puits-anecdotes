@@ -213,22 +213,13 @@ function renderBatch(reset = false) {
 }
 
 function rimeKey(t) {
-  const noParens = (t || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ");
-  const clean = noParens
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .trim();
+  const clean = cleanTitle(t)
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9\s-]/g, " ").trim();
   const last = (clean.split(/[\s-]+/).filter(Boolean).pop() || "");
-  if (!last) return "";
-  let w = last.replace(/(es|s|x|z)$/i, "");
-  w = w.replace(/aire$/i, "er").replace(/ere$/i, "er");
-  const m = w.match(/([aeiouy]+[^aeiouy]*)$/);
-  let tail = m ? m[1] : w;
-  if (tail.endsWith("e") && tail.length > 2) tail = tail.slice(0, -1);
-  if (tail.length < 2) return last.slice(-2);
-  return tail;
+  const match = last.match(/([aeiouy]+[^aeiouy]*)$/);
+  return match ? match[1] : last;
 }
 
 function phonScore(nom, qRaw, mode) {
@@ -388,5 +379,6 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
       btn.addEventListener("click", () => { setTimeout(() => window.applyFilters(), 0); });
     });
   }
-})();</script>\n</body>
+})();</script>
+</body>
 </html>
