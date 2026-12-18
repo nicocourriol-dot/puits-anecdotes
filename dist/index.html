@@ -130,6 +130,8 @@
       <button class="type-btn active" data-type="">Tous</button>
       <button class="type-btn" data-type="REEL">Réel</button>
       <button class="type-btn" data-type="FICTION">Fiction</button>
+      <button class="type-btn" data-type="MYTHES">Mythes</button>
+      <button class="type-btn" data-type="RIME">Rimes</button>
       <select id="src"><option value="">Toutes les sources</option></select>
       <button class="btn-random" id="rand">Hasard</button>
     </div>
@@ -335,5 +337,48 @@ function matchExactWord(text,q){const k=normWord(q).trim();if(!k)return true;con
 function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)return text;const esc=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return String(text).replace(new RegExp(`(^|[^a-z0-9])(${esc})(?=$|[^a-z0-9])`,"gi"),(m,pre,w)=>`${pre}<mark>${w}</mark>`);}
 
 </script>
-</body>
+<script>(function () {
+  const SILO_URLS = { REEL: "./reel.json", MYTHES: "./mythes.json", FICTION: "./fiction.json" };
+  const SILO_CACHE = {};
+  async function loadSiloFile(type) {
+    if (SILO_CACHE[type]) return SILO_CACHE[type];
+    const r = await fetch(SILO_URLS[type]);
+    const arr = await r.json();
+    SILO_CACHE[type] = arr.map(x => ({
+      nom: x.nom || "",
+      accroche: x.accroche || "",
+      type: type,
+      source: x.source || type.toLowerCase()
+    }));
+    return SILO_CACHE[type];
+  }
+  const origApply = typeof applyFilters === "function" ? applyFilters : null;
+  if (origApply) {
+    window.applyFilters = async function () {
+      const active = document.querySelector(".type-btn.active");
+      const t = active ? (active.dataset.type || "") : "";
+      if (t === "RIME" && typeof ensureRimesPool === "function") {
+        const pool = await ensureRimesPool();
+        const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
+        window.filtered = q ? pool.filter(x => (x.nom + " " + x.accroche).toLowerCase().includes(q)) : pool.slice();
+        if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
+        if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
+        return;
+      }
+      if (SILO_URLS[t]) {
+        const pool = await loadSiloFile(t);
+        const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
+        const src = document.getElementById("src")?.value || "";
+        window.filtered = pool.filter(x => (!q || (x.nom + " " + x.accroche).toLowerCase().includes(q)) && (!src || x.source === src));
+        if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
+        if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
+        return;
+      }
+      return origApply();
+    };
+    document.querySelectorAll(".type-btn").forEach(btn => {
+      btn.addEventListener("click", () => { setTimeout(() => window.applyFilters(), 0); });
+    });
+  }
+})();</script>\n</body>
 </html>
