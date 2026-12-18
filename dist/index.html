@@ -379,7 +379,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
         const needle = norm(qRaw);
         /* ONLY_SINGLE_WORD_RIMES */ if (t === "RIME") {if (t === "RIME" && /[\s-]/.test((x.nom || "").trim())) return false;  if (/^rime/i.test(String(mode || "")) && x.nom.trim().includes(" ")) return false;
           const ph = typeof phonScore === "function" ? phonScore(x.nom, qRaw, mode) : 0;
-          return ph >= 2;
+          const lastW = norm(x.nom).replace(/\([^)]*\)/g, '').trim().split(/[^a-z0-9]+/).filter(Boolean).pop() || ''; const lastQ = norm(qRaw).replace(/\([^)]*\)/g, '').trim().split(/[^a-z0-9]+/).filter(Boolean).pop() || ''; const tailMatch = lastQ.length >= 2 && (lastW.endsWith(lastQ.slice(-2)) || lastW.endsWith(lastQ.slice(-3))); return ph >= 3 && tailMatch;
         }
         if (typeof phonScore === "function") return phonScore(x.nom, qRaw, mode) >= 2;
         return hay.includes(needle);
