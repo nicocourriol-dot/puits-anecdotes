@@ -496,14 +496,16 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
       if (t === "RIME" && qRaw) {
         const qTok = (typeof frLastToken === "function" ? frLastToken(qRaw) : qRaw.toLowerCase());
         const qKey = (typeof frRhymeKey === "function" ? frRhymeKey(qRaw) : "");
+        const tail2 = qTok.slice(-2);
         res = res.filter((x) => {
           const nom = (x && x.nom ? String(x.nom) : "").trim();
           if (!nom || /[\s-]/.test(nom)) return false;
           const wTok = (typeof frLastToken === "function" ? frLastToken(nom) : nom.toLowerCase());
           if (!wTok || wTok === qTok) return false;
-          if (typeof frRhymeMatch === "function" && frRhymeMatch(nom, qRaw, mode)) return true;
           const wKey = (typeof frRhymeKey === "function" ? frRhymeKey(nom) : "");
-          return Boolean(qKey && wKey && wKey === qKey);
+          if (qKey && wKey && wKey === qKey) return true;
+          if (typeof frRhymeMatch === "function" && frRhymeMatch(nom, qRaw, mode)) return true;
+          return Boolean(tail2.length === 2 && wTok.endsWith(tail2));
         });
       }
       if (typeof filtered !== "undefined") filtered = res;
