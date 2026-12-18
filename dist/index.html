@@ -405,7 +405,8 @@ function applyFilters() {
     filtered.sort((a, b) => phonScore(b.nom, qRaw, mode) - phonScore(a.nom, qRaw, mode) || ((b.nom || "").toLowerCase().endsWith(qRaw.toLowerCase().slice(-2)) ? 1 : 0) - ((a.nom || "").toLowerCase().endsWith(qRaw.toLowerCase().slice(-2)) ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"));
   }
   countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-  renderBatch(true);
+  /* HARD_RIME_GUARD */ if (t === 'RIME' && qRaw) { const qk = typeof frRhymeKey === 'function' ? frRhymeKey(qRaw) : ''; res = res.filter(x => !/[\s-]/.test((x.nom||'').trim()) && typeof frRhymeMatch === 'function' && frRhymeMatch(x.nom, qRaw, mode) && (!qk || frRhymeKey(x.nom) === qk)); }
+      renderBatch(true);
 }
 
 qEl.addEventListener("input", applyFilters);
