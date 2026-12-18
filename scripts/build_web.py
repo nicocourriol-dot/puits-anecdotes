@@ -41,7 +41,7 @@ manifest = {
     ]
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v8";
+sw_js = """const CACHE = "puits-anecdotes-v9";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -247,7 +247,16 @@ function highlight(text, q) {
   if (!k) return safe;
   const escK = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const re = new RegExp("(^|[^a-z0-9])(" + escK + ")(?=$|[^a-z0-9])", "gi");
-  return safe.replace(re, (m, pre, w) => pre + "<mark>" + w + "</mark>");
+  const normSafe = safe.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let out = "", lastIdx = 0, m;
+  re.lastIndex = 0;
+  while ((m = re.exec(normSafe)) !== null) {
+    const start = m.index + m[1].length;
+    const end = start + m[2].length;
+    out += safe.slice(lastIdx, start) + "<mark>" + safe.slice(start, end) + "</mark>";
+    lastIdx = end;
+  }
+  return out + safe.slice(lastIdx);
 }
 
 
@@ -286,11 +295,11 @@ function rimeKey(t) {
     .replace(/[^a-z0-9\s-]/g, " ")
     .trim();
   const last = (clean.split(/[\s-]+/).filter(Boolean).pop() || "");
-  if (!last) return "";
+  if (last.length < 2) return "";
   const m = last.match(/([aeiouy]+[^aeiouy]*)$/);
   let tail = m ? m[1] : last;
   tail = tail.replace(/(es|s|x|t|d|p|z)$/i, "");
-  return tail || last;
+  return tail.length >= 2 ? tail : "";
 }
 
 function applyFilters() {
