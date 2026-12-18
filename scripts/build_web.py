@@ -288,7 +288,7 @@ function renderBatch(reset = false) {
     div.className = "card";
     div.innerHTML = `
       <div class="card-head">
-        <span class="title">${highlight(x.nom, q)}</span>
+        <span class="title">${highlight(cleanTitle(x.nom), q)}</span>
         <span class="badge ${esc(x.type)}">${esc(x.type)}</span>
       </div>
       <div class="source">${esc(x.source.replace(/^Catégorie:/, ""))}</div>
@@ -368,6 +368,10 @@ async function ensureRimesPool() {
   return RIMES_POOL;
 }
 
+function cleanTitle(v) {
+  return String(v || "").replace(/^['"«»\s]+|['"«»\s]+$/g, "").trim();
+}
+
 function applyFilters() {
   const qRaw = qEl.value.trim();
   const sVal = srcEl.value;
@@ -381,10 +385,10 @@ function applyFilters() {
     if (currentType && x.type !== currentType) return false;
     if (sVal && x.source !== sVal) return false;
     if (!qRaw) return true;
-    if (mode === "rime") return Boolean(rk && rimeKey(x.nom) === rk);
-    if (mode === "assonance") { const ak = assonanceKey(qRaw); return Boolean(ak && assonanceKey(x.nom) === ak); }
-    if (mode === "alliteration") { const lk = allitKey(qRaw); return Boolean(lk && allitKey(x.nom) === lk); }
-    return re.test(norm(x.nom)) || re.test(norm(x.accroche));
+    if (mode === "rime") return Boolean(rk && rimeKey(cleanTitle(x.nom)) === rk);
+    if (mode === "assonance") { const ak = assonanceKey(qRaw); return Boolean(ak && assonanceKey(cleanTitle(x.nom)) === ak); }
+    if (mode === "alliteration") { const lk = allitKey(qRaw); return Boolean(lk && allitKey(cleanTitle(x.nom)) === lk); }
+    return re.test(norm(cleanTitle(x.nom))) || re.test(norm(x.accroche));
   });
   if (qRaw && (mode === "rime" || mode === "assonance")) {
     filtered.sort((a, b) => phonScore(b.nom, qRaw, mode) - phonScore(a.nom, qRaw, mode) || a.nom.localeCompare(b.nom, "fr"));
@@ -433,7 +437,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
     const r = await fetch(SILO_URLS[type]);
     const arr = await r.json();
     SILO_CACHE[type] = arr.map(x => ({
-      nom: x.nom || "",
+      nom: cleanTitle(x.nom) || "",
       accroche: x.accroche || "",
       type: type,
       source: x.source || type.toLowerCase()
@@ -448,7 +452,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
       if (t === "RIME" && typeof ensureRimesPool === "function") {
         const pool = await ensureRimesPool();
         const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
-        window.filtered = q ? pool.filter(x => (x.nom + " " + x.accroche).toLowerCase().includes(q)) : pool.slice();
+        window.filtered = q ? pool.filter(x => (cleanTitle(x.nom) + " " + x.accroche).toLowerCase().includes(q)) : pool.slice();
         if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
         if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
         return;
@@ -457,7 +461,7 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
         const pool = await loadSiloFile(t);
         const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
         const src = document.getElementById("src")?.value || "";
-        window.filtered = pool.filter(x => (!q || (x.nom + " " + x.accroche).toLowerCase().includes(q)) && (!src || x.source === src));
+        window.filtered = pool.filter(x => (!q || (cleanTitle(x.nom) + " " + x.accroche).toLowerCase().includes(q)) && (!src || x.source === src));
         if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
         if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
         return;
