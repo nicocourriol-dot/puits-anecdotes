@@ -508,6 +508,21 @@ function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)retu
       }
       if (typeof filtered !== "undefined") filtered = res;
       window.filtered = res;
+      if (t === "RIME" && qRaw) {
+        const qTok = (typeof frLastToken === "function" ? frLastToken(qRaw) : qRaw.toLowerCase());
+        const qKey = (typeof frRhymeKey === "function" ? frRhymeKey(qRaw) : "");
+        res = res.filter((x) => {
+          const nom = (x && x.nom ? String(x.nom) : "").trim();
+          if (!nom || /[\s-]/.test(nom)) return false;
+          const wTok = (typeof frLastToken === "function" ? frLastToken(nom) : nom.toLowerCase());
+          if (!wTok || wTok === qTok) return false;
+          const wKey = (typeof frRhymeKey === "function" ? frRhymeKey(nom) : "");
+          if (qKey && wKey) return wKey === qKey;
+          return typeof frRhymeMatch === "function" ? frRhymeMatch(nom, qRaw, mode) : false;
+        });
+      }
+      if (typeof filtered !== "undefined") filtered = res;
+      window.filtered = res;
       if (typeof countEl !== "undefined") countEl.textContent = res.length + " fiche" + (res.length > 1 ? "s" : "");
       if (typeof renderBatch === "function")  if (t === 'RIME' && qRaw) { const qk = typeof frRhymeKey === 'function' ? frRhymeKey(qRaw) : ''; res = res.filter(x => !/[\s-]/.test((x.nom||'').trim()) && typeof frRhymeMatch === 'function' && frRhymeMatch(x.nom, qRaw, mode) && (!qk || frRhymeKey(x.nom) === qk)); } } catch (e) { console.error(e); }
       renderBatch(true);
