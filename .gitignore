@@ -6,3 +6,4 @@ data/
 *.jsonl
 *.log
 __pycache__/
+archive_scripts/
