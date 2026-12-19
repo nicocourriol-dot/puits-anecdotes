@@ -2,10 +2,11 @@
 
 /* v30-lang-map */
 let __LANG_MAP = null;
-async function __ensureLangMap() {
+async function __ensureLangMap(base) {
   if (__LANG_MAP) return __LANG_MAP;
   try {
-    const r = await fetch("./data/build/lang_map.json");
+    const url = base ? `${base}/lang_map.json` : "./data/build/lang_map.json";
+    const r = await fetch(url);
     if (r.ok) __LANG_MAP = await r.json();
   } catch (_) {}
   if (!__LANG_MAP) __LANG_MAP = {};
@@ -14,10 +15,11 @@ async function __ensureLangMap() {
 
 /* v28-ol-source-bonus */
 let __OL_SET = null;
-async function __ensureOlSet() {
+async function __ensureOlSet(base) {
   if (__OL_SET) return __OL_SET;
   try {
-    const r = await fetch("./data/build/ol_ids.json");
+    const url = base ? `${base}/ol_ids.json` : "./data/build/ol_ids.json";
+    const r = await fetch(url);
     if (r.ok) __OL_SET = new Set(await r.json());
   } catch (_) {}
   if (!__OL_SET) __OL_SET = new Set();
@@ -106,8 +108,8 @@ async function loadShard(shardId, base) {
 }
 
 self.onmessage = async (e) => {
-  await Promise.all([__ensureOlSet(), __ensureLangMap()]);
   const { type, payload, base } = e.data;
+  await Promise.all([__ensureOlSet(base), __ensureLangMap(base)]);
   if (type === "init") {
     try {
     const [idxRes, rimesRes, assoRes, alliRes, searchRes] = await Promise.all([
@@ -170,7 +172,7 @@ self.onmessage = async (e) => {
     }
 
     if (sort === "rare") {
-      filtered.sort((a, b) => (RIMES[a.cleRime]?.length || 999) - (RIMES[b.cleRime]?.length || 999) || ((b.punch + __sourceRimeBonus(b, mode)) - (a.punch + __sourceRimeBonus(a, mode))));
+      filtered.sort((a, b) => (__sourceRimeBonus(b, mode) - __sourceRimeBonus(a, mode)) || ((RIMES[a.cleRime]?.length || 999) - (RIMES[b.cleRime]?.length || 999)) || (b.punch - a.punch));
     } else if (sort === "alpha") {
       filtered.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
     } else {
