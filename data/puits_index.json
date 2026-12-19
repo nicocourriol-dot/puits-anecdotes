@@ -354,20 +354,8 @@
     "source": "Catégorie:Procès de Nuremberg"
   },
   {
-    "nom": "Mutinerie",
-    "accroche": "Une mutinerie est une action de révolte née d'une prise de conscience - au sein d'un groupe réglé par la discipline.",
-    "type": "REEL",
-    "source": "Catégorie:Mutinerie"
-  },
-  {
     "nom": "Crosse en l'air",
     "accroche": "L’expression crosse en l’air signifie, dans le vocabulaire révolutionnaire français, la fraternisation entre le peuple insurgé et les soldats en armes, ceux-ci en retournant leurs armes canon vers le sol indiquent qu’ils refusent d’en faire usage contre les insurgés, mais qu’ils les conservent pour en faire un autre usage, si nécessaire, contre leurs officiers ou les gouvernants.",
-    "type": "REEL",
-    "source": "Catégorie:Mutinerie"
-  },
-  {
-    "nom": "Fraternisation",
-    "accroche": "Une fraternisation est un cas où, durant un conflit civil ou armé, des membres de partis opposés cessent les hostilités à la suite d'un renversement des convictions de l'un des deux camps ou de l'accord sur un but commun. Également dénommée fraternisation avec l'ennemi, les autorités militaires considèrent la plupart du temps les fraternisations comme des cas de mutinerie.",
     "type": "REEL",
     "source": "Catégorie:Mutinerie"
   },
@@ -382,12 +370,6 @@
     "accroche": "La mutinerie d’Arequito est la rébellion des officiers de l’armée du Nord des Provinces-Unies du Río de la Plata, qui eut lieu le 8 janvier 1820 à Arequito, localité de la province de Santa Fe, dans l’actuelle Argentine, et par laquelle ces officiers réussirent à se soustraire à la guerre civile menée par le pouvoir central de Buenos Aires contre les fédéralistes des provinces de l’intérieur. Le dessein des rebelles",
     "type": "REEL",
     "source": "Catégorie:Mutinerie"
-  },
-  {
-    "nom": "Bagne",
-    "accroche": "Dans l'histoire française, un bagne est un établissement pénitentiaire de travaux forcés, notamment installé dans des colonies pénales. Toutefois, tous les bagnards ne sont pas condamnés aux travaux forcés.",
-    "type": "REEL",
-    "source": "Catégorie:Bagne"
   },
   {
     "nom": "Bagne de Biribi",
@@ -480,32 +462,8 @@
     "source": "Catégorie:Évadé"
   },
   {
-    "nom": "Contrebande",
-    "accroche": "La contrebande désigne le transport illégal de marchandises ou de personnes, en particulier au travers de frontières, ceci afin d'éviter de payer des taxes et droits de douane ou de faire entrer des produits interdits dans un pays ou, inversement, d'en faire sortir malgré l'interdiction. Par extension, et comme il s'agit des mêmes réseaux, la contrebande peut concerner des personnes, soit pour leur permettre d'entrer",
-    "type": "REEL",
-    "source": "Catégorie:Contrebande"
-  },
-  {
-    "nom": "Contrebandier",
-    "accroche": "Un contrebandier est une personne qui souvent, telle une image d'Epinal, traverse les frontières pour vendre des produits d'une contrée à un pays qui ne peut posséder soit législativement, soit financièrement cette denrée.",
-    "type": "REEL",
-    "source": "Catégorie:Contrebande"
-  },
-  {
-    "nom": "Alcool de contrebande",
-    "accroche": "L'alcool de contrebande, également appelé moonshine dans les pays anglo-saxons ou samogon en Russie est un alcool distillé de façon illégale et donc dans des conditions particulières.",
-    "type": "REEL",
-    "source": "Catégorie:Contrebande"
-  },
-  {
     "nom": "Trabendisme",
     "accroche": "Le trabendisme est le commerce de contrebande s'effectuant en Algérie, par voie aérienne, comme composante du commerce du cabas, ou via les frontières de l'Algérie.",
-    "type": "REEL",
-    "source": "Catégorie:Contrebande"
-  },
-  {
-    "nom": "Commerce à la valise",
-    "accroche": "Le commerce à la valise, appelé également commerce du cabas, est un commerce de contrebande. Celui-ci se déroule par voie aérienne ou par route. Il consiste pour un passager à transporter d'un pays à un autre des marchandises dans ses bagages en vue de les revendre sans payer de droits de douane.",
     "type": "REEL",
     "source": "Catégorie:Contrebande"
   },
@@ -564,24 +522,6 @@
     "source": "Catégorie:Contrebande"
   },
   {
-    "nom": "Contrebande de tabac",
-    "accroche": "La contrebande de tabac est le commerce illicite de cigarettes ou de produits dérivés du tabac pour lesquels il n’a été acquitté ni droit de douane, ni taxe. Au début du XXIe siècle, la contrebande de tabac constitue l'un des marchés parallèles les plus répandus. Ce marché est estimé à près d'un dixième des ventes mondiales, soit 600 milliards de cigarettes. Même si les cigarettes représentent la plus grande partie d",
-    "type": "REEL",
-    "source": "Catégorie:Contrebande"
-  },
-  {
-    "nom": "Trafic d'animaux",
-    "accroche": "Le trafic d'animaux est le commerce illégal d'animaux. Il pose des problèmes toujours non résolus et graves pour la conservation des espèces. Si la déforestation, la destruction des habitats au profit d'activités agricoles ou de l'habitat humain et l'introduction d'espèces envahissantes sont les causes premières de la disparition des espèces animales et végétales, celles-ci sont suivies par la chasse, dont le trafic",
-    "type": "REEL",
-    "source": "Catégorie:Contrebande"
-  },
-  {
-    "nom": "Trafic illégal de bois",
-    "accroche": "Le trafic illégal de bois désigne l'ensemble des activités liées à l'exploitation, au transport, à la transformation ou à la commercialisation de bois en violation des lois nationales ou internationales qui encadrent la gestion forestière et le commerce du bois. Selon Interpol, le commerce illégal de bois constitue une grave menace puisqu'il représente près de la moitié des profits générés par la criminalité environn",
-    "type": "REEL",
-    "source": "Catégorie:Contrebande"
-  },
-  {
     "nom": "Trois-six",
     "accroche": "Le Trois-six est une eau-de-vie fabriquée en Normandie, portant ce nom pour signifier « trois mesures d'alcool et trois mesures d'eau ».",
     "type": "REEL",
@@ -606,12 +546,6 @@
     "source": "Catégorie:Contrebande"
   },
   {
-    "nom": "Blanchiment d'argent",
-    "accroche": "Le blanchiment d'argent est l'action de dissimuler la provenance d'argent acquis illégalement, en la convertissant en une source légitime.",
-    "type": "REEL",
-    "source": "Catégorie:Blanchiment d'argent"
-  },
-  {
     "nom": "Dubaï Papers",
     "accroche": "Dubaï Papers est le nom d'une fuite de milliers de documents internes révélée en France par le journal l'Obs et la Cellule investigation de Radio France en septembre 2018. Ces documents démontrent ou confirment l'existence d'un réseau international de fraude fiscale et d'un « système de blanchiment offshore aux Émirats arabes unis », en particulier à Dubaï, organisé dans ce cas par l'intermédiaire d'une nébuleuse fin",
     "type": "REEL",
@@ -626,12 +560,6 @@
   {
     "nom": "Lavomatic Troïka",
     "accroche": "Lavomatic Troïka est un système de blanchiment d'argent russe de grande ampleur, organisé de 2006 à 2012 sous l'égide de la banque Troïka Dialog, vendue en 2012 à Sberbank CIB.",
-    "type": "REEL",
-    "source": "Catégorie:Blanchiment d'argent"
-  },
-  {
-    "nom": "Mixeur de crypto-monnaie",
-    "accroche": "Le mixeur de crypto-monnaie ou le service de mixage de crypto-monnaies est un service offert dans le but de mélanger des fonds de crypto-monnaie potentiellement identifiables ou « contaminés » avec d'autres, afin d'obscurcir la piste jusqu'à la source d'origine du fonds. Cela se fait généralement en mettant en commun des fonds provenant de plusieurs entrées pendant une période de temps longue et/ou aléatoire, puis en",
     "type": "REEL",
     "source": "Catégorie:Blanchiment d'argent"
   },
@@ -672,32 +600,8 @@
     "source": "Catégorie:Blanchiment d'argent"
   },
   {
-    "nom": "Paradis fiscal",
-    "accroche": "Un paradis fiscal désigne généralement un pays ou territoire avec certaines fiscalités et règlementations réduites ou même parfois nulles.",
-    "type": "REEL",
-    "source": "Catégorie:Paradis fiscal"
-  },
-  {
     "nom": "Bahamas Leaks",
     "accroche": "Les Bahama Leaks sont 1,3 million de fichiers internes au registre des sociétés des Bahamas. Après la publication des Panama Papers, une source inconnue a remis en 2016 les données internes du registre national des entreprises des Bahamas à Frederik Obermaier et Bastian Obermayer, qui les ont analysées avec l'aide du Consortium international des journalistes d'investigation (ICIJ). Parallèlement, l'ICIJ, la Süddeutsc",
-    "type": "REEL",
-    "source": "Catégorie:Paradis fiscal"
-  },
-  {
-    "nom": "Fraude fiscale",
-    "accroche": "La fraude fiscale est le détournement illégal d'un système fiscal afin de ne pas contribuer aux contributions publiques.",
-    "type": "REEL",
-    "source": "Catégorie:Paradis fiscal"
-  },
-  {
-    "nom": "Offshore",
-    "accroche": "Le terme offshore est utilisé pour désigner des activités économiques, industrielles ou financières exercées en dehors du pays d’origine d'une entreprise ou d'un individu, souvent pour des raisons d'optimisation fiscale, de réduction des coûts ou de bénéfices réglementaires.",
-    "type": "REEL",
-    "source": "Catégorie:Paradis fiscal"
-  },
-  {
-    "nom": "Paradis financier",
-    "accroche": "Les paradis financiers ou paradis bancaires ne doivent pas être confondus avec les paradis fiscaux et les paradis judiciaires, même s'il peut y avoir des recoupements.",
     "type": "REEL",
     "source": "Catégorie:Paradis fiscal"
   },
@@ -708,46 +612,10 @@
     "source": "Catégorie:Paradis fiscal"
   },
   {
-    "nom": "Pavillon de complaisance",
-    "accroche": "Un pavillon de complaisance, parfois désigné injustement comme pavillon de libre immatriculation, est selon la définition en vigueur depuis 1974 à la Fédération internationale des ouvriers du transport (ITF) : « le pavillon d'un navire pour lequel la propriété réelle et le contrôle se situent dans un pays autre que celui du pavillon sous lequel il est immatriculé. » ou encore « Un navire sous pavillon de complaisance",
-    "type": "REEL",
-    "source": "Catégorie:Paradis fiscal"
-  },
-  {
-    "nom": "Société extraterritoriale",
-    "accroche": "Une société extraterritoriale ou société offshore est une société enregistrée à l'étranger, dans un pays où le propriétaire n'est pas résident. Mais, à la différence des filiales internationales d'entreprises, ce type de sociétés n'exercent aucune activité économique dans le pays où elles sont domiciliées.",
-    "type": "REEL",
-    "source": "Catégorie:Paradis fiscal"
-  },
-  {
     "nom": "SwissLeaks",
     "accroche": "SwissLeaks ou Swiss Leaks est le nom donné à la révélation par plusieurs médias dans le monde, en février 2015, d'un système international de fraude fiscale et de blanchiment d'argent qui aurait été mis en place par la banque britannique HSBC à partir de la Suisse. Le terme a été forgé sur le modèle de WikiLeaks, puis de Luxleaks.",
     "type": "REEL",
     "source": "Catégorie:Paradis fiscal"
-  },
-  {
-    "nom": "Mafia",
-    "accroche": "Le terme mafia désigne une organisation criminelle caractérisée par une direction collégiale occulte, qui orchestre ses activités à travers une stratégie d'infiltration tant dans la société civile que dans les institutions, qu'elles soient privées ou publiques. Un individu affilié à ce type d'organisation est communément désigné sous le terme de « mafieux », ou parfois de « mafioso », en référence à l'importance hist",
-    "type": "REEL",
-    "source": "Catégorie:Mafia"
-  },
-  {
-    "nom": "Prise d'otage",
-    "accroche": "Une prise d'otage est une action visant à retenir des personnes contre leur volonté afin, le plus souvent, de revendiquer quelque chose. Ces prises d'otage se déroulent généralement sur un même site, ce qui fait que le bâtiments sont encerclés par les forces spéciales.",
-    "type": "REEL",
-    "source": "Catégorie:Prise d'otages"
-  },
-  {
-    "nom": "Bouclier humain",
-    "accroche": "La notion de boucliers humains désigne dans le droit international humanitaire le fait de placer des civils au cours d'un conflit armé, souvent une guerre asymétrique, dans des lieux jugés stratégiques afin d'éviter le bombardement de ces lieux. L'usage de boucliers humains peut aussi consister à dissimuler des combattants dans des zones civiles ou à faire marcher des soldats en plaçant devant eux les « boucliers hum",
-    "type": "REEL",
-    "source": "Catégorie:Prise d'otages"
-  },
-  {
-    "nom": "Diplomatie des otages",
-    "accroche": "La diplomatie des otages désigne une pratique consistant, pour un État, à arrêter et détenir des ressortissants afin d'exercer une pression sur leur pays d'origine, ou sur une nation ou alliance tierce, en s'en servant comme levier de négociation ou monnaie d'échange pour obtenir des faveurs politiques. Cette pratique, née dans l'Antiquité et le plus souvent attribuée à la République islamique d'Iran, à la Chine, à l",
-    "type": "REEL",
-    "source": "Catégorie:Prise d'otages"
   },
   {
     "nom": "Syndrome de Lima",
@@ -762,22 +630,10 @@
     "source": "Catégorie:Prise d'otages"
   },
   {
-    "nom": "Preuve de vie",
-    "accroche": "Le concept de preuve de vie - en anglais : Proof of Life - est inhérent à la prise d'otage. Dans la négociation entre les preneurs d'otage et leurs interlocuteurs, la preuve de vie est souvent une marque de confiance entre les deux parties. Il s'agit la plupart du temps d'une vidéo montrant l'otage ou les otages en question. On peut aussi lui faire tenir un journal, ou tout autre document daté, afin de permettre de r",
-    "type": "REEL",
-    "source": "Catégorie:Prise d'otages"
-  },
-  {
     "nom": "Syndrome de Stockholm",
     "accroche": "Le syndrome de Stockholm est un concept proposé pour expliquer l'attachement psychologique de victimes ou d'otages envers leurs bourreaux.",
     "type": "REEL",
     "source": "Catégorie:Prise d'otages"
-  },
-  {
-    "nom": "Démonologie",
-    "accroche": "La démonologie est l'étude des démons et des mauvais esprits, élaborée à partir de l’histoire des religions ou explicitement formulée dans des archives et documents historiques. Par extension, elle renvoie aussi aux « chasseurs de sorcières », des intellectuels et théologiens de la Renaissance. Les représentations de la théologie chrétienne contiennent parfois une doctrine démoniaque en annexe de l’angélologie car le",
-    "type": "REEL",
-    "source": "Catégorie:Démonologie"
   },
   {
     "nom": "Henry Boguet",
@@ -794,12 +650,6 @@
   {
     "nom": "Būšāsp",
     "accroche": "Būšāsp est le démon féminin de la paresse dans le zoroastrisme. Par la faute de son poison les fidèles dorment et ratent l'heure des prières. Elle est décrite comme ayant de longues mains, qui lui permettent d'atteindre tout le monde. Elle met hors de portée la réflexion bien pensée, les mots bien choisis et l'action bien accomplie. Elle est la personnification du défaitisme et de la procrastination.",
-    "type": "REEL",
-    "source": "Catégorie:Démonologie"
-  },
-  {
-    "nom": "Envoûtement",
-    "accroche": "L'envoûtement désigne un ensemble de pratiques paranormales visant à faire subir des piqûres ou des coups à des figures représentant une personne qui serait ainsi atteinte par ces mauvais traitements ou par le biais de philtres et autres rituels pour modifier son comportement. La victime désignée est alors dite « envoûtée ». Le terme renvoie également à la notion d'emprise ou de séduction.",
     "type": "REEL",
     "source": "Catégorie:Démonologie"
   },
@@ -822,26 +672,8 @@
     "source": "Catégorie:Fantôme"
   },
   {
-    "nom": "Histoire des poisons",
-    "accroche": "L’histoire des poisons s'étend de 4500 av. J.-C. à nos jours. Les poisons ont été utilisés à de nombreuses fins, au fil de l’histoire humaine, plus communément comme arme, antidote au venin et médicament. Le poison a été à l’origine de beaucoup de progrès dans différentes branches de la médecine, comme la toxicologie, parmi d’autres sciences.",
-    "type": "REEL",
-    "source": "Catégorie:Poison"
-  },
-  {
-    "nom": "Poison",
-    "accroche": "Les poisons sont, en biologie, des substances qui provoquent des blessures, des maladies ou la mort d'organismes par une réaction chimique, à l'échelle moléculaire. Cette définition exclut les agents physiques, même de petite taille. On différencie la pénétration volontaire de substances toxiques dites poisons (intoxication), de la production interne de toxines (intoxination) mais la distinction entre ces deux termes",
-    "type": "REEL",
-    "source": "Catégorie:Poison"
-  },
-  {
     "nom": "Acqua Tofana",
     "accroche": "Acqua Tofana ou Manne de Saint-Nicolas ou Arquette est un poison utilisé en Italie du XVIe au XVIIIe siècle principalement à Palerme, Pérouse, Rome, Naples, Paris. Selon les chercheurs, il pourrait s'agir d'un mélange d'arsenic, de plomb et de belladone.",
-    "type": "REEL",
-    "source": "Catégorie:Poison"
-  },
-  {
-    "nom": "Agent innervant",
-    "accroche": "Un agent innervant est un poison du système nerveux qui bloque la transmission des informations nerveuses jusqu'aux organes. Ce sont des composés organiques agissant comme inhibiteurs de l'acétylcholinestérase. Cette dernière est l'enzyme qui catalyse normalement l'hydrolyse de l'acétylcholine, un neurotransmetteur, afin que son effet ne se prolonge pas après l'arrêt de l'influx nerveux ; sous l'effet d'un agent inne",
     "type": "REEL",
     "source": "Catégorie:Poison"
   },
@@ -1110,12 +942,6 @@
     "source": "Catégorie:Hermétisme"
   },
   {
-    "nom": "Quatre éléments",
-    "accroche": "Les quatre éléments sont utilisés dans le monde occidental depuis l'Antiquité pour décrire la matière composant l'univers. C'est un concept développé dans le cadre de l'étude des sciences naturelles par la philosophie antique. Le concept est également utilisé en astrologie et pour décrire les composantes du zodiaque.",
-    "type": "REEL",
-    "source": "Catégorie:Alchimie"
-  },
-  {
     "nom": "Côme Ruggieri",
     "accroche": "Cosimo Ruggieri de son nom d'origine ou Côme Ruggieri, également dénommé Cosme Ruggieri ou Cosme de Rogier selon francisation du patronyme, est un astrologue et conseiller florentin de Catherine de Médicis.",
     "type": "REEL",
@@ -1260,12 +1086,6 @@
     "source": "Catégorie:Affaire des poisons"
   },
   {
-    "nom": "Arme chimique",
-    "accroche": "Une arme chimique est une arme spécialisée qui utilise des substances conçues pour infliger des blessures ou pour tuer des êtres vivants du fait de leurs propriétés chimiques ou de leur toxicité.",
-    "type": "REEL",
-    "source": "Catégorie:Arme chimique"
-  },
-  {
     "nom": "Bertholite",
     "accroche": "Bertholite était le nom donné à un gaz de combat utilisé par les Allemands et leurs alliés durant la Première Guerre mondiale. Il s'agit du dichlore, un gaz très toxique qui endommage les voies respiratoires. Une dose suffisante provoquait la mort par asphyxie. La bertholite fut utilisée pour la première fois le 22 avril 1915, au cours de la deuxième bataille d'Ypres.",
     "type": "REEL",
@@ -1280,12 +1100,6 @@
   {
     "nom": "Chlorure de cyanogène",
     "accroche": "Le chlorure de cyanogène est un composé chimique de formule N≡C–Cl. C'est un pseudohalogène triatomique linéaire qui se présente sous la forme d'un gaz incolore facilement liquéfiable. Il est moins couramment utilisé au laboratoire que le bromure de cyanogène, qui est solide à température ambiante et est largement utilisé pour les préparations et les analyses biochimiques.",
-    "type": "REEL",
-    "source": "Catégorie:Arme chimique"
-  },
-  {
-    "nom": "Gaz poivre",
-    "accroche": "Le gaz poivre est un gaz contenant de grandes quantités de capsaïcine que l'on trouve notamment dans le piment, il est présenté comme non mortel. Le produit contenu dans les bombes aérosols d’autodéfense au gaz poivre a une valeur comprise entre 2 000 000 et 5 300 000 sur l'échelle de Scoville.",
     "type": "REEL",
     "source": "Catégorie:Arme chimique"
   },
@@ -1320,28 +1134,10 @@
     "source": "Catégorie:Arme chimique"
   },
   {
-    "nom": "Protocole de Genève",
-    "accroche": "Le Protocole concernant la prohibition d'emploi à la guerre de gaz asphyxiants, toxiques ou similaires et de moyens bactériologiques est le premier texte international à interdire l'utilisation des armes chimiques et des armes biologiques dans les conflits armés internationaux. Le Protocole est ouvert à la signature le 17 juin 1925 lors de la conférence sur le contrôle du commerce international des armes et des munit",
-    "type": "REEL",
-    "source": "Catégorie:Arme chimique"
-  },
-  {
-    "nom": "Suffocant",
-    "accroche": "Les « suffocants » sont des gaz dont l'inhalation conduit à la suffocation.",
-    "type": "REEL",
-    "source": "Catégorie:Arme chimique"
-  },
-  {
     "nom": "Tran To Nga",
     "accroche": "Trần Tố Nga est née le 30 mars 1942 à Sóc Trăng, alors dans le protectorat français d'Annam. Pendant la guerre du Viêt Nam, elle est journaliste, puis agente de liaison pour le Front national de libération. Après la guerre, elle devient directrice d’école avant de diriger une agence de voyages.",
     "type": "REEL",
     "source": "Catégorie:Arme chimique"
-  },
-  {
-    "nom": "Arme blanche",
-    "accroche": "Une arme blanche est une arme tranchante, perforante ou brisante dont la mise en œuvre n'est due qu'à la force humaine ou à un mécanisme auquel elle a été transmise, à l'exclusion d'une explosion, et ceci qu'elle soit constituée de bois, de pierre, d'os, d’arête, de métal ou de matériaux composites.",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
   },
   {
     "nom": "Acinace",
@@ -1358,24 +1154,6 @@
   {
     "nom": "Angon",
     "accroche": "L’angon est une lance ou javelot franc dont le fer a la forme d'un harpon. Il était utilisé comme arme de guerre ou de chasse. L'angon était de facture et d'utilisation similaire au pilum romain, dont il était probablement dérivé. La découverte de cette arme dans des tombes du peuple des Angles et des Thuringiens laisse croire qu'elle n'était pas l'exclusivité des guerriers francs. C’était cependant une des armes les",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Arme d'hast",
-    "accroche": "Une arme d'hast est une arme blanche composée d'une lame ou d'une pointe métallique, plus ou moins symétrique par rapport à son axe, fixée au bout d'un long manche, généralement en bois, appelé hampe. Elle est utilisée pour le combat rapproché.",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Arme de jet",
-    "accroche": "Une arme de jet est un projectile envoyé à distance par la simple action mécanique des muscles, contrairement aux armes de traits qui envoient un projectile à distance par l'intermédiaire d'un mécanisme",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Arme tranchante",
-    "accroche": "Une arme tranchante est une arme blanche ou un projectile servant à asséner des coups provocant des lésions. On parle d'armes tranchantes pour les distinguer des armes dites contondantes, qui elles, permettent d'asséner des coups écrasants.",
     "type": "REEL",
     "source": "Catégorie:Arme blanche"
   },
@@ -1416,12 +1194,6 @@
     "source": "Catégorie:Arme blanche"
   },
   {
-    "nom": "Bracelet de combat africain",
-    "accroche": "Les bracelets de combat africains sont des armes africaines traditionnelles en fer qui étaient également utilisées comme bijoux et outils. Il en existe différentes formes, sous forme de disque avec une lame circulaire ou de bande avec des épines ou des pointes. Les bracelets étaient portés au bras ou au poignet. Ils étaient principalement utilisés par les peuples nilotiques du nord de l'Afrique de l'Est, mais on les",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
     "nom": "Braquemard",
     "accroche": "Le braquemard est un couteau du Moyen Âge à lame longue et large à un tranchant, et parfois un court contre-tranchant.",
     "type": "REEL",
@@ -1458,12 +1230,6 @@
     "source": "Catégorie:Arme blanche"
   },
   {
-    "nom": "Couteau",
-    "accroche": "Un couteau est un outil tranchant ou une arme blanche comportant une lame et un manche permettant de manier l'outil sans se blesser.",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
     "nom": "Couteau balistique",
     "accroche": "Un couteau balistique est un couteau à lame éjectable. Le mécanisme permettant à la lame d'être éjectée du manche est actionné par un ressort ou une compression. Les couteaux balistiques ont été produits par l'entreprise Ostblock en Union soviétique.",
     "type": "REEL",
@@ -1484,12 +1250,6 @@
   {
     "nom": "Dadao",
     "accroche": "Le dadao est une arme traditionnelle chinoise, appartenant au type dao, parfois désigné en français comme le « grand sabre chinois ».",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Dague",
-    "accroche": "Une dague est une arme blanche courte, à double tranchant.",
     "type": "REEL",
     "source": "Catégorie:Arme blanche"
   },
@@ -1526,12 +1286,6 @@
   {
     "nom": "Ensis (arme)",
     "accroche": "L’ensis est une arme à lame tranchante et/ou contondante du début du Moyen Âge, ayant une forme semblable à celle d'une épée. Le terme, issu du latin, est peu précis. L'épée a un pommeau, une garde avec des quillons et une lame tranchante et contondante à double tranchant, alors que l'ensis aurait plutôt un seul tranchant, pas de garde et une poignée à une ou deux mains sans réel rapport avec la longueur de la lame.",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Épée",
-    "accroche": "L’épée est une arme blanche à double tranchant composée d'une lame droite en métal pourvue le cas échéant d'une gouttière, d'un fuseau et, à certaines époques, d'une garde protégeant la main et d'un pommeau.",
     "type": "REEL",
     "source": "Catégorie:Arme blanche"
   },
@@ -1608,18 +1362,6 @@
     "source": "Catégorie:Arme blanche"
   },
   {
-    "nom": "Fouet (arme)",
-    "accroche": "Le fouet est un instrument composé d'une ou plusieurs lanières, généralement en cuir, et d'un manche. Sa forme et ses matériaux varient selon sa fonction.",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Fourreau",
-    "accroche": "Le fourreau est un étui de protection pour une arme blanche droite. Les armes ayant le plus souvent un fourreau sont les dagues et les épées. Pour un couteau, on parlera plus volontiers d’étui. Les fourreaux ont pour la plupart une construction rigide, avec une âme en bois ou en métal pouvant être recouvert de cuir, tandis que les étuis sont principalement composés de cuir. Dans les deux cas des plastiques plus ou mo",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
     "nom": "Framée",
     "accroche": "La framée était la lance traditionnelle utilisée au Haut Moyen Âge par les guerriers francs. Elle avait la forme d'une longue javeline. Le nom tel qu'employé par Grégoire de Tours peut aussi avoir désigné différents types d'armes.",
     "type": "REEL",
@@ -1638,12 +1380,6 @@
     "source": "Catégorie:Arme blanche"
   },
   {
-    "nom": "Gourdin",
-    "accroche": "Un gourdin est une des armes les plus primitives, arme dite de mêlée ou de contact qui semble avoir été universellement utilisée par l'homme. Dans sa première édition (1694), le Dictionnaire de l'Académie française le définit comme suit : « GOURDIN. sub. masc. Gros baston court. Des coups de gourdin. s'il me fasche, je luy donneray du gourdin. »",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
     "nom": "Guandao",
     "accroche": "Le guandao, littéralement « le sabre de Guan », est une arme d'hast chinoise de la famille des dao. Elle est composée d'une hampe et d'une lame courbée à la manière d'un croissant de Lune, d'où son autre nom : yanyuedao, « sabre de Lune courbée ».",
     "type": "REEL",
@@ -1652,12 +1388,6 @@
   {
     "nom": "Guntō",
     "accroche": "Les guntō (軍刀, épée militaire) sont les sabres japonais produits pour l'armée et la marine de l'empire du Japon à partir de la fin des samouraïs en 1868. Durant l'ère Meiji (1868-1912), les idéaux, armes et armures japonaises sont progressivement remplacés par des tactiques, des armes et des uniformes d'influence occidentale. Le Japon adopte la conscription militaire en 1872 et les samouraïs perdent leur statut sécul",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Hache",
-    "accroche": "Une hache est un outil formé d'une lame actuellement de métal et initialement en pierre taillée, attachée à un manche de bois. Elle est le plus souvent utilisée pour couper du bois, mais elle fut également employée comme arme. Les pompiers l'utilisent pour ouvrir des portes.",
     "type": "REEL",
     "source": "Catégorie:Arme blanche"
   },
@@ -1682,18 +1412,6 @@
   {
     "nom": "Janbiya",
     "accroche": "La janbiya, ou jambiya ou jambia ou djambia, correspond au terme arabe désignant un poignard. Il est généralement utilisé pour décrire un type particulier de poignard à lame courte courbe, porté sur la ceinture dans les pays arabiques. Son origine remonterait à une période pré-islamique, les premières traces du jambiya datent de l'époque de la reine de Saba, il y a maintenant plus de 5 000 ans. Il est associé à la tr",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Javeline",
-    "accroche": "Une javeline, ou demi-pique, ou demi-hast est une arme de jet légère, semblable à une lance ou à un javelot raccourci. On l'assimile régulièrement à la sagaie, nom donné aux armes de même forme en Afrique. De longueur semblable au pilum romain, elle est cependant beaucoup plus légère.",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Javelot",
-    "accroche": "Un javelot est une arme de jet légère généralement composée d'une longue tige surmontée d'une pointe en acier.",
     "type": "REEL",
     "source": "Catégorie:Arme blanche"
   },
@@ -1758,12 +1476,6 @@
     "source": "Catégorie:Arme blanche"
   },
   {
-    "nom": "Machette",
-    "accroche": "Une machette est un long couteau à manche court muni d'une lame épaisse ou fine, longue de 25 à 60 cm et conçue comme outil de coupe de végétation en milieu tropical, à l'instar de la serpe et de la hachette en milieu tempéré ou boréal.",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
     "nom": "Main-gauche",
     "accroche": "En escrime, la main-gauche est une dague utilisée dans la main « faible », principalement pour faciliter la parade d’attaques d’estoc, l’autre main tenant généralement une rapière ou une épée de cour. Certaines peuvent aussi, le cas échéant, être utilisées pour l’attaque si l’occasion se présente.",
     "type": "REEL",
@@ -1790,12 +1502,6 @@
   {
     "nom": "Massues kanak",
     "accroche": "Les massues kanak sont des armes traditionnelles des tribus kanak de Nouvelle-Calédonie.",
-    "type": "REEL",
-    "source": "Catégorie:Arme blanche"
-  },
-  {
-    "nom": "Matraque",
-    "accroche": "La matraque, arme traditionnelle des policiers, est un bâton généralement moins long qu'un bras, fait de bois, de caoutchouc, de métal ou de plastique.",
     "type": "REEL",
     "source": "Catégorie:Arme blanche"
   },
@@ -1974,20 +1680,8 @@
     "source": "Catégorie:Arme blanche"
   },
   {
-    "nom": "Explosif",
-    "accroche": "Un explosif est un mélange de corps qui, lors de leur transformation, sont susceptibles de dégager en un temps très court une grande quantité de chaleur et généralement un grand volume de gaz porté à haute température, ce qui constitue une explosion. Une charge explosive est une quantité mesurée de matière explosive.",
-    "type": "REEL",
-    "source": "Catégorie:Explosif"
-  },
-  {
     "nom": "Ballistite",
     "accroche": "La ballistite, une « poudre sans fumée », est un explosif inventé en 1887 par Alfred Nobel dans son laboratoire du domaine du Fayet à Sevran.",
-    "type": "REEL",
-    "source": "Catégorie:Explosif"
-  },
-  {
-    "nom": "Blindage réactif explosif",
-    "accroche": "Le blindage réactif explosif est un type de blindage réactif utilisé sur les véhicules blindés et les casemates, qui, à l'aide d'un explosif, réagit à l'impact d'un projectile afin de réduire ou de stopper sa perforation.",
     "type": "REEL",
     "source": "Catégorie:Explosif"
   },
@@ -2064,20 +1758,8 @@
     "source": "Catégorie:Explosif"
   },
   {
-    "nom": "Dense Inert Metal Explosive",
-    "accroche": "La Dense Inert Metal Explosive (DIME) est, en 2009, une munition expérimentale à base d'une enveloppe en fibres de carbone contenant un explosif mélangé à un alliage de poudre de tungstène avec également du cobalt, du nickel ou du fer. Sa production à usage militaire a débuté au début des années 2000.",
-    "type": "REEL",
-    "source": "Catégorie:Explosif"
-  },
-  {
     "nom": "Détonateur",
     "accroche": "Le détonateur est un élément de la chaîne pyrotechnique dont le rôle consiste à produire, au départ d'un courant électrique ou d'une flamme, une onde de choc suffisamment puissante pour provoquer la détonation d'une charge explosive.",
-    "type": "REEL",
-    "source": "Catégorie:Explosif"
-  },
-  {
-    "nom": "Détonique",
-    "accroche": "La détonique est l’étude des explosifs.",
     "type": "REEL",
     "source": "Catégorie:Explosif"
   },
@@ -2094,20 +1776,8 @@
     "source": "Catégorie:Explosif"
   },
   {
-    "nom": "Engin explosif",
-    "accroche": "Un engin explosif, ou simplement explosif, est un dispositif qui fait détoner un produit explosif dans des conditions prédéterminées.",
-    "type": "REEL",
-    "source": "Catégorie:Explosif"
-  },
-  {
     "nom": "Engin explosif improvisé",
     "accroche": "Les engins explosifs improvisés (EEI), engins explosifs de circonstance (EEC), engins explosifs de fortune, pièges explosifs, mines ou bombes artisanales sont principalement employés dans les conflits asymétriques par les combattants irréguliers, comme les terroristes et les guérilleros, et par les commandos.",
-    "type": "REEL",
-    "source": "Catégorie:Explosif"
-  },
-  {
-    "nom": "Explosion de vapeur d'eau",
-    "accroche": "Une explosion de vapeur est une explosion provoquée par l'ébullition violente d'un liquide volatil lorsqu'il entre en contact avec un élément dont la température est très supérieure à sa température d'ébullition. Ce phénomène se produit par exemple lorsque de l'eau est jetée sur de l'huile brûlante.",
     "type": "REEL",
     "source": "Catégorie:Explosif"
   },
@@ -2154,12 +1824,6 @@
     "source": "Catégorie:Explosif"
   },
   {
-    "nom": "Poudre sans fumée",
-    "accroche": "Poudre sans fumée est le terme appliqué à un ensemble de propergols utilisés dans les armes à feu et en artillerie qui produisent des quantités négligeables de fumée, au contraire de la poudre noire qu'elle remplace. Le terme « sans fumée » signifie que les produits de combustion sont essentiellement gazeux, au contraire de la poudre à canon qui produit environ 55 % de matières solides. Bien que les produits de combu",
-    "type": "REEL",
-    "source": "Catégorie:Explosif"
-  },
-  {
     "nom": "Poudre Shimosa",
     "accroche": "La poudre Shimosa (下瀬火薬, Shimose kayaku) est une poudre explosive développée par l'ingénieur de la marine japonaise Shimose Masachika (1860-1911).",
     "type": "REEL",
@@ -2192,12 +1856,6 @@
   {
     "nom": "Trialen",
     "accroche": "Le Trialen était un explosif développé en Allemagne. Il a été utilisé pendant la Seconde Guerre mondiale dans la bombe volante V-1 et la bombe planante Arado E.377, entre autres armes, comme explosif à explosion amélioré. Le Trialen était l’équivalent allemand de l’explosif britannique Torpex, bien que sa production ait été entravée par une pénurie de poudre d’aluminium ajoutée pour augmenter sa puissance explosive.",
-    "type": "REEL",
-    "source": "Catégorie:Explosif"
-  },
-  {
-    "nom": "Vitesse de détonation",
-    "accroche": "La vitesse de détonation est la vitesse à laquelle le front de l'onde de détonation se déplace lors d'une détonation. Les données pour une substance spécifique sont habituellement une prévision approximative basée sur la théorie de comportement des gaz, car dans la pratique, il est difficile de faire des mesures. Les vitesses de détonation sont toujours plus élevées que la vitesse du son locale dans le matériau.",
     "type": "REEL",
     "source": "Catégorie:Explosif"
   },
@@ -2244,22 +1902,10 @@
     "source": "Catégorie:Mercenaire"
   },
   {
-    "nom": "Purbiya",
-    "accroche": "Les Purbiyas était un terme commun utilisé dans l'Inde médiévale pour désigner les mercenaires et les soldats de la plaine orientale du Gange - zones correspondant à l'ouest actuel du Bihar et à l'est de l'Uttar Pradesh. Purbiya Rajputs se traduit par Rajputs orientaux. En revanche, les Rajputs vivant au Rajasthan étaient historiquement appelés « Rajputs occidentaux ».",
-    "type": "REEL",
-    "source": "Catégorie:Mercenaire"
-  },
-  {
     "nom": "Ligne Wagner",
     "accroche": "La ligne Wagner est une ligne fortifiée, faisant partie des fortifications russes pendant l'invasion de l'Ukraine construite à l'Est de l'Ukraine par le groupe paramilitaire Wagner dans le cadre de la guerre en Ukraine.",
     "type": "REEL",
     "source": "Catégorie:Fortification"
-  },
-  {
-    "nom": "Bataille navale",
-    "accroche": "Une bataille navale est une bataille livrée en utilisant des navires ou d'autres engins flottants. La plupart des batailles navales ont eu lieu en mer, bien qu'un petit nombre ait eu lieu sur des lacs ou des rivières. La plus ancienne bataille navale dont on a gardé la trace fut livrée en -1210 près de l'île de Chypre, entre les Hittites et les autochtones.",
-    "type": "REEL",
-    "source": "Catégorie:Bataille navale"
   },
   {
     "nom": "Bombardement d'Acre",
@@ -2298,12 +1944,6 @@
     "source": "Catégorie:Génocide"
   },
   {
-    "nom": "Déni des génocides autochtones",
-    "accroche": "La négation des génocides des peuples autochtones consiste à nier l’un des multiples génocides et atrocités criminelles commis contre les peuples autochtones. L’affirmation du négationnisme contredit le consensus universitaire, qui reconnaît qu’un génocide a été commis.",
-    "type": "REEL",
-    "source": "Catégorie:Génocide"
-  },
-  {
     "nom": "Éliticide",
     "accroche": "L'éliticide est « l'assassinat des dirigeants, des personnes instruites et du clergé d'un groupe ». Il est généralement perpétré au début d'un génocide afin d'anéantir tout mouvement de résistance potentiel contre ses auteurs. Un « éliticide » a eu lieu lors du génocide arménien, de l'occupation germano-soviétique de la Pologne, du génocide cambodgien, du génocide d'Isaaq, de la Terreur rouge bolchevique en Russie et",
     "type": "REEL",
@@ -2312,48 +1952,6 @@
   {
     "nom": "Ethnocide",
     "accroche": "L’ethnocide est la destruction de l’identité culturelle d’un groupe ethnique, sans nécessairement détruire physiquement ce groupe (génocide) et sans forcément user de violence physique contre lui. Un ethnocide peut être la conséquence d’un changement économique ou social progressif ou d’une politique d’État, en cela ce terme peut concerner un grand nombre d’exemples ; on a qualifié d’ethnocide l’acculturation des Amé",
-    "type": "REEL",
-    "source": "Catégorie:Génocide"
-  },
-  {
-    "nom": "Extermination par le travail",
-    "accroche": "Dans les camps de concentration nazis, l'extermination par le travail était une méthode pour tuer les détenus par les travaux forcés. Dans le cadre de la Shoah, les travaux forcés correspondaient à deux objectifs : à la fois fournir de la main-d'œuvre aux nazis et exterminer des prisonniers. Ces travaux imposés étaient, à dessein, de nature à abattre les prisonniers. Les détenus travaillaient jusqu'à douze heures par",
-    "type": "REEL",
-    "source": "Catégorie:Méthode d'exécution"
-  },
-  {
-    "nom": "Génocide culturel",
-    "accroche": "L’expression « génocide culturel », employée pour décrire la destruction intentionnelle du patrimoine culturel d’un peuple ou d’une nation pour des raisons politiques, militaires, religieuses, idéologiques, économiques, ethniques ou raciales, connait une forme de reconnaissance juridique dans la Déclaration des Nations unies sur les droits des peuples autochtones.",
-    "type": "REEL",
-    "source": "Catégorie:Génocide"
-  },
-  {
-    "nom": "Grossesse forcée",
-    "accroche": "La grossesse forcée est une grossesse imposée par une coercition, physique ou morale, souvent dans le cadre d'un mariage forcé, d'un processus pour obtenir de nouveaux esclaves ou au cours d'un génocide. La grossesse forcée peut constituer un crime contre l'humanité et un crime de guerre. Elle est une variante de coercition reproductive.",
-    "type": "REEL",
-    "source": "Catégorie:Génocide"
-  },
-  {
-    "nom": "Guerre d'anéantissement",
-    "accroche": "Une guerre d'anéantissement, ou guerre d'extermination, est une forme radicalisée de guerre dans laquelle toutes les limites physiques et psychiques observées habituellement sont suspendues.",
-    "type": "REEL",
-    "source": "Catégorie:Génocide"
-  },
-  {
-    "nom": "Raphael Lemkin",
-    "accroche": "Raphaël Lemkin, né le 24 juin 1900 à Azyaryska, actuellement en Biélorussie, et mort le 28 août 1959 à New York, est un juriste juif polonais puis américain, qui forge en 1944 le terme et le concept de génocide et le fait valoir d’abord au tribunal de Nuremberg, puis auprès de l’ONU en 1949.",
-    "type": "REEL",
-    "source": "Catégorie:Génocide"
-  },
-  {
-    "nom": "Massacre génocidaire",
-    "accroche": "Le concept de massacre génocidaire, élaboré par Leo Kuper, désigne des campagnes qui présentent un caractère génocidaire mais leur ampleur est plus restreinte que les génocides massifs comme celui des Tutsi au Rwanda. D'autres auteurs, comme Robert Melson, qui établit la même distinction, considèrent qu'un massacre génocidaire est un « génocide partiel ».",
-    "type": "REEL",
-    "source": "Catégorie:Génocide"
-  },
-  {
-    "nom": "Génocide de peuples autochtones",
-    "accroche": "Les génocides de peuples autochtones est la destruction massive de l'ensemble d'une collectivité ou d'une culture classée parmi les peuples dits autochtones, définis comme étant des minorités ethniques et dont le territoire historique et actuel est intégralement occupé par l'expansion coloniale ou par la formation d'un État-nation dominé par un groupe politique issu d'une puissance coloniale. La controverse porte ava",
     "type": "REEL",
     "source": "Catégorie:Génocide"
   },
@@ -2436,18 +2034,6 @@
     "source": "Catégorie:Armure"
   },
   {
-    "nom": "Cuirasse",
-    "accroche": "La cuirasse est une pièce d'armure formée d'une ou de plusieurs pièces de métal ou de matériau rigide, destinée à protéger la poitrine, constituée d'un plastron et d'une dossière, le plus souvent portée par un soldat.",
-    "type": "REEL",
-    "source": "Catégorie:Armure"
-  },
-  {
-    "nom": "Cuirasse de Ksour Essef",
-    "accroche": "La cuirasse de Ksour Essef est une cuirasse antique retrouvée dans une tombe punique en 1909 non loin de Ksour Essef, en Tunisie.",
-    "type": "REEL",
-    "source": "Catégorie:Armure"
-  },
-  {
     "nom": "Gantelet",
     "accroche": "Un gantelet est le nom donné à différents styles de gants. En général, un gantelet couvre le poignet, la main, les doigts et les avant-bras. Il est utilisé à l'occasion par le pape ou les évêques et est parfois appelé miton, gagne-pain ou main de fer.",
     "type": "REEL",
@@ -2462,12 +2048,6 @@
   {
     "nom": "Ichcahuipilli",
     "accroche": "Les ichcahuipilli étaient des vêtements de protection d'origine aztèque (mexicas). C'était de courtes vestes sans manches qui étaient en coton et rembourrés de \"coton\" brut. Des exemplaires auraient aussi été réalisés en fibre de cactus.",
-    "type": "REEL",
-    "source": "Catégorie:Armure"
-  },
-  {
-    "nom": "Armure japonaise",
-    "accroche": "L’armure japonaise est un équipement traditionnel japonais destiné à la protection individuelle. Ce type d’armure était porté entre autres par les samouraïs et les daïmyos. Elle est constituée de plusieurs parties. L'assemblage des pièces de l'armure est conçu de manière à nuire le moins possible à la mobilité.",
     "type": "REEL",
     "source": "Catégorie:Armure"
   },
@@ -2496,34 +2076,10 @@
     "source": "Catégorie:Armure"
   },
   {
-    "nom": "Partage de l'Afrique",
-    "accroche": "Le partage de l'Afrique désigne le processus de compétition territoriale entre les puissances européennes en Afrique, partie du mouvement général de colonisation de la fin du XIXe siècle. Les deux principaux pays européens concernés étaient la France et le Royaume-Uni. L'Allemagne, l'Italie, le Portugal, la Belgique et l'Espagne y ont aussi participé de manière significative, mais de façon moins importante et souvent",
-    "type": "REEL",
-    "source": "Catégorie:Empire colonial"
-  },
-  {
-    "nom": "Empire d'Oman",
-    "accroche": "L'empire d'Oman était un empire maritime, rivalisant avec le Portugal et la Grande-Bretagne pour le commerce et l'influence dans le golfe Persique et l'océan Indien. Après s'être imposé comme un acteur régional majeur au XVIIIe siècle, l'empire, à son apogée au XIXe siècle, a vu son influence ou son contrôle s'étendre à travers le détroit d'Ormuz jusqu'à l'Iran et au Pakistan actuels, et jusqu'au sud jusqu'au cap Del",
-    "type": "REEL",
-    "source": "Catégorie:Empire colonial"
-  },
-  {
-    "nom": "Principe de l'Exclusif",
-    "accroche": "Le principe de l'Exclusif est le régime sous lequel étaient placés tous les échanges commerciaux entre les colonies et la France aux XVIIe et XVIIIe siècles.",
-    "type": "REEL",
-    "source": "Catégorie:Empire colonial"
-  },
-  {
     "nom": "Thalassocratie",
     "accroche": "Une thalassocratie est un État dont la puissance est fondée principalement sur la domination de la mer. La thalassopolitique occupe alors une place importante des politiques globales de la nation.",
     "type": "REEL",
     "source": "Catégorie:Empire colonial"
-  },
-  {
-    "nom": "Cryptide",
-    "accroche": "Un cryptide est un animal ou une plante dont certaines personnes supposent l’existence, laquelle est étayée par des preuves autoscopiques, testimoniales ou circonstancielles insuffisantes pour être reconnue par la communauté scientifique, comme le Yéti, le Kraken ou le monstre du loch Ness. L'étude de ces êtres cryptiques est appelée cryptozoologie pour les animaux, et cryptobotanique pour les plantes, et est considé",
-    "type": "REEL",
-    "source": "Catégorie:Cryptide"
   },
   {
     "nom": "Dragon",
@@ -2574,26 +2130,8 @@
     "source": "Catégorie:Fantôme"
   },
   {
-    "nom": "Deildegast",
-    "accroche": "Dans le folklore norvégien, le deildegast est un revenant. C'est le fantôme d'un homme qui a, au cours de sa vie, déplacé les bornes délimitant les champs, ce qui constituait un acte grave. Dans le folklore norvégien, les fantômes sont souvent perçus comme des êtres physiques et violents par nature.",
-    "type": "REEL",
-    "source": "Catégorie:Fantôme"
-  },
-  {
-    "nom": "Fête des fantômes",
-    "accroche": "La Fête des fantômes - nom officiel zhongyuanjie 中元节 / 中元節, zhōngyuán jié - est une fête chinoise qui a lieu le 15e jour du septième mois lunaire, dit mois des fantômes. La tradition veut que pendant cette période soient relâchés sur terre les esprits retenus dans les enfers parce qu'ils ne reçoivent pas de culte, ou ne peuvent trouver la paix pour cause de mort violente ou de mauvaise conduite. Ces « esprits orpheli",
-    "type": "REEL",
-    "source": "Catégorie:Fantôme"
-  },
-  {
     "nom": "Feu follet",
     "accroche": "Le feu follet est une manifestation lumineuse ayant l'apparence d'une petite flamme.",
-    "type": "REEL",
-    "source": "Catégorie:Fantôme"
-  },
-  {
-    "nom": "Hantise",
-    "accroche": "La hantise correspond à une situation qui donne l'impression d'une présence « autre », agissant de manière diffuse et invisible. Les éléments de la hantise sont généralement liés à l'au-delà ou aux créatures fantastiques.",
     "type": "REEL",
     "source": "Catégorie:Fantôme"
   },
@@ -2610,12 +2148,6 @@
     "source": "Catégorie:Fantôme"
   },
   {
-    "nom": "Phi Tai Hong",
-    "accroche": "Phi Tai Hong est un fantôme du folklore thaïlandais. C'est l'esprit vengeur et agité d'une personne qui a subi une mort violente ou cruelle.",
-    "type": "REEL",
-    "source": "Catégorie:Fantôme"
-  },
-  {
     "nom": "Poltergeist",
     "accroche": "Un poltergeist, de l'allemand Poltergeist, dérivé de poltern « faire du bruit » et geist « esprit », est un phénomène paranormal consistant à faire des bruits divers, des déplacements, apparitions ou disparitions d'objets et autres phénomènes a priori inexplicables. En général, ils sont considérés comme des phénomènes de « petite hantise » qui seraient liés à la présence d'un adolescent perturbé, par opposition aux p",
     "type": "REEL",
@@ -2628,46 +2160,10 @@
     "source": "Catégorie:Fantôme"
   },
   {
-    "nom": "Sarah Whitehead",
-    "accroche": "Sarah Whitehead serait le nom d'une femme dont le fantôme hanterait la Banque d'Angleterre. Elle est également connue sous le nom de The Bank Nun.",
-    "type": "REEL",
-    "source": "Catégorie:Fantôme"
-  },
-  {
-    "nom": "Spectre de l'église Saint-Martin",
-    "accroche": "Le spectre de l'église Saint-Martin est une créature légendaire qui serait apparue à Pont-à-Mousson en 1623.",
-    "type": "REEL",
-    "source": "Catégorie:Fantôme"
-  },
-  {
-    "nom": "Train fantôme (folklore)",
-    "accroche": "Dans le ghostlore, un train fantôme est un véhicule fantôme sous forme de locomotive ou de train.",
-    "type": "REEL",
-    "source": "Catégorie:Fantôme"
-  },
-  {
-    "nom": "Dorothy Walpole",
-    "accroche": "Dorothy Walpole, de son nom d'épouse Dorothy Townshend, est née le 18 septembre 1686 à Houghton Hall, dans le Norfolk, et décédée le 29 mars 1726. Épouse du vicomte Charles Townshend, c'est une aristocrate britannique dont le fantôme hanterait les châteaux de Raynham Hall, Houghton Hall et Sandringham House, au Royaume-Uni.",
-    "type": "REEL",
-    "source": "Catégorie:Fantôme"
-  },
-  {
     "nom": "Yama",
     "accroche": "Yama est le dieu et juge des morts, souverain des enfers dans l'hindouisme. Il est dit avoir été le premier à faire l'expérience de la mort. Dans le bouddhisme, c'est un dharmapala.",
     "type": "REEL",
     "source": "Catégorie:Divinité de la mort"
-  },
-  {
-    "nom": "Arès",
-    "accroche": "Arès est le dieu de la guerre et de la violence dans la religion grecque antique. Il est le fils de Zeus et de Héra. La mythologie grecque le met souvent en scène.",
-    "type": "REEL",
-    "source": "Catégorie:Divinité de la guerre"
-  },
-  {
-    "nom": "Athéna",
-    "accroche": "Athéna, ou Athéné, est une déesse grecque antique et une des principales divinités des panthéons grecs. Ses pouvoirs, très étendus, concernent principalement la protection des cités, de la vie politique, de l'ordre social et de l'artisanat. Elle est reconnue comme une déesse de la guerre, de la sagesse et de la raison, possédant la mètis, l'intelligence rusée. Fille de Zeus, née en sortant de son crâne, elle entretie",
-    "type": "REEL",
-    "source": "Catégorie:Divinité de la guerre"
   },
   {
     "nom": "Épopée du roi Gesar",
@@ -2692,12 +2188,6 @@
     "accroche": "Le kudurru de Gula est une pierre de délimitation (kudurru) pour la déesse babylonienne Gula. Gula est la déesse de la guérison. Elle date du \nXIVe au XIIIe siècle av. J.-C. Kassite Babylonia, est exposée au musée du Louvre.",
     "type": "REEL",
     "source": "Catégorie:Divinité mésopotamienne"
-  },
-  {
-    "nom": "Archange",
-    "accroche": "Les archanges sont une catégorie d'anges. Ils en constituent le huitième chœur. Leur existence est mentionnée aussi bien dans les religions révélées que dans les monothéismes philosophiques de l’Antiquité, en particulier ceux qui se réclament de Platon et Aristote. Dans la hiérarchie des anges, les archanges forment le second niveau, juste au-dessus des anges eux-mêmes.",
-    "type": "REEL",
-    "source": "Catégorie:Archange"
   },
   {
     "nom": "Azraël",
@@ -2754,20 +2244,8 @@
     "source": "Catégorie:Trou noir"
   },
   {
-    "nom": "Évaporation des trous noirs",
-    "accroche": "L'évaporation des trous noirs, qui se traduit par le rayonnement de Hawking, est le phénomène selon lequel un observateur regardant un trou noir peut détecter un infime rayonnement de corps noir, évaporation des trous noirs, émanant de la zone proche de son horizon des événements.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
     "nom": "Gravastar",
     "accroche": "Un gravastar est un objet céleste hypothétique, qui pourrait être une alternative à la notion de trou noir. Le terme est un mot-valise anglais, pour gravitational vacuum star.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
-    "nom": "Limite de Bekenstein",
-    "accroche": "En physique, la limite de Bekenstein est une limite supérieure à l'entropie S, ou l'information I qui peut être contenue dans une région finie donnée de l'espace qui contient une quantité finie d'énergie ou, réciproquement, la quantité maximum d'information requise pour décrire parfaitement un système physique donné jusqu'au niveau quantique. Elle implique que l'information d'un système physique, ou l'information néc",
     "type": "REEL",
     "source": "Catégorie:Trou noir"
   },
@@ -2780,12 +2258,6 @@
   {
     "nom": "Mur de feu",
     "accroche": "Le mur de feu est, en physique théorique, un phénomène hypothétique qui se produirait à l'horizon des événements d'un trou noir. Il est en effet prédit qu'il existe une zone de grande densité énergétique autour d'un trou noir, créée par le bris d'intrications quantiques généré par le rayonnement de Hawking.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
-    "nom": "Ordinateur trou noir",
-    "accroche": "Un ordinateur trou noir  ou ordinateur cosmique quantique est un modèle de calcul ou de stockage de données hypothétique explorant les limites de la notion de calcul. Il peut être possible, en théorie, d'utiliser un trou noir comme dispositif de calcul ou de stockage de données, s'il est possible de trouver un mécanisme pratique pour en extraire l'information. Ce mécanisme pourrait être envisagé en exploitant l'évapo",
     "type": "REEL",
     "source": "Catégorie:Trou noir"
   },
@@ -2850,56 +2322,14 @@
     "source": "Catégorie:Trou noir"
   },
   {
-    "nom": "Température de Hawking",
-    "accroche": "Dans le domaine des trous noirs, la température de Hawking est la température du rayonnement émis par un trou noir dans le cadre de l'effet Hawking, phénomène qui voit les trous noirs émettre un très faible rayonnement thermique en raison d'effets quantiques. Elle est nommée en l'honneur du physicien anglais Stephen Hawking qui l'a découverte en 1974.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
-    "nom": "Théorème de calvitie",
-    "accroche": "Le théorème de calvitie est, en relativité générale, le théorème en vertu duquel tout trou noir astrophysique est entièrement décrit par la métrique de Kerr-Newman, c'est-à-dire par sa position et son moment linéaire et par exactement trois autres paramètres, à savoir : sa masse, sa charge électrique et son moment cinétique, et ce quel que soit son mode de formation et la nature de la matière qui a servi à le former.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
     "nom": "Trou blanc",
     "accroche": "Un trou blanc, aussi appelé fontaine blanche, est un objet théorique susceptible d'exister au sens où il peut être décrit par les lois de la relativité générale, mais dont l'existence dans l'Univers est considérée comme hautement spéculative. Il est décrit par certaines solutions mathématiques de type trou noir dans lesquelles des géodésiques sont issues d'une singularité gravitationnelle ou d'un horizon. Il formerai",
     "type": "REEL",
     "source": "Catégorie:Trou noir"
   },
   {
-    "nom": "Trou noir acoustique",
-    "accroche": "Un trou noir acoustique est un dispositif expérimental, piégeant les sons, construit pour étudier par analogie les propriétés associées aux trous noirs, objets cosmiques si denses qu'ils piègent la lumière.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
-    "nom": "Trou noir binaire",
-    "accroche": "Un trou noir binaire ou un système binaire de trous noirs est un système binaire coalescent d'objets compacts dont les deux composantes sont des trous noirs en orbite l'un autour de l'autre. Ils sont l'une des plus grandes sources d'ondes gravitationnelles de l'univers observable.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
     "nom": "Trou noir de Kerr",
     "accroche": "En astrophysique, un trou noir de Kerr, ainsi désigné en l'honneur du mathématicien néozélandais Roy Kerr, est un trou noir en rotation et dépourvu de charge électrique.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
-    "nom": "Trou noir de Schwarzschild",
-    "accroche": "En astrophysique, le trou noir de Schwarzschild est le plus simple modèle de trous noirs. Il est l'analogue, en relativité générale, d'une masse ponctuelle en gravitation newtonienne. Il consiste, par définition, en un trou noir :dont la masse est constante et strictement positive : ;\ndont la charge électrique est nulle : ;\ndont le moment cinétique est nul :, c'est-à-dire qui n'est pas en rotation ;\ndont la singulari",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
-    "nom": "Trou noir primordial",
-    "accroche": "Un trou noir primordial est un type de trou noir hypothétique formé à l'époque de l'Univers primordial dans les régions extrêmement denses. Dans les premiers instants de l'Univers selon la théorie du Big Bang, la pression et la température étaient si élevées que de simples fluctuations de densité de la matière suffisaient pour donner naissance à un trou noir. Alors que la plupart des régions de hautes densités ont ét",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir"
-  },
-  {
-    "nom": "Trou noir virtuel",
-    "accroche": "Un trou noir virtuel est, en gravité quantique, un trou noir qui a une existence temporaire résultant d'une fluctuation quantique de l'espace-temps. Les trous noirs virtuels illustrent les phénomènes de mousse quantique et sont des analogues gravitationnels aux paires virtuelles électron-positron résultant de l'électrodynamique quantique. Des arguments théoriques suggèrent que des trous noirs virtuels pourraient avoi",
     "type": "REEL",
     "source": "Catégorie:Trou noir"
   },
@@ -2940,12 +2370,6 @@
     "source": "Catégorie:Affaire Dreyfus"
   },
   {
-    "nom": "L'Armée et l'affaire Dreyfus",
-    "accroche": "L'Armée dans l'Affaire Dreyfus traite du rôle que va jouer l'Etat-Major français dans les accusations et le procès du capitaine Dreyfus.",
-    "type": "REEL",
-    "source": "Catégorie:Affaire Dreyfus"
-  },
-  {
     "nom": "Armand Cochefert",
     "accroche": "Armand Cochefert, né le 16 mars 1850 à Paris et mort le 6 septembre 1911 dans la même ville, est un policier français, chef du service de la Sûreté entre 1894-1902, qui fut un des protagonistes de l'Affaire Dreyfus.",
     "type": "REEL",
@@ -2958,26 +2382,8 @@
     "source": "Catégorie:Affaire Dreyfus"
   },
   {
-    "nom": "Émeutes antijuives en Algérie",
-    "accroche": "Les émeutes antijuives de 1898 en Algérie sont une série d'attaques violentes contre la communauté juive en Algérie française, qui se déroulent du 18 au 27 janvier 1898. Les émeutes signent l'apogée de la crise antijuive (1895-1902) que connut l'Algérie française. Dirigées par Max Régis on recensera 138 attaques de magasins et plusieurs morts. Plus de 700 individus furent condamnés à des peines de prison.",
-    "type": "REEL",
-    "source": "Catégorie:Affaire Dreyfus"
-  },
-  {
     "nom": "J'accuse…!",
     "accroche": "« J'accuse…!  » est le titre d'un article rédigé par Émile Zola au cours de l'affaire Dreyfus et publié dans le journal L'Aurore no 87 du 13 janvier 1898 sous la forme d'une lettre ouverte au président de la République française, Félix Faure.",
-    "type": "REEL",
-    "source": "Catégorie:Affaire Dreyfus"
-  },
-  {
-    "nom": "Ligue des patriotes",
-    "accroche": "La Ligue des patriotes est fondée le 18 mai 1882 par Paul Déroulède. Elle est l'un des mouvements pionniers du nationalisme français.",
-    "type": "REEL",
-    "source": "Catégorie:Affaire Dreyfus"
-  },
-  {
-    "nom": "Maison d'Alfred Dreyfus",
-    "accroche": "La Maison d'Alfred Dreyfus est un monument historique de Guyane situé dans la ville de Cayenne sur l'île du Diable.",
     "type": "REEL",
     "source": "Catégorie:Affaire Dreyfus"
   },
@@ -3038,12 +2444,6 @@
   {
     "nom": "Daniel Ellsberg",
     "accroche": "Daniel Ellsberg, né le 7 avril 1931 à Chicago (Illinois) et mort le 16 juin 2023 à Kensington (Californie), est un économiste et un analyste américain. Alors qu'il est employé par la RAND Corporation, il provoque une controverse politique nationale quand il remet les Pentagon Papers en 1971 au New York Times, 7 000 pages de documentation top-secrète du département de la Défense des États-Unis concernant le processus",
-    "type": "REEL",
-    "source": "Catégorie:Scandale du Watergate"
-  },
-  {
-    "nom": "États-Unis contre Nixon",
-    "accroche": "États-Unis contre Nixon, 418 U.S 683 (1974), est une décision historique de la Cour suprême des États-Unis dans laquelle la Cour a ordonné à l'unanimité au président Richard Nixon de remettre à une Cour de district fédéral les enregistrements audio et autres documents requis dans le cadre du scandale du Watergate.",
     "type": "REEL",
     "source": "Catégorie:Scandale du Watergate"
   },
@@ -3354,12 +2754,6 @@
     "source": "Catégorie:Blasphème"
   },
   {
-    "nom": "Boycott des produits français",
-    "accroche": "Le boycott des produits français est une campagne de boycott répondant à la republication de caricatures de Charlie Hebdo, jugées offensantes envers le prophète Mahomet, sur les façades des hôtels de ville de Toulouse et Montpellier, en parallèle à des déclarations du président français Emmanuel Macron s'engageant, lors de la cérémonie d'hommage au professeur Samuel Paty, assassiné le 16 octobre 2020 après avoir diff",
-    "type": "REEL",
-    "source": "Catégorie:Blasphème"
-  },
-  {
     "nom": "Caricatures de Mahomet",
     "accroche": "Les caricatures de Mahomet sont des dessins humoristiques de Mahomet, considéré comme le dernier prophète de Dieu (Allah) par l'islam. Comme aucune source ne permet de connaître son apparence, toute représentation graphique est nécessairement une œuvre d'imagination, comme dans le Jami al-tawarikh, car historiquement, l'Islam n'a pas toujours interdit les représentations figuratives. Considérer une telle œuvre comme",
     "type": "REEL",
@@ -3378,18 +2772,6 @@
     "source": "Catégorie:Blasphème"
   },
   {
-    "nom": "Crime",
-    "accroche": "Un crime est une violation grave du droit. D'une manière générale, il s'agit d'un acte considéré comme injuste par la législation, pour lequel elle prévoit une sanction.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Criminalité",
-    "accroche": "La criminalité est une catégorie pénale et policière par laquelle sont définis quels actes, au sein d’une société, sont considérés comme constituant des délits ou des crimes. Elle est la transgression non tolérée par la société des normes juridiques en place.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
     "nom": "Armée roulante",
     "accroche": "L'armée roulante était à la fin du XVIIIe siècle et au XIXe siècle l'ensemble des individus suivant irrégulièrement les troupes en opération.",
     "type": "REEL",
@@ -3398,24 +2780,6 @@
   {
     "nom": "Artnapping",
     "accroche": "L'artnapping est une pratique illégale qui consiste à voler une œuvre d'art à un musée ou à un particulier, dans le but de la restituer à son propriétaire contre une rançon, sans impliquer la police. L'artnapping évite au voleur d'avoir à chercher un receleur ou un acheteur. La compagnie d'assurances du propriétaire a intérêt à payer la rançon si son montant est inférieur à la valeur de l'œuvre qu'elle devrait verser",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Attaque à main armée",
-    "accroche": "Une attaque à main armée, un braquage, ou un hold-up, est un vol sous la menace d'une arme dans une banque ou dans un magasin généralement dans le but d'y dérober beaucoup d'argent ou des objets de valeur. Dans la plupart des juridictions nationales le braquage est un crime. Il est appelé vol qualifié dans les pays de common law.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Bandit",
-    "accroche": "Un bandit est une personne poursuivie par les autorités, donc hors-la-loi.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Banditisme",
-    "accroche": "Le terme banditisme désigne l'ensemble des actes criminels exécutés de façon organisée. Il peut être synonyme de brigandage et de gangstérisme, terme dérivé du mot anglais gangster.",
     "type": "REEL",
     "source": "Catégorie:Criminalité"
   },
@@ -3432,38 +2796,8 @@
     "source": "Catégorie:Criminalité"
   },
   {
-    "nom": "Brigandage",
-    "accroche": "Le brigandage désigne les crimes commis avec violence et à main armée, le plus souvent par des malfaiteurs réunis en troupe. Ce terme est utilisé depuis l'Antiquité pour qualifier les vols, les viols et les enlèvements qui ont lieu sur terre ; on parle aussi de brigandage maritime pour désigner « les actes de vol à main armée commis dans des espaces maritimes sous souveraineté étatique ».",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Cambriolage",
-    "accroche": "Un cambriolage est la violation de lieu privé, l'entrée dans un lieu sans autorisation, généralement par effraction, dans l'intention d'y commettre un vol.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Course-poursuite",
-    "accroche": "Le terme course-poursuite peut faire référence à une poursuite entre deux personnes ou deux groupes de personnes. La course-poursuite s’opère généralement entre délinquant et police, ou entre des groupes de délinquants.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
     "nom": "Crime d'État",
     "accroche": "Un crime d'État est un crime commis par un ou des représentants élus ou désignés d'un État souverain. Il est perpétré par les moyens qui relèvent de l'autorité souveraine, comme l'administration et les forces armées. En droit, il serait imputable à l'Etat en tant que personne morale. Le caractère souverain de l'Etat n'est pas alors déterminant dans l'approche de ses crimes par le droit pénal.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Dealer",
-    "accroche": "Un dealer, ou dealeur, est un revendeur de drogue, produits illicites ou dopants. Le terme est la forme réduite en français de l'anglais drug-dealer, litt. « distributeur de drogues », de drug « drogue » et (to) deal « distribuer », « faire le commerce de ». Il est qualifié d'« emprunt snob intégré », en concurrence avec « revendeur de drogue », par le lexicographe Jean Tournier.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Gangster",
-    "accroche": "Un gangster est un malfaiteur. Le terme est devenu particulièrement évocateur sous le régime de la prohibition aux États-Unis. Son symbole reste sans conteste Al Capone, et la ville du gangstérisme, Chicago.",
     "type": "REEL",
     "source": "Catégorie:Criminalité"
   },
@@ -3486,12 +2820,6 @@
     "source": "Catégorie:Criminalité"
   },
   {
-    "nom": "Pillage",
-    "accroche": "Le pillage est un acte de guerre ou de banditisme de masse qui tient de la destruction et du vol massif.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
     "nom": "Piqûre sauvage",
     "accroche": "Le phénomène des piqûres sauvages est un phénomène initialement signalé au Royaume-Uni et en Irlande où des personnes, généralement des jeunes femmes, auraient été victimes d'une injection subreptice de produits non identifiés, supposément des sédatifs, généralement en boite de nuit, lors de festivals, en concert, mais aussi dans la rue. Certaines victimes ont présenté des symptômes tels qu'une sédation et une amnési",
     "type": "REEL",
@@ -3510,98 +2838,8 @@
     "source": "Catégorie:Criminalité"
   },
   {
-    "nom": "Psychopathie",
-    "accroche": "La psychopathie est un trouble de la personnalité, caractérisé par un comportement antisocial, un manque de remords et un manque de « comportements humains ». Elle est généralement associée dans la culture populaire à un mode de vie criminel et instable, voire à des sens totalement erronés allant de la perversion des tueurs en série à la psychorigidité hygiénique — bien que cette notion recouvre et parfois distingue",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Racket",
-    "accroche": "Le racket est défini par le Code pénal comme étant une forme de « vol avec violence » ou d'« extorsion », selon les circonstances.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Strangulation",
-    "accroche": "La strangulation ou l'étranglement est l'action de serrer l'avant du cou pour comprimer les veines jugulaires, les artères carotides et/ou la trachée. Elle peut causer l'évanouissement puis la mort par asphyxie.",
-    "type": "REEL",
-    "source": "Catégorie:Méthode d'exécution"
-  },
-  {
-    "nom": "Trafic d'armes",
-    "accroche": "Le trafic d'armes consiste à approvisionner en armes et/ou en munitions une entité en violant les réglementations internationales ou nationales sur les ventes d'armes. Sa définition reste floue, nombre de ventes d'armes se faisant sur le « marché gris » de l'armement.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Trafic d'organes",
-    "accroche": "Le trafic d'organes est l'exercice illégal du commerce d'organes, il comprend le prélèvement d'un organe ou d'un tissu humain sur des personnes vivantes ou décédées, en vue d'une transplantation. Le trafic d'organes est une transplantation commerciale où il y a un profit financier ou des transplantations qui ont lieu en dehors des systèmes médicaux nationaux. Il existe une demande mondiale croissante d'organes humain",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Trafic de cadavres",
-    "accroche": "Le trafic de cadavres est une activité illicite dont l'objectif est la mise à disposition de cadavres humains à ceux qui étudient l'anatomie ou pour en faire des poudres supposées avoir des vertus médicinales. Motivé par l'engouement pour la mummia, poudre issue des momies égyptiennes, ou par les dissections publiques pratiquées dans les théâtres anatomiques à compter du milieu du XVIe siècle, il donna lieu à toutes",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Trafic de femmes",
-    "accroche": "Le trafic de femmes est une forme de trafic d'êtres humains. Il est lié au proxénétisme et aux réseaux de prostitution forcée, au tourisme sexuel et au trafic de main-d'œuvre illégale mais aussi à l'esclavage domestique, au travail forcé, à la mendicité forcée et même parfois au mariage forcé.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Trafic de stupéfiants",
-    "accroche": "Le trafic de stupéfiants, trafic de drogue ou narcotrafic est l'ensemble des échanges commerciaux illégaux de substances psychotropes réglementées par les différentes conventions de l’ONU.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Trahison",
-    "accroche": "La trahison est le fait d'abandonner, de livrer à ses ennemis ou de tromper la confiance d'un groupe, d'une personne ou de principes.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Traite des Blanches",
-    "accroche": "La traite des Blanches désigne le trafic sexuel de femmes blanches. Elle est sujette à scandale à la fin du XIXe siècle et au début du XXe siècle.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Tuerie de masse",
-    "accroche": "Une tuerie de masse est l'assassinat de plusieurs personnes en une courte période. Le Federal Bureau of Investigation des États-Unis (FBI) les définit comme quatre meurtres ou plus survenant lors d'un événement particulier, sans répit entre les meurtres. Elle survient typiquement en un même lieu, où un nombre important de victimes sont tuées par un individu. Les tueries de masse se soldent généralement par le suicide",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Vente d'organes",
-    "accroche": "La vente d'organes consiste à vendre ses organes, par opposition au don d'organes ou au trafic d'organes.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Attaque au véhicule-bélier",
-    "accroche": "Une attaque au véhicule-bélier est l'utilisation criminelle d'un véhicule terrestre à moteur, généralement une voiture ou un camion, comme arme par destination pour commettre un meurtre de masse. Le véhicule est conduit :soit dans la foule d'une zone piétonne ;\nsoit sur la façade d'un édifice afin de la démolir pour y pénétrer.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
     "nom": "Vol à la ramastic",
     "accroche": "Le vol à la ramastic ou à la ramastique est une escroquerie décrite par Vidocq au XIXe siècle.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Vol aggravé",
-    "accroche": "Un vol aggravé est une infraction pénale où la loi prévoit une peine plus lourde que la peine pour vol simple en raison des circonstances aggravantes au vol.",
-    "type": "REEL",
-    "source": "Catégorie:Criminalité"
-  },
-  {
-    "nom": "Voleur",
-    "accroche": "Un voleur est une personne qui effectue un vol. Par extension, ce terme s'applique aux personnes morales. Il s'applique également à tous les êtres vivants.",
     "type": "REEL",
     "source": "Catégorie:Criminalité"
   },
@@ -3626,12 +2864,6 @@
   {
     "nom": "Dignitas",
     "accroche": "Dignitas est une association suisse fournissant des services d'aide au suicide et basée dans le village de Forch, sur les bords du lac de Zurich. Elle a notamment aidé Sir Edward Downes, chef d'orchestre britannique, et son épouse à mettre fin à leur vie en juillet 2009.",
-    "type": "REEL",
-    "source": "Catégorie:Euthanasie"
-  },
-  {
-    "nom": "Droit de mourir",
-    "accroche": "Le droit à mourir, également appelé droit de mourir ou droit à la mort, désigne un concept éthique et juridique selon lequel une personne doit pouvoir choisir de mettre fin à sa vie ou de recourir à l'euthanasie volontaire. Ce droit est principalement évoqué dans le cas de personnes atteintes d'une maladie en phase terminale ou qui ne souhaitent plus poursuivre leur vie dans certaines circonstances. Il peut notamment",
     "type": "REEL",
     "source": "Catégorie:Euthanasie"
   },
@@ -3828,20 +3060,8 @@
     "source": "Catégorie:Mutinerie en prison"
   },
   {
-    "nom": "Soulèvement de prisonniers",
-    "accroche": "Une émeute en prison est un acte de rébellion ou de désordre concerté d'un groupe de détenus contre l'administration pénitentiaire, les agents pénitentiaires ou encore d'autres groupes de détenus.",
-    "type": "REEL",
-    "source": "Catégorie:Mutinerie en prison"
-  },
-  {
     "nom": "Affaire Seznec",
     "accroche": "L’affaire Seznec est une affaire criminelle célèbre dans laquelle Guillaume Seznec est reconnu coupable, en 1924, du meurtre de Pierre Quéméneur, conseiller général du Finistère, et de faux en écriture privée. Par la suite, le jugement fait l’objet de quinze demandes de révision entre 1925 et 2026, illustrant le combat mené par la famille de Seznec, sa femme d'abord, puis l'une de ses filles à partir des années 1930,",
-    "type": "REEL",
-    "source": "Catégorie:Bagne en Guyane française"
-  },
-  {
-    "nom": "Au bagne",
-    "accroche": "Albert Londres, né le 1er novembre 1884 à Vichy et disparu en mer dans l'incendie du Georges Philippar le 16 mai 1932 dans le golfe d'Aden, au large du protectorat d'Aden, dans l'océan Indien, est un journaliste, grand reporter et écrivain français. Il a donné son nom au prix récompensant chaque année en France un reportage de qualité et reste une référence pour le journalisme d'investigation. Il est aussi considéré",
     "type": "REEL",
     "source": "Catégorie:Bagne en Guyane française"
   },
@@ -3972,18 +3192,6 @@
     "source": "Catégorie:Bateau de contrebande"
   },
   {
-    "nom": "Plagiat",
-    "accroche": "Le plagiat est une faute d'ordre moral, civil ou commercial, qui peut être sanctionnée au pénal. Elle consiste à copier un auteur, ou accaparer l'œuvre d'un créateur dans le domaine des arts, sans le citer ou le dire, ainsi qu'à fortement s'inspirer d'un modèle que l'on omet, délibérément ou par négligence, de désigner. Il est souvent assimilé à un vol immatériel. Certains opèrent une distinction entre le plagiat, em",
-    "type": "REEL",
-    "source": "Catégorie:Plagiat et contrefaçon"
-  },
-  {
-    "nom": "Auto-plagiat",
-    "accroche": "L'auto-plagiat est une forme de plagiat dans laquelle un auteur copie sa propre œuvre pour en faire de nouvelles. D'apparence oxymorique, cette pratique admissible dans le domaine de l'art avec un artiste tel que Andy Warhol qui l'intégra dans son propre style, est cependant prohibée dans le domaine scientifique où la citation de ses travaux antécédents est de mise. En cas de manquement, on parle de fraude par recycl",
-    "type": "REEL",
-    "source": "Catégorie:Plagiat et contrefaçon"
-  },
-  {
     "nom": "Gilles Bernheim",
     "accroche": "Gilles Uriel Bernheim, né le 30 mai 1952 à Aix-les-Bains, est un rabbin français.",
     "type": "REEL",
@@ -3996,18 +3204,6 @@
     "source": "Catégorie:Plagiat et contrefaçon"
   },
   {
-    "nom": "Contrefaçon",
-    "accroche": "La contrefaçon est la reproduction ou l'imitation d'un objet par une entreprise clandestine ou connue qui s'approprie les marques des produits appartenant à une société, d'un document, d'une œuvre ou d'une marchandise, soit en indiquant ou en laissant présumer que la chose est authentique, soit en violation d'un droit de propriété intellectuelle ou du droit d'auteur. Dans tous les cas, il s'agit d'un délit.",
-    "type": "REEL",
-    "source": "Catégorie:Plagiat et contrefaçon"
-  },
-  {
-    "nom": "Contrefaçon horlogère",
-    "accroche": "La contrefaçon horlogère est le processus par lequel des imitations illégales de montres sont produites et distribuées, souvent avec l'intention de tromper les consommateurs en leur faisant croire qu'ils achètent des produits authentiques. Ces contrefaçons peuvent varier en qualité, certaines étant des reproductions grossières, tandis que d'autres sont des imitations de haute qualité qui sont difficilement discernabl",
-    "type": "REEL",
-    "source": "Catégorie:Plagiat et contrefaçon"
-  },
-  {
     "nom": "Controverse autour de Timbaland",
     "accroche": "En janvier 2007, plusieurs sources d'information ont rapporté que Timbaland était accusé d'avoir plagié plusieurs éléments (échantillonnage) dans la chanson « Do It » sur l'album de 2006 Loose par Nelly Furtado sans porter crédit ou donner compensation au véritable auteur. Le titre lui-même était disponible comme cinquième single de Loose le 24 juillet 2007.",
     "type": "REEL",
@@ -4016,18 +3212,6 @@
   {
     "nom": "Cryptomnésie",
     "accroche": "La cryptomnésie, du grec kruptos « caché », « secret » et mnémè « mémoire », « souvenir », littéralement « souvenir caché », est un biais mémoriel par lequel une personne a l'impression erronée d'avoir produit une pensée, alors que cette pensée a été en réalité produite par quelqu'un d'autre. La cryptomnésie peut conduire au plagiat involontaire dont l'auteur fait une expérience amnésique qu'il ne peut distinguer d'u",
-    "type": "REEL",
-    "source": "Catégorie:Plagiat et contrefaçon"
-  },
-  {
-    "nom": "Faux-monnayage",
-    "accroche": "Le faux-monnayage est la contrefaçon de monnaie, et, sur le plan légal et judiciaire, l’infraction consistant à fabriquer, à détenir ou à utiliser de la fausse monnaie.",
-    "type": "REEL",
-    "source": "Catégorie:Plagiat et contrefaçon"
-  },
-  {
-    "nom": "Filigrane",
-    "accroche": "Un filigrane est, en orfèvrerie, un ouvrage fait de fils de métal précieux ou de verre, entrelacés et soudés. Dans l'industrie papetière, un filigrane est un dessin qui apparaît sur certains papiers quand on les regarde par transparence.",
     "type": "REEL",
     "source": "Catégorie:Plagiat et contrefaçon"
   },
@@ -4078,12 +3262,6 @@
     "accroche": "Pentito est utilisé familièrement pour désigner les collaborateurs de justice dans la terminologie de la procédure pénale italienne qui faisaient autrefois partie d'organisations criminelles (mafia) et ont décidé de collaborer avec un procureur.",
     "type": "REEL",
     "source": "Catégorie:Cosa nostra"
-  },
-  {
-    "nom": "Détournement d'avion",
-    "accroche": "Un détournement d'avion est la prise de contrôle d'un avion ou plus par une ou plusieurs personnes. Dans la plupart des cas, ces personnes sont armées et forcent le pilote à se diriger vers l'endroit désiré par les preneurs d'otage. Cet acte est souvent associé au terrorisme.",
-    "type": "REEL",
-    "source": "Catégorie:Détournement d'avion"
   },
   {
     "nom": "D. B. Cooper",
@@ -4162,12 +3340,6 @@
     "accroche": "Le « subterfuge canadien » ou évasion d'Iran est l'opération d'exfiltration d'Iran de six diplomates américains, le 28 janvier 1980. Elle fut organisée conjointement par le gouvernement du Canada et la CIA, après la prise d'otages à l'ambassade américaine de Téhéran qui avait débuté le 4 novembre 1979.",
     "type": "REEL",
     "source": "Catégorie:Mission de sauvetage d'otages"
-  },
-  {
-    "nom": "Otage",
-    "accroche": "Un otage est une personne retenue prisonnière par un preneur d'otage, et dont la vie sauve et la libération dépendent d'une exigence à remplir par une tierce partie. Les armées en guerre ont souvent, par le passé, recouru à cette pratique en territoire ennemi pour assurer la sécurité de leurs troupes ou réprimer des actes hostiles. Ce fut notamment le cas durant les deux Guerres mondiales.",
-    "type": "REEL",
-    "source": "Catégorie:Otage"
   },
   {
     "nom": "Juan Manuel Fangio",
@@ -4254,18 +3426,6 @@
     "source": "Catégorie:Preneur d'otage"
   },
   {
-    "nom": "Démons dans le christianisme",
-    "accroche": "Dans le christianisme, le terme de démon a acquis le sens d'ange déchu, d'esprit du mal ou de diable.",
-    "type": "REEL",
-    "source": "Catégorie:Démon judéo-chrétien"
-  },
-  {
-    "nom": "Diable dans le christianisme",
-    "accroche": "Le diable dans le christianisme est couramment défini comme un ange déchu qui s'est rebellé contre Dieu.",
-    "type": "REEL",
-    "source": "Catégorie:Diable"
-  },
-  {
     "nom": "Mer du Diable",
     "accroche": "La mer du Diable ou le triangle du Dragon partage des caractéristiques étrangement similaires au triangle des Bermudes. Cette région est très fréquentée par les pêcheurs japonais. Les Japonais ont surnommé la zone Ma no Umi (魔の海), la mer du Diable. Les nombreuses et tragiques disparitions ainsi que les événements climatiques inexpliqués qui ont eu lieu là-bas sont à l’origine de ce surnom. Les disparitions de navires",
     "type": "REEL",
@@ -4324,12 +3484,6 @@
     "accroche": "La Pseudomonarchia daemonum (Pseudomonarchie des démons) est un traité en latin écrit à la Renaissance qui présente une nomenclature de la hiérarchie des démons infernaux, leurs attributs, et le moyen de les conjurer.",
     "type": "REEL",
     "source": "Catégorie:Occultisme"
-  },
-  {
-    "nom": "Empoisonnement",
-    "accroche": "Pour la criminologie, l'empoisonnement est le fait de se suicider ou d'attenter à la vie d'autrui par l'emploi ou l'administration de substances (poison) de nature à entraîner la mort.",
-    "type": "REEL",
-    "source": "Catégorie:Empoisonnement"
   },
   {
     "nom": "Toxidrome",
@@ -4448,12 +3602,6 @@
   {
     "nom": "Pierre philosophale",
     "accroche": "La pierre philosophale est une hypothétique substance alchimique.",
-    "type": "REEL",
-    "source": "Catégorie:Alchimie"
-  },
-  {
-    "nom": "Potion",
-    "accroche": "Une potion est une préparation liquide destinée à être bue, variante des philtres, élixir (alchimie), et élixir (pharmacie), aux effets entre autres médicamenteux, stupéfiant, psychotrope, toxique, magique, ou envoûtant...",
     "type": "REEL",
     "source": "Catégorie:Alchimie"
   },
@@ -4596,12 +3744,6 @@
     "source": "Catégorie:Attaque avec une arme chimique"
   },
   {
-    "nom": "Dichlore",
-    "accroche": "Le dichlore (Cl2) est un gaz jaune-vert (chloros signifie « vert » en grec) dans les conditions normales de température et de pression. Il est 2,5 fois plus dense que l'air. Il a une odeur suffocante très désagréable et est extrêmement toxique car il se recombine avec l'humidité des muqueuses et des poumons pour former des acides qui attaquent les tissus.",
-    "type": "REEL",
-    "source": "Catégorie:Gaz de combat"
-  },
-  {
     "nom": "Forestite",
     "accroche": "La forestite est un gaz de combat français constitué d'acide cyanhydrique.",
     "type": "REEL",
@@ -4616,18 +3758,6 @@
   {
     "nom": "Adamsite (arme chimique)",
     "accroche": "L’adamsite ou agent DM (diphénylaminechlorarsine) est un produit chimique toxique, issu de la chimie organique, classé dans les produits organoarséniés qui a été utilisé comme arme chimique, connu comme « agent vomitif » qui, passant au travers des premiers masques à gaz, forçait les soldats à retirer leur masque et à ainsi respirer d'autres gaz toxiques ou à être en état d'incapacité à se battre.",
-    "type": "REEL",
-    "source": "Catégorie:Lacrymogène"
-  },
-  {
-    "nom": "Gaz lacrymogène",
-    "accroche": "Un agent lacrymogène est un composé chimique qui provoque une irritation ou un écoulement lacrymal (larmes). N'importe quelle substance ayant cet effet peut être appelée « lacrymogène ». Cependant, un gaz lacrymogène est une substance chimique choisie pour sa faible toxicité et qui est considérée comme une arme non létale.",
-    "type": "REEL",
-    "source": "Catégorie:Lacrymogène"
-  },
-  {
-    "nom": "2-Chlorobenzylidène malonitrile",
-    "accroche": "Le 2-chlorobenzylidène malonitrile ou gaz CS ou ortho-chloro-benzal malonitrile est un gaz lacrymogène de formule ClC6H4CH=C(CN)2. Un gaz lacrymogène est un composé chimique (souvent produit par une réaction de combustion), qui chez l'humain, produit immédiatement un larmoiement, une irritation de la peau et des muqueuses en général. Les gaz lacrymogènes correspondent à une grande variété de différents composés moléc",
     "type": "REEL",
     "source": "Catégorie:Lacrymogène"
   },
@@ -4896,12 +4026,6 @@
     "source": "Catégorie:Baïonnette"
   },
   {
-    "nom": "Arme contondante",
-    "accroche": "Une arme contondante est une arme qui frappe, qui contusionne. Elle est constituée d'un manche pour la prise en main et d'une partie opposée servant à asséner des coups écrasants et non tranchants. Les gourdins, masses d'armes, marteaux d'armes et les bâtons de combat sont des armes contondantes.",
-    "type": "REEL",
-    "source": "Catégorie:Arme contondante"
-  },
-  {
     "nom": "Coup de crosse",
     "accroche": "Un coup de crosse est le fait de frapper quelqu'un avec la crosse d'une carabine, d'un fusil de chasse ou d'une autre arme longue. Il s'agit d'un cas courant d'utilisation d'une arme à feu comme arme contondante. Le coup de crosse fait partie des principales techniques offensives avec le fusil et la baïonnette en combat rapproché et est la méthode recommandée en combat rapproché si le carabinier n'a pas de baïonnette",
     "type": "REEL",
@@ -4950,12 +4074,6 @@
     "source": "Catégorie:Couteau"
   },
   {
-    "nom": "Couteau de combat",
-    "accroche": "Un couteau de combat est un couteau conçu pour l'usage militaire, spécialement pour le combat rapproché.",
-    "type": "REEL",
-    "source": "Catégorie:Couteau"
-  },
-  {
     "nom": "Couteau de combat Fairbairn-Sykes",
     "accroche": "Le couteau de combat Fairbairn-Sykes est un couteau créé par les capitaines William Ewart Fairbairn et Eric Anthony Sykes, officiers dans la police de Shanghai puis dans l'armée britannique.",
     "type": "REEL",
@@ -4988,12 +4106,6 @@
   {
     "nom": "Khukuri",
     "accroche": "Le khukuri — souvent écrit, de manière impropre, kukri ou khukri — est un couteau népalais, lourd et courbe, utilisé à la fois comme outil et arme. Il fait également partie des armes et de l'héraldique des régiments des combattants Gurkhas. Il est souvent nommé simplement « couteau Gurkha ».",
-    "type": "REEL",
-    "source": "Catégorie:Couteau"
-  },
-  {
-    "nom": "Lancer de couteaux",
-    "accroche": "Le lancer de couteaux est une activité qui peut être, selon le cas, une pratique sportive, une technique de combat, un spectacle ou une activité ludique. Sa pratique sportive a connu un fort essor depuis les années 2015 entrainant la création de nombreux club et la naissance d'un circuit complet de compétition",
     "type": "REEL",
     "source": "Catégorie:Couteau"
   },
@@ -5124,12 +4236,6 @@
     "source": "Catégorie:Fouet"
   },
   {
-    "nom": "Flagellation",
-    "accroche": "La flagellation est un acte qui consiste à fouetter le corps humain avec un fouet, des lanières, ou une tige souple, ou encore tout autre objet du même type.",
-    "type": "REEL",
-    "source": "Catégorie:Fouet"
-  },
-  {
     "nom": "Flagrum",
     "accroche": "Un flagrum est un petit fouet romain principalement utilisé comme châtiment corporel dans le système judiciaire de la Rome antique.",
     "type": "REEL",
@@ -5190,20 +4296,8 @@
     "source": "Catégorie:Arme d'hast"
   },
   {
-    "nom": "Bō",
-    "accroche": "Un bō ou kon, est un très long bâton en bois ou en bambou, parfois recouvert de métal.",
-    "type": "REEL",
-    "source": "Catégorie:Arme d'hast"
-  },
-  {
     "nom": "Épieu",
     "accroche": "L'épieu, épieu de chasse, espié ou pieul à ferrer est un type de lance, munie d'une barre d'arrêt appelée croisette, essentiellement utilisée dans le domaine de la chasse au gros gibier comme le sanglier, le cerf ou l'ours. Elle peut être également utilisée dans le domaine militaire pour combattre les ennemis.",
-    "type": "REEL",
-    "source": "Catégorie:Arme d'hast"
-  },
-  {
-    "nom": "Lance",
-    "accroche": "La lance est un type d'arme longue, composée d'une pointe offensive — en pierre, métal ou en bois durci — et d'une longue hampe destinée à la manier. Elle fait partie des « armes d'hast » et des armes de jet, reposant sur l'usage de la distance entre porteur et cible, par opposition aux « armes de poing » destinées à être maniées directement près du corps.",
     "type": "REEL",
     "source": "Catégorie:Arme d'hast"
   },
@@ -5222,12 +4316,6 @@
   {
     "nom": "Pertuisane",
     "accroche": "Une pertuisane est une lance dont le fer se divise à sa base, principalement utilisée en Europe entre le XVe siècle et le XVIIIe siècle.",
-    "type": "REEL",
-    "source": "Catégorie:Arme d'hast"
-  },
-  {
-    "nom": "Pique (arme)",
-    "accroche": "Une pique est une longue lance portée par un fantassin appelé piquier. Il s'agit d'une arme d'hast principalement destinée à contrer les charges de cavalerie et à charger les piquiers adverses.",
     "type": "REEL",
     "source": "Catégorie:Arme d'hast"
   },
@@ -5268,26 +4356,8 @@
     "source": "Catégorie:Arme de jet"
   },
   {
-    "nom": "Boomerang",
-    "accroche": "Un boomerang est un outil construit avec des profils porteurs lui permettant de revenir, en tournant sur lui-même, vers le lanceur. L'impulsion initiale et les forces exercées sur les pales au cours de leur rotation, notamment la force et la direction du vent, déterminent la forme de la trajectoire.",
-    "type": "REEL",
-    "source": "Catégorie:Arme de jet"
-  },
-  {
     "nom": "Chakram",
     "accroche": "Le chakram, ou chakkar, chacar, chakra, ou chacra, est une arme qui était utilisée en Inde ; principalement par les sikhs, notamment par l'ordre des Nihang. C'est un anneau plat avec un côté tranchant, d'un diamètre de 5 à 12 pouces, d'une largeur de 0,5 à 1,5 pouces. Sa portée effective est de 40 à 50 mètres. Grâce à sa forme aérodynamique, il était peu dévié par le vent. Le chakram peut être lancé tout comme un fri",
-    "type": "REEL",
-    "source": "Catégorie:Arme de jet"
-  },
-  {
-    "nom": "Fronde (arme)",
-    "accroche": "La fronde est une arme individuelle de trait, constituée d’une poche prolongée à chaque extrémité par des lanières, utilisée pour lancer des projectiles L’utilisateur place le projectile dans la poche, fait tournoyer la fronde rapidement, le projectile étant à l’extrémité du cercle décrit, pour donner de la vitesse, puis libère le projectile à un moment précis. La fronde, de fabrication facile et légère à transporter",
-    "type": "REEL",
-    "source": "Catégorie:Arme de jet"
-  },
-  {
-    "nom": "Harpon",
-    "accroche": "Un harpon est une arme constituée d'une ou plusieurs pointes munies de crochets. Comme l'ardillon d'un hameçon, ces crochets sont destinés à empêcher le harpon de ressortir de la proie une fois qu'elle a été frappée. \nLe harpon est généralement employé pour la pêche, tant aux poissons qu'aux grands mammifères marins tels que la baleine, mais son usage peut être envisagé pour la chasse.",
     "type": "REEL",
     "source": "Catégorie:Arme de jet"
   },
@@ -5334,12 +4404,6 @@
     "source": "Catégorie:Poignard"
   },
   {
-    "nom": "Sabre",
-    "accroche": "Le sabre est une arme blanche d'estoc et de taille, dont on utilise la pointe et le tranchant. Il est souvent courbe mais peut aussi être droit. Sa véritable caractéristique distinctive est son tranchant unique ; toutefois en escrime moderne, le sabre, arme conventionnelle, peut frapper d'estoc, de taille et de contre-taille tandis que le fleuret et l'épée sont uniquement des armes d'estoc. Le sabre peut être utilisé",
-    "type": "REEL",
-    "source": "Catégorie:Sabre"
-  },
-  {
     "nom": "Chachka",
     "accroche": "La chachka est un sabre d’origine circassienne faisant partie de l’armement traditionnel des Cosaques. Depuis 1881, la chachka équipait la cavalerie, les officiers ainsi que les artilleurs de l’armée impériale russe.",
     "type": "REEL",
@@ -5380,12 +4444,6 @@
     "accroche": "Le sabre d'abordage est une arme blanche offensive en usage dans la marine. Il s'agit d'une sorte de sabre court à la lame épaisse, servant à la fois d'arme et d'outil.",
     "type": "REEL",
     "source": "Catégorie:Sabre"
-  },
-  {
-    "nom": "Arbalète",
-    "accroche": "L'arbalète est une arme de trait, constituée d'un arc monté sur un fût et lançant des projectiles appelés « carreaux ». Sa puissance et sa précision sont supérieures à celles d'un arc classique, mais la durée nettement plus longue de son rechargement la pénalise.",
-    "type": "REEL",
-    "source": "Catégorie:Arme de trait"
   },
   {
     "nom": "Arbalète géante",
@@ -5646,32 +4704,8 @@
     "source": "Catégorie:Personnalité politique renversée par un coup d'État"
   },
   {
-    "nom": "Dictature militaire",
-    "accroche": "Une dictature militaire est un gouvernement dictatorial dirigé directement par des membres de l'armée et généralement instauré à la suite d'un coup d'État.",
-    "type": "REEL",
-    "source": "Catégorie:Dictature militaire"
-  },
-  {
-    "nom": "Conseil militaire suprême",
-    "accroche": "Le Conseil militaire suprême était l'organe qui a dirigé le Nigeria après le coup d'État nigérian de 1983. Son président, Muhammadu Buhari, était le chef de l'État. Cela a duré jusqu'en 1985 lorsque, à la suite d'un autre coup d'État, Ibrahim Babangida a remplacé le corps par un nouveau Conseil de gouvernement des forces armées.",
-    "type": "REEL",
-    "source": "Catégorie:Dictature militaire"
-  },
-  {
-    "nom": "Dictature des colonels",
-    "accroche": "La dictature des colonels est le nom donné au pouvoir politique en place en Grèce du 21 avril 1967 au 24 juillet 1974. Elle est parfois aussi appelée dictature du 21 avril. Après octobre 1967, elle est parfois simplement évoquée avec le terme de « junte » ou « junte des colonels ».",
-    "type": "REEL",
-    "source": "Catégorie:Dictature militaire"
-  },
-  {
     "nom": "El Stronato",
     "accroche": "El Stronato est le nom donné au Paraguay à la dictature militaire d'Alfredo Stroessner, qui est instaurée le 15 août 1954, trois mois après le coup d'État perpétré par ce dernier. La dictature met ainsi fin à la Troisième République. Elle dure près de trente-cinq ans, jusqu'au renversement du dictateur lors du coup d'État des 2 et 3 février 1989, puis l'instauration en 1992 de la Quatrième République.",
-    "type": "REEL",
-    "source": "Catégorie:Dictature militaire"
-  },
-  {
-    "nom": "État russe",
-    "accroche": "L'État russe (en russe : Россійское Государство, romanisé : Rossiyskoye Gosudarstvo) était un État antibolchevique de l'Armée blanche proclamé par l'Acte de la Conférence d'État d'Oufa du 23 septembre 1918, « Sur la formation du pouvoir suprême de toute la Russie » au nom de la « restauration de l'unité de l'État et de l'indépendance de la Russie » affectée par les événements révolutionnaires de 1917, la Révolution d",
     "type": "REEL",
     "source": "Catégorie:Dictature militaire"
   },
@@ -5684,12 +4718,6 @@
   {
     "nom": "Décennie infâme",
     "accroche": "Il est d’usage en Argentine de désigner par Décennie infâme la période de l’histoire politique de ce pays s'étendant du 6 septembre 1930, date du coup d’État civico-militaire qui renversa le président Hipólito Yrigoyen, jusqu’au 4 juin 1943, date du coup d’État militaire qui destitua le président en exercice Ramón Castillo. Le terme Décennie infâme, qui fut forgé et appliqué à cette période par l’historien autodidact",
-    "type": "REEL",
-    "source": "Catégorie:Régime issu d'un coup d'État"
-  },
-  {
-    "nom": "Dictature militaire de l'Uruguay",
-    "accroche": "La dictature militaire de l'Uruguay commença avec le coup d'État du 27 juin 1973. Après l'échec du plébiscite de 1980, les militaires entamèrent une relative ouverture politique, qui conduit finalement aux premières élections démocratiques en 1984.",
     "type": "REEL",
     "source": "Catégorie:Régime issu d'un coup d'État"
   },
@@ -5808,12 +4836,6 @@
     "source": "Catégorie:Acte de piraterie historique"
   },
   {
-    "nom": "Piraterie moderne",
-    "accroche": "La piraterie moderne est l'ensemble des activités maritimes illégales en regard des lois internationales. Ces activités, fondées sur la violence et la contrainte, comprennent l'enlèvement de personnes avec demande de rançon, le vol, le meurtre et le sabotage. Version moderne de la célèbre piraterie du XVIIIe siècle, la piraterie moderne touche particulièrement la corne de l'Afrique, obligeant les flottes militaires à",
-    "type": "REEL",
-    "source": "Catégorie:Acte de piraterie moderne"
-  },
-  {
     "nom": "Arctic Sea",
     "accroche": "Le MV Arctic Sea est un navire de charge (vraquier) qui a été détourné en juillet/août 2009. Exploité par la Solchart Management AB d'Helsinki en Finlande, il appartient alors à l'entreprise Arctic Sea Ltd basée à Malte.",
     "type": "REEL",
@@ -5896,18 +4918,6 @@
     "accroche": "La bataille navale du lac Poyang (鄱陽湖之戰) a lieu entre le 30 août et le 4 octobre 1363 et est l'une des batailles finales menant à la chute des Mongols de la dynastie Yuan. À cette époque de nombreux groupes rebelles tentent de renverser la dynastie régnante, parmi lesquels les plus puissants sont les Ming, les Han et les Wu.",
     "type": "REEL",
     "source": "Catégorie:Bataille navale au Moyen Âge"
-  },
-  {
-    "nom": "Opération militaire amphibie",
-    "accroche": "Une opération militaire amphibie est une opération militaire comprenant une composante navale suivie d'une composante terrestre. Il s'agit généralement d'un débarquement suivi d'une invasion terrestre par les troupes débarquées sur le sol adverse depuis des navires de débarquement. Elle peut être appuyée par des bombardements ou des parachutages de troupes derrière les lignes ennemies, comme ce fut le cas durant l'op",
-    "type": "REEL",
-    "source": "Catégorie:Opération militaire amphibie"
-  },
-  {
-    "nom": "Débarquement",
-    "accroche": "Un débarquement est une opération militaire amphibie visant à déposer sur une côte des soldats et du matériel militaire depuis des navires de débarquement en vue d'une invasion.",
-    "type": "REEL",
-    "source": "Catégorie:Opération militaire amphibie"
   },
   {
     "nom": "Expédition de la Weser",
@@ -6002,12 +5012,6 @@
   {
     "nom": "Étoile jaune",
     "accroche": "L’étoile jaune est un dispositif de discrimination et de marquage imposé par l’Allemagne nazie aux Juifs résidant dans les zones conquises au cours de la Seconde Guerre mondiale, avec peu d’exemptions.",
-    "type": "REEL",
-    "source": "Catégorie:Répression politique et extermination sous le Troisième Reich"
-  },
-  {
-    "nom": "Expérimentation médicale nazie",
-    "accroche": "L’expérimentation médicale nazie désigne les expériences médicales pratiquées en vertu de l'idéologie nazie par des médecins SS sur des déportés dans les camps de concentration et des instituts scientifiques, ainsi que par la société Ahnenerbe — héritage des ancêtres dont Heinrich Himmler était le président.",
     "type": "REEL",
     "source": "Catégorie:Répression politique et extermination sous le Troisième Reich"
   },
@@ -6126,12 +5130,6 @@
     "source": "Catégorie:Tribunal pénal international"
   },
   {
-    "nom": "Casque",
-    "accroche": "Un casque est une pièce d'armure ou un équipement de protection individuelle destiné à protéger la tête contre les conséquences d'un traumatisme crânien. Les casques sont souvent munis d'une sangle évitant la chute du casque ; jugulaire ou mentonnière.",
-    "type": "REEL",
-    "source": "Catégorie:Casque"
-  },
-  {
     "nom": "Cimier",
     "accroche": "Le cimier est un ornement qui surmonte un casque ou un heaume. Il désigne un grade militaire ; il sert également de repère sur le champ de bataille.",
     "type": "REEL",
@@ -6190,12 +5188,6 @@
     "accroche": "La révolution rwandaise, aussi connue sous le nom de révolution hutu, révolution sociale ou vent de destruction, a été une période de violence au Rwanda de 1959 à 1961 entre les hutus et les tutsis, les deux plus importants des trois groupes « ethniques » au Rwanda. La révolution a vu le pays passer d'une colonie belge avec une monarchie tutsie à une république indépendante dominée par les hutus.",
     "type": "REEL",
     "source": "Catégorie:Empire colonial belge"
-  },
-  {
-    "nom": "Empire britannique",
-    "accroche": "L'Empire britannique, ou empire colonial britannique, est l'ensemble des territoires qui, sous des statuts divers ont été gouvernés ou administrés du début du XVIIe à la fin du XXe siècle par l'Angleterre, puis le Royaume-Uni.",
-    "type": "REEL",
-    "source": "Catégorie:Empire britannique"
   },
   {
     "nom": "Hut tax",
@@ -6258,12 +5250,6 @@
     "source": "Catégorie:Empire britannique"
   },
   {
-    "nom": "Empire espagnol",
-    "accroche": "L'Empire espagnol, historiquement connu comme la Monarchie hispanique et comme la Monarchie catholique, fut l'un des plus grands empires de l'histoire. De la fin du XVe au début du XIXe siècle, l'Espagne contrôlait un immense territoire d'outre-mer dans le Nouveau Monde, l'archipel asiatique des Philippines, ce qu'ils appelaient « Les Indes » et des territoires d'Europe, d'Afrique et d'Océanie. Avec Charles Quint, pu",
-    "type": "REEL",
-    "source": "Catégorie:Empire espagnol"
-  },
-  {
     "nom": "Droit indiano",
     "accroche": "Le droit indiano est le droit colonial appliqué historiquement dans l'empire espagnol. C'était un droit tourné vers l'évangélisation. Il avait pour sources à la fois les ordres juridiques amérindiens, les lois créées spécialement par l'Espagne pour ses colonies, et le droit royal castillan, et le Conseil des Indes y jouait un rôle particulier. De 1492 à 1499, il n'y avait que les Capitulations de Santa Fe, puis il y",
     "type": "REEL",
@@ -6294,12 +5280,6 @@
     "source": "Catégorie:Empire colonial français"
   },
   {
-    "nom": "Mission civilisatrice",
-    "accroche": "La mission civilisatrice fut, durant l'expansion coloniale de l'Europe entre les XVe et XXe siècles, une théorie imaginée en France et dans d'autres pays européens qui se considéraient seuls pays civilisés ou de civilisations supérieures et qui se donnaient pour devoir — ou auraient reçu pour mission — de « civiliser » les populations non européennes, définies comme « païennes » — non chrétiennes —, et qualifiées de",
-    "type": "REEL",
-    "source": "Catégorie:Empire colonial français"
-  },
-  {
     "nom": "Opération Persil",
     "accroche": "L'opération Persil était une opération secrète menée en 1959 par le gouvernement français dans le but de déstabiliser le gouvernement post-indépendance de la Guinée en raison du rejet du franc CFA par le président guinéen Ahmed Sékou Touré et du succès de sa campagne pour l'indépendance de la Guinée.",
     "type": "REEL",
@@ -6310,36 +5290,6 @@
     "accroche": "La rue Cases-Nègres désigne le quartier des esclaves dont l'allée centrale est bordée de cases, dans les Habitations agricoles coloniales françaises. C’est là que la société créole des Caraïbes modernes est née, a grandi, s’est développée et enracinée.",
     "type": "REEL",
     "source": "Catégorie:Empire colonial français"
-  },
-  {
-    "nom": "Traite négrière à Bordeaux",
-    "accroche": "La traite négrière à Bordeaux désigne la déportation, entre 1672 et 1837, de près de 150 000 esclaves noirs, organisée à des fins économiques depuis le port de Bordeaux. Avec 508 expéditions, la ville se place en troisième position des ports français, derrière Nantes (41,3 %) et La Rochelle (33,5 %).",
-    "type": "REEL",
-    "source": "Catégorie:Empire colonial français"
-  },
-  {
-    "nom": "Traite négrière au Havre",
-    "accroche": "La traite négrière au Havre désigne la déportation massive d’esclaves africains vers les colonies européennes d’Amérique, organisée à des fins économiques par des armateurs havrais, du XVIIe au XIXe siècle. Elle est une des composantes du commerce triangulaire.",
-    "type": "REEL",
-    "source": "Catégorie:Empire colonial français"
-  },
-  {
-    "nom": "Empire du Japon",
-    "accroche": "L'empire du Japon est le régime politique que connaît le Japon de la restauration de Meiji en 1868 à la capitulation du pays en 1945 et prend fin en 1947. Le pays sort du régime shogunal des Tokugawa qui caractérisait la période précédente pour adopter des institutions relevant de la monarchie constitutionnelle : l'empereur est formellement à la tête du pays et, au travers d'institutions encadrées par une constitutio",
-    "type": "REEL",
-    "source": "Catégorie:Empire du Japon"
-  },
-  {
-    "nom": "Eugénisme au Japon",
-    "accroche": "L'eugénisme au Japon a influencé les mouvements politiques, sociaux et de santé publique dans l'empire du Japon de la fin du XIXe siècle au début du XXe siècle.",
-    "type": "REEL",
-    "source": "Catégorie:Empire du Japon"
-  },
-  {
-    "nom": "Guerre russo-japonaise",
-    "accroche": "La guerre russo-japonaise se déroule du 8 février 1904 au 5 septembre 1905. Elle oppose l'Empire russe à l'empire du Japon, lequel, victorieux, obtient par le traité de Portsmouth la moitié méridionale de l'île de Sakhaline.",
-    "type": "REEL",
-    "source": "Catégorie:Empire du Japon"
   },
   {
     "nom": "Incident de haute trahison",
@@ -6366,20 +5316,8 @@
     "source": "Catégorie:Empire du Japon"
   },
   {
-    "nom": "Militarisme japonais",
-    "accroche": "Le militarisme japonais (日本軍國主義 ou 日本軍国主義, Nihon gunkoku shugi) fait référence à l'idéologie de l'empire du Japon qui voulait que le militarisme domine la vie politique et sociale de la nation, et que la puissance de l'Empire dépende de celle de l'armée.",
-    "type": "REEL",
-    "source": "Catégorie:Empire du Japon"
-  },
-  {
     "nom": "Politique des Trois Tout",
     "accroche": "L'expression Politique des Trois Tout, dite également « Tue tout, brûle tout, pille tout », désigne une politique de la terre brûlée pratiquée dans le nord de la Chine par l'Armée impériale japonaise, durant la seconde guerre sino-japonaise, à partir de la fin 1941 et, surtout, du début 1942.",
-    "type": "REEL",
-    "source": "Catégorie:Empire du Japon"
-  },
-  {
-    "nom": "Première guerre sino-japonaise",
-    "accroche": "La première guerre sino-japonaise est un conflit militaire qui se déroule du 25 juillet 1894 au 17 avril 1895 et oppose l'empire de Chine et l'empire du Japon, principalement autour d'une lutte pour l’influence sur la Corée. En Chine, elle est communément connue sous le nom de guerre de Jiawu et au Japon de guerre Japon-Qing. Le conflit tourne rapidement en la défaveur de la dynastie Qing, qui perd plusieurs bataille",
     "type": "REEL",
     "source": "Catégorie:Empire du Japon"
   },
@@ -6412,12 +5350,6 @@
     "accroche": "Yamato-Damashii (大和魂, « Esprit japonais ») est un terme de la langue japonaise destiné à désigner les valeurs et les caractéristiques spirituelles et culturelles du peuple japonais. L'expression naît au cours de l'époque de Heian pour décrire l'« esprit » des Japonais indigènes ou les valeurs culturelles par opposition aux valeurs culturelles de pays étrangers tels que celles identifiées par les contacts avec la Chin",
     "type": "REEL",
     "source": "Catégorie:Empire du Japon"
-  },
-  {
-    "nom": "Empire ottoman",
-    "accroche": "L'Empire ottoman, connu historiquement en Europe de l'Ouest comme l'Empire turc, la Turquie, ou bien la Turquie ottomane, est un empire fondé à la fin du XIIIe siècle au nord-ouest de l'Anatolie, dans l'actuelle commune de Söğüt, par le chef tribal oghouze Osman Ier, fondateur de la dynastie ottomane. Après 1354, les Ottomans entrèrent en Europe, et, avec la conquête des Balkans, le Beylik ottoman se transforma en un",
-    "type": "REEL",
-    "source": "Catégorie:Empire ottoman"
   },
   {
     "nom": "Arménie occidentale",
@@ -6484,12 +5416,6 @@
     "accroche": "La conquête portugaise de Goa a eu lieu lorsque le gouverneur Afonso de Albuquerque (1509-1515) a capturé la ville en 1510 au sultanat de Bijapur, dirigé par la Dynastie Adil Shahi. Située au cœur de l'océan Indien, Goa devint immédiatement la capitale de l'État portugais des Indes, qui comprenait des possessions sous souveraineté directe, telles que Fort Manuel, le territoire de Bombay, Daman et Chaul en Inde, Malac",
     "type": "REEL",
     "source": "Catégorie:Empire colonial portugais"
-  },
-  {
-    "nom": "Empire russe",
-    "accroche": "L'Empire russe, ou empire de Russie, est l'entité politique de la Russie du 22 octobre 1721, date de la proclamation de l'empire sous le règne de Pierre Ier, au 14 septembre 1917, jour de la proclamation de la République russe. Sa capitale est Saint-Pétersbourg.",
-    "type": "REEL",
-    "source": "Catégorie:Empire russe"
   },
   {
     "nom": "Katorga",
@@ -6648,12 +5574,6 @@
     "source": "Catégorie:Légende urbaine"
   },
   {
-    "nom": "Poupée hantée",
-    "accroche": "Une poupée hantée est une poupée ou un animal en peluche fait à la main, qui est dit comme être maudit ou possédée. Les premiers cas de poupées hantées remontent à l'Égypte antique où les ennemis de Ramsès III auraient tenté d'utiliser de la cire pour créer une image ressemblante à ce dernier afin de provoquer sa mort. Les poudres de la coca utilisées dans ce rituel étaient censées vivre et maudire tous ceux à qui el",
-    "type": "REEL",
-    "source": "Catégorie:Légende urbaine"
-  },
-  {
     "nom": "Hadès",
     "accroche": "Dans la religion grecque antique et la mythologie grecque, Hadès est une divinité chthonienne. Il est un Cronide, frère de Zeus et de Poséidon. Comme Zeus gouverne le Ciel et Poséidon la Mer, Hadès règne sous la terre et pour cette raison il est souvent considéré comme le « maître des Enfers ». Il est marié à Perséphone. Il correspond au Sarapis ptolémaïque et au Pluton romain.",
     "type": "REEL",
@@ -6676,12 +5596,6 @@
     "accroche": "Poséidon est un dieu majeur de la Grèce antique, où il intervient principalement en tant que dieu de la mer, des séismes et des chevaux, plus généralement comme une incarnation de la force brute de la nature, possédant également d'autres pouvoirs et attributs dérivés des précédents, par exemple ceux liés aux sources et à la fertilité.",
     "type": "REEL",
     "source": "Catégorie:Psychopompe"
-  },
-  {
-    "nom": "Divinités grecques chthoniennes",
-    "accroche": "Les divinités grecques chthoniennes ou telluriques sont des divinités liées à la terre, au monde souterrain et infernal.",
-    "type": "REEL",
-    "source": "Catégorie:Divinité grecque chthonienne"
   },
   {
     "nom": "Valkyrie",
@@ -6714,22 +5628,10 @@
     "source": "Catégorie:Michel (archange)"
   },
   {
-    "nom": "Trou noir stellaire",
-    "accroche": "Un trou noir stellaire est l'un des quatre types de trous noirs, avec les trous noirs primordiaux, les trous noirs intermédiaires et les trous noirs supermassifs. Créé par l'effondrement d'une étoile massive sur elle-même, un tel trou noir devrait avoir une masse comprise entre 3 à 5 M☉ et 14 M☉.",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir stellaire"
-  },
-  {
     "nom": "GW150914",
     "accroche": "GW150914 est le nom du signal à l’origine de la première observation directe d’ondes gravitationnelles annoncée le 11 février 2016 par les laboratoires LIGO et Virgo. La détection a été faite le 14 septembre 2015 à 9 h 50 min 45 s UTC sur les deux sites américains jumeaux LIGO construits dans les États de Louisiane et de Washington à trois mille kilomètres de distance.",
     "type": "REEL",
     "source": "Catégorie:Trou noir stellaire"
-  },
-  {
-    "nom": "Trou noir supermassif",
-    "accroche": "Un trou noir supermassif (TNSM) est un trou noir dont la masse est d'un million de masses solaires ou plus. Il constitue l’un des quatre types de trous noirs avec les trous noirs primordiaux, les trous noirs stellaires, et les trous noirs intermédiaires. Étant les plus massifs, leur masse peut atteindre jusqu'à 40 milliards de masses solaires. Les trous noirs supermassifs se trouvent au centre des galaxies massives e",
-    "type": "REEL",
-    "source": "Catégorie:Trou noir supermassif"
   },
   {
     "nom": "Amas du Phénix",
@@ -6748,12 +5650,6 @@
     "accroche": "M87* est le trou noir supermassif situé au centre de la galaxie elliptique supergéante M87. C'est le premier trou noir à être imagé par interférométrie à très longue base, le 10 avril 2019, par l'équipe de l'Event Horizon Telescope.",
     "type": "REEL",
     "source": "Catégorie:Trou noir supermassif"
-  },
-  {
-    "nom": "Nébuleuse",
-    "accroche": "Une nébuleuse est, en astronomie, un objet céleste composé de gaz raréfié, de plasma ou de poussières interstellaires. Lumineuse ou obscure, elle est généralement associée à des étoiles. Avant les années 1920, le terme désignait tout objet du ciel d’aspect diffus. Étudiées par des astrophysiciens spécialisés dans l'étude du milieu interstellaire, les nébuleuses jouent un rôle clé dans la naissance des étoiles.",
-    "type": "REEL",
-    "source": "Catégorie:Nébuleuse"
   },
   {
     "nom": "Nébuleuse du Carré rouge",
