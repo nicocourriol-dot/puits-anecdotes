@@ -1,3 +1,4 @@
+import { renderSigilSVG } from "./sigil.js";
 import { getAllCarnet, toggleCarnet, saveDraft, loadDraft, exportCarnetJSON, importCarnetJSON } from "./db.js";
 
 const DATA_BASE = "./data/build";
@@ -55,14 +56,17 @@ function triggerQuery() {
 function renderCard(c) {
   const saved = state.carnetIds.has(c.id);
   const rimeSuffix = c.cle_rime ? `<span class="rime-mark">-${c.cle_rime}</span>` : "";
+  const rare = (c.score_punch || 0) >= 75;
+  const sigil = renderSigilSVG(c.cle_rime || c.titre, 30, rare);
+  const bars = [1,2,3].map(n => `<i class="${(c.score_punch||0) >= n*25 ? "on" : ""}"></i>`).join("");
   return `
     <article class="card" data-axe="${c.axe || "histoire"}" data-id="${c.id}">
       <div class="card-top">
         <div>
           <h3 class="card-title">${c.titre} ${rimeSuffix}</h3>
-          <div class="meta-line">${c.axe || "histoire"} · ${c.syllabes || "?"} syll · punch ${c.score_punch || 0}</div>
+          <div class="meta-line">${c.axe || "histoire"} · ${c.syllabes || "?"} syll <span class="rarity-bars">${bars}</span>${rare ? ` <span class="stamp">RARE</span>` : ""}</div>
         </div>
-        <div class="card-actions">
+        ${sigil}<div class="card-actions">
           <button class="icon-btn ${saved ? "saved" : ""}" data-act="save" aria-label="Garder">${saved ? "★" : "☆"}</button>
           <button class="icon-btn" data-act="open" aria-label="Ouvrir">↗</button>
         </div>
