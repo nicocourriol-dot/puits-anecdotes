@@ -826,13 +826,30 @@ document.addEventListener("click", async (e) => {
   const rows = (await getAllPunchlines()).filter((r) => r.text && r.text.trim());
   const view = document.getElementById("view");
   if (!view) return;
-  view.innerHTML = `<div class="card-actions" style="margin-bottom:10px;"><button class="btn-filter" id="backCarnetBtn" type="button">Retour carnet</button></div><div class="list">${rows.map((r) => `<article class="card"><div class="meta-line">Fiche #${r.id}</div><p style="margin:6px 0 8px;font-family:var(--serif);">${r.text}</p><div class="card-actions"><button class="btn-filter" data-del-punch="${r.id}" type="button">Supprimer</button></div></article>`).join("") || `<p class="sub">Aucune punchline enregistrée.</p>`}</div>`;
+  const renderPunchList = (list) => list.map((r) => `<article class="card"><div class="meta-line">Fiche #${r.id}</div><p style="margin:6px 0 8px;font-family:var(--serif);">${r.text}</p><div class="card-actions"><button class="btn-filter" data-copy-punch="${encodeURIComponent(r.text)}" type="button">Copier</button><button class="btn-filter" data-del-punch="${r.id}" type="button">Supprimer</button></div></article>`).join("") || `<p class="sub">Aucune punchline enregistrée.</p>`;
+  view.innerHTML = `<div class="card-actions" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;"><button class="btn-filter" id="backCarnetBtn" type="button">Retour carnet</button><input class="btn-filter" id="punchFilterInput" type="search" placeholder="Filtrer punchlines…" style="flex:1;min-width:160px;text-align:left;" /></div><div class="list" id="punchList">${renderPunchList(rows)}</div>`;
+  const bindPunchActions = () => {
+    view.querySelectorAll("[data-copy-punch]").forEach((btn) => {
+      btn.onclick = async () => {
+        const txt = decodeURIComponent(btn.dataset.copyPunch || "");
+        try { await navigator.clipboard?.writeText(txt); } catch (_) {}
+        toast("Punchline copiée");
+      };
+    });
+    view.querySelectorAll("[data-del-punch]").forEach((btn) => {
+      btn.onclick = async () => {
+        await deletePunchline(btn.dataset.delPunch);
+        btn.closest("article")?.remove();
+        toast("Punchline supprimée");
+      };
+    });
+  };
   view.querySelector("#backCarnetBtn")?.addEventListener("click", () => renderView());
-  view.querySelectorAll("[data-del-punch]").forEach((btn) => {
-    btn.onclick = async () => {
-      await deletePunchline(btn.dataset.delPunch);
-      btn.closest("article")?.remove();
-      toast("Punchline supprimée");
-    };
+  view.querySelector("#punchFilterInput")?.addEventListener("input", (ev) => {
+    const q = ev.target.value.trim().toLowerCase();
+    const filtered = q ? rows.filter((r) => String(r.text || "").toLowerCase().includes(q) || String(r.id).includes(q)) : rows;
+    const box = view.querySelector("#punchList");
+    if (box) { box.innerHTML = renderPunchList(filtered); bindPunchActions(); }
   });
+  bindPunchActions();
 });
