@@ -216,10 +216,24 @@ self.onmessage = async (e) => {
         const hay = SEARCH[id] || normalize(titre);
         if (!hay.includes(nq)) continue;
       }
-      filtered.push({ id, titre, axe: rowAxe, cleRime, syll, punch, shardId });
+      const __rhymeScore = (mode === "rimes" && nq)
+        ? (typeof __suffixMatchLen === "function"
+            ? __suffixMatchLen(typeof __lastWordNorm === "function" ? __lastWordNorm(titre) : normalize(titre), typeof __lastWordNorm === "function" ? __lastWordNorm(nq) : nq, Math.max(1, Math.min(5, Number(rhymeLen) || 3)))
+            : 0)
+        : 0;
+      const __lang = (__LANG_MAP && __LANG_MAP[id]) || "fr";
+      const __rhymeEn = (__lang === "en" || __lang === "other" || (__OL_SET && __OL_SET.has(id))) ? 1 : 0;
+      filtered.push({ id, titre, axe: rowAxe, cleRime, syll, punch, shardId, __rhymeScore, __rhymeEn });
     }
 
-    if (sort === "rare") {
+    if (mode === "rimes" && nq) {
+      filtered.sort((a, b) =>
+        (a.__rhymeEn - b.__rhymeEn) ||
+        (b.__rhymeScore - a.__rhymeScore) ||
+        (__sourceRimeBonus(b, mode) - __sourceRimeBonus(a, mode)) ||
+        (b.punch - a.punch)
+      );
+    } else if (sort === "rare") {
       filtered.sort((a, b) => (__sourceRimeBonus(b, mode) - __sourceRimeBonus(a, mode)) || ((RIMES[a.cleRime]?.length || 999) - (RIMES[b.cleRime]?.length || 999)) || (b.punch - a.punch));
     } else if (sort === "alpha") {
       filtered.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));

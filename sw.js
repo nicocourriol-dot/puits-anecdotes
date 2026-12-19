@@ -1,4 +1,4 @@
-const CACHE_NAME = "atelier-noir-v38";
+const CACHE_NAME = "atelier-noir-v39";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./sigil.js", "./db.js", "./worker.js", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
