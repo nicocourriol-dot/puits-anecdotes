@@ -1,4 +1,4 @@
-const CACHE_NAME = "puits-anecdotes-690644aa34";
+const CACHE_NAME = "puits-anecdotes-0824a77a27";
 const ASSETS = [
   "./",
   "./index.html",
