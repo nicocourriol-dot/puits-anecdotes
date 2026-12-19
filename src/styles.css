@@ -288,3 +288,26 @@ body::after {
 .rarity-bars { display: inline-flex; gap: 2px; vertical-align: middle; margin-left: 6px; }
 .rarity-bars i { display: block; width: 3px; height: 9px; border-radius: 1px; background: var(--line); }
 .rarity-bars i.on { background: var(--gold); }
+
+.atelier-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.heat-bar {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 3px;
+  height: 8px;
+  margin-bottom: 10px;
+}
+.heat-bar i { display: block; border-radius: 2px; background: var(--line); }
+.rhyme-stage { position: relative; display: grid; grid-template-columns: 1fr 48px; gap: 8px; align-items: start; }
+.rhyme-arcs { width: 48px; height: 100%; overflow: visible; pointer-events: none; }
+.stage-overlay {
+  margin-top: 12px;
+  padding: 24px 18px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--crimson-dark);
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.3;
+  text-align: center;
+}

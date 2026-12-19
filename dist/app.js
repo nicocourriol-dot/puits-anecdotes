@@ -1,4 +1,4 @@
-import { renderSigilSVG } from "./sigil.js";
+import { renderSigilSVG, sigilColor } from "./sigil.js";
 import { getAllCarnet, toggleCarnet, saveDraft, loadDraft, exportCarnetJSON, importCarnetJSON } from "./db.js";
 
 const DATA_BASE = "./data/build";
@@ -92,27 +92,106 @@ function renderView() {
         <div class="meta-line" id="verseStats" style="margin-top:8px;"></div>
       `;
       const ed = $("verseEditor");
+      const bar = document.createElement("div");
+      bar.className = "atelier-toolbar";
+      bar.innerHTML = `<button class="btn-filter" id="sceneBtn" type="button">Mode scène</button><button class="btn-filter" id="copyMdBtn" type="button">Copier MD</button>`;
+      ed.insertAdjacentElement("beforebegin", bar);
+
+      const heat = document.createElement("div");
+      heat.className = "heat-bar";
+      bar.insertAdjacentElement("afterend", heat);
+
+      const stage = document.createElement("div");
+      stage.className = "rhyme-stage";
+      stage.style.marginTop = "12px";
       const preview = document.createElement("div");
       preview.className = "verse-wrap";
-      preview.style.marginTop = "12px";
-      ed.insertAdjacentElement("afterend", preview);
+      const arcsSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      arcsSvg.setAttribute("class", "rhyme-arcs");
+      stage.append(preview, arcsSvg);
+      ed.insertAdjacentElement("afterend", stage);
+
+      const sceneBox = document.createElement("div");
+      sceneBox.className = "stage-overlay";
+      sceneBox.hidden = true;
+      stage.insertAdjacentElement("afterend", sceneBox);
+
+      let sceneIdx = 0;
       const countSyll = (line) => {
         const clean = line.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
         const groups = clean.match(/[aeiouy]+/g);
         return groups ? Math.max(1, groups.length) : 0;
       };
+      const endKey = (line) => {
+        const last = (line.trim().split(/\s+/).pop() || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z]/g, "");
+        const m = last.match(/[aeiouy]+[^aeiouy]*$/);
+        return m ? m[0] : last.slice(-2);
+      };
       const updateStats = () => {
-        const rawLines = ed.value.split("\n");
-        const nonEmpty = rawLines.filter((l) => l.trim());
+        const nonEmpty = ed.value.split("\n").filter((l) => l.trim());
         const totalSyl = nonEmpty.reduce((acc, l) => acc + countSyll(l), 0);
         $("verseStats").textContent = `${nonEmpty.length} vers · ${totalSyl} syll · ${ed.value.trim().split(/\s+/).filter(Boolean).length} mots`;
-        preview.innerHTML = nonEmpty.map((l) => {
+
+        const keys = nonEmpty.map(endKey);
+        const freq = new Map();
+        keys.forEach((k) => k && freq.set(k, (freq.get(k) || 0) + 1));
+
+        heat.style.gridTemplateColumns = `repeat(${Math.max(1, nonEmpty.length)}, 1fr)`;
+        heat.innerHTML = keys.map((k) => {
+          const n = freq.get(k) || 0;
+          const col = n >= 2 ? sigilColor(k) : "var(--line)";
+          return `<i style="background:${col};opacity:${n >= 2 ? 0.95 : 0.35}"></i>`;
+        }).join("");
+
+        preview.innerHTML = nonEmpty.map((l, i) => {
           const words = l.trim().split(/\s+/);
           const last = words.pop() || "";
           const head = words.join(" ");
-          const syl = countSyll(l);
-          return `<div class="verse-row"><div class="verse-text">${head ? head + " " : ""}<span class="verse-end">${last}</span></div><div class="verse-syl">${syl} syl</div></div>`;
+          const k = keys[i];
+          const col = k ? sigilColor(k) : "var(--crimson)";
+          return `<div class="verse-row"><div class="verse-text">${head ? head + " " : ""}<span class="verse-end" style="color:${col}">${last}</span></div><div class="verse-syl">${countSyll(l)} syl</div></div>`;
         }).join("");
+
+        const rowH = 54;
+        const h = Math.max(40, nonEmpty.length * rowH);
+        arcsSvg.setAttribute("viewBox", `0 0 48 ${h}`);
+        arcsSvg.style.height = `${h}px`;
+        let paths = "";
+        for (let i = 0; i < keys.length; i++) {
+          if (!keys[i]) continue;
+          for (let j = i + 1; j < keys.length; j++) {
+            if (keys[i] === keys[j]) {
+              const y1 = i * rowH + 27;
+              const y2 = j * rowH + 27;
+              const cx = 46 - Math.min(36, (j - i) * 9);
+              const col = sigilColor(keys[i]);
+              paths += `<path d="M 2 ${y1} Q ${cx} ${(y1 + y2) / 2} 2 ${y2}" fill="none" stroke="${col}" stroke-width="2" opacity="0.85"/>`;
+            }
+          }
+        }
+        arcsSvg.innerHTML = paths;
+
+        if (!sceneBox.hidden && nonEmpty.length) {
+          sceneIdx = sceneIdx % nonEmpty.length;
+          sceneBox.textContent = nonEmpty[sceneIdx];
+        }
+      };
+      $("sceneBtn").onclick = () => {
+        const nonEmpty = ed.value.split("\n").filter((l) => l.trim());
+        if (!nonEmpty.length) return toast("Écris un vers d'abord");
+        if (sceneBox.hidden) {
+          sceneBox.hidden = false;
+          sceneIdx = 0;
+          sceneBox.textContent = nonEmpty[0];
+        } else {
+          sceneIdx = (sceneIdx + 1) % nonEmpty.length;
+          sceneBox.textContent = nonEmpty[sceneIdx];
+        }
+      };
+      $("copyMdBtn").onclick = async () => {
+        const md = ed.value.split("\n").filter((l) => l.trim()).map((l) => `- ${l} *(${countSyll(l)})*`).join("\n");
+        await navigator.clipboard?.writeText(md);
+        toast("Couplet copié en Markdown");
       };
       updateStats();
       ed.addEventListener("input", () => {
