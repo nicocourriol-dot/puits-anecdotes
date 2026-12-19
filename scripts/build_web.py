@@ -357,6 +357,37 @@ html = f"""<!doctype html>
         : 0);
     }}
 
+    function openDetail(item) {{
+      const txtAll = String(item.accroche || "");
+      const dates = [...new Set((txtAll.match(/\b(?:1[0-9]{{3}}|20[0-2][0-9]|[IVX]+e?\\s+si[èe]cle)\b/gi) || []))].slice(0, 6);
+      const rk = rimeKey(item.nom);
+      const rhymes = (RHYME_FAMILIES && rk && RHYME_FAMILIES[rk]) ? RHYME_FAMILIES[rk].slice(0, 24) : [];
+      const wikiHost = String(item.source || "").toLowerCase().includes("wiktionnaire") ? "fr.wiktionary.org" : "fr.wikipedia.org";
+      const wikiUrl = `https://${{wikiHost}}/wiki/Special:Search?search=${{encodeURIComponent(item.nom || "")}}`;
+      $("dlgTitle").textContent = item.nom || "Fiche";
+      $("dlgBody").innerHTML = `
+        <article class="card" style="grid-column:1/-1;gap:10px">
+          <div class="card-head">
+            <h2 class="card-title">${{esc(item.nom)}}</h2>
+            <span class="tag ${{esc(item.type)}}">${{esc(item.type)}} · ${{esc(classifyLex(item).toUpperCase())}}</span>
+          </div>
+          ${{item.source ? `<div class="sub">Source : ${{esc(item.source)}}</div>` : ""}}
+          ${{dates.length ? `<div class="chips">${{dates.map((d) => `<span class="chip">${{esc(d)}}</span>`).join("")}}</div>` : ""}}
+          <p class="body" style="white-space:pre-wrap">${{esc(txtAll || "Aucun détail enregistré.")}}</p>
+          ${{rhymes.length ? `<div class="sub">Rimes (${{esc(rk)}}) : ${{rhymes.map((r) => esc(r)).join(" · ")}}</div>` : ""}}
+          <div class="actions">
+            <button class="act" type="button" id="dlgCopyAll">Copier tout</button>
+            <a class="act" href="${{wikiUrl}}" target="_blank" rel="noopener">Chercher en ligne</a>
+          </div>
+        </article>`;
+      $("dlg").showModal();
+      const copyBtn = $("dlgCopyAll");
+      if (copyBtn) copyBtn.onclick = async () => {{
+        await navigator.clipboard?.writeText(`${{item.nom}}\n${{item.source || ""}}\n\n${{txtAll}}`);
+        toast("Fiche copiée");
+      }};
+    }}
+
     function renderRhymeBox() {{
       const box = $("rhymeBox");
       const qN = norm(state.q);
@@ -421,6 +452,7 @@ html = f"""<!doctype html>
             ${{x.source ? `<div class="sub">${{highlight(x.source, state.q)}}</div>` : ""}}
             ${{x.accroche ? `<p class="body">${{highlight(x.accroche, state.q)}}</p>` : ""}}
             <div class="actions">
+              <button class="act" type="button" data-i="${{i}}" data-a="detail">Détails</button>
               <button class="act" type="button" data-i="${{i}}" data-a="punch">Punchline</button>
               <button class="act ${{saved ? "on" : ""}}" type="button" data-i="${{i}}" data-a="save">${{saved ? "Noté" : "Noter"}}</button>
               <button class="act ${{duel ? "on" : ""}}" type="button" data-i="${{i}}" data-a="duel">${{duel ? "En duel" : "Duel"}}</button>
@@ -438,11 +470,24 @@ html = f"""<!doctype html>
         container.appendChild(more);
       }}
 
+      container.querySelectorAll(".card").forEach((card, idx) => {{
+        const item = slice[idx];
+        if (!item) return;
+        card.style.cursor = "pointer";
+        card.onclick = (e) => {{
+          if (e.target.closest("[data-a]")) return;
+          openDetail(item);
+        }};
+      }});
+
       container.querySelectorAll("[data-a]").forEach((btn) => {{
         const item = slice[Number(btn.dataset.i)];
         const key = `${{item.type}}::${{item.nom}}`;
-        btn.onclick = async () => {{
-          if (btn.dataset.a === "punch") {{
+        btn.onclick = async (e) => {{
+          e.stopPropagation();
+          if (btn.dataset.a === "detail") {{
+            openDetail(item);
+          }} else if (btn.dataset.a === "punch") {{
             await navigator.clipboard?.writeText(`${{item.nom}} — ${{item.accroche}}`);
             toast("Punchline copiée");
           }} else if (btn.dataset.a === "save") {{
