@@ -1,11 +1,22 @@
 
-/* v27-fr-score-bonus */
+/* v28-ol-source-bonus */
+let __OL_SET = null;
+async function __ensureOlSet() {
+  if (__OL_SET) return __OL_SET;
+  try {
+    const r = await fetch("./data/build/ol_ids.json");
+    if (r.ok) __OL_SET = new Set(await r.json());
+  } catch (_) {}
+  if (!__OL_SET) __OL_SET = new Set();
+  return __OL_SET;
+}
 function __sourceRimeBonus(row, mode) {
   if (mode !== "rimes" && mode !== "assonance") return 0;
-  const s = String((Array.isArray(row) ? row[2] : row && (row.source || row.axe)) || "").toLowerCase();
-  if (s.startsWith("openlibrary")) return -15;
+  const id = Array.isArray(row) ? row[0] : (row && row.id);
+  if (__OL_SET && __OL_SET.has(id)) return -15;
   return 20;
 }
+
 
 /* v25-asso-alli-audit */
 function __assoKey(q, rimeKey) {
