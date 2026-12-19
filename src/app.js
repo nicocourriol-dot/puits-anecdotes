@@ -391,6 +391,8 @@ document.getElementById("rhymeLen")?.addEventListener("change", (e) => {
 });
 document.getElementById("axeNoirFilter")?.addEventListener("change", (e) => {
   state.axeNoir = e.target.value || "";
+  const el = document.getElementById("filterSummary");
+  if (el) el.textContent = state.axeNoir ? `Axe : ${e.target.selectedOptions?.[0]?.textContent || state.axeNoir}` : "Tous axes";
   triggerQuery();
 });
 
@@ -660,24 +662,7 @@ if (!localStorage.getItem("atelier_noir_ritual_v1")) {
   document.body.appendChild(ov);
 }
 
-document.addEventListener("change", (e) => {
-  if (e.target?.id !== "axeNoirFilter") return;
-  const key = e.target.value;
-  if (!key) {
-    state.axe = "";
-    triggerQuery();
-    renderView();
-    return;
-  }
-  const filtered = state.items.filter((x) => mapAxeNoir(x.axe) === key);
-  if (filtered.length) {
-    state.items = filtered;
-    renderView();
-  } else {
-    state.axe = key;
-    triggerQuery();
-  }
-});
+
 
 let sigilPressTimer = null;
 let sigilLongPress = false;

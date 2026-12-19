@@ -167,9 +167,28 @@ self.onmessage = async (e) => {
     let candidates = INDEX;
     let skipTextFilter = false;
     if (mode === "rimes" && nq) {
-        const exact = Array.isArray(RIMES[rimeKey]) ? RIMES[rimeKey] : [];
-        const ids = new Set(exact.length ? exact : Object.keys(RIMES).filter((k) => k.endsWith(rimeKey)).flatMap((k) => RIMES[k] || []));
-        candidates = INDEX.filter((row) => ids.has(Array.isArray(row) ? row[0] : row.id));
+        const targetWord = typeof __lastWordNorm === "function" ? __lastWordNorm(nq) : nq;
+        const maxN = Math.max(1, Math.min(5, Number(rhymeLen) || 3));
+        const scored = [];
+        for (const row of INDEX) {
+          const [id, titre, rowAxe, cleRime, syll, punch, shardId] = row;
+          if (axe && rowAxe !== axe) continue;
+          if (axeNoir && __mapAxeNoir(rowAxe) !== axeNoir) continue;
+          if (maxSyll && syll > maxSyll) continue;
+          const mLen = typeof __suffixMatchLen === "function"
+            ? __suffixMatchLen(__lastWordNorm(titre), targetWord, maxN)
+            : 0;
+          if (mLen >= 1) scored.push({ row, mLen });
+        }
+        scored.sort((a, b) => {
+          const idA = a.row[0], idB = b.row[0];
+          const langA = (__LANG_MAP && __LANG_MAP[idA]) || "fr";
+          const langB = (__LANG_MAP && __LANG_MAP[idB]) || "fr";
+          const enA = (langA === "en" || langA === "other" || (__OL_SET && __OL_SET.has(idA))) ? 1 : 0;
+          const enB = (langB === "en" || langB === "other" || (__OL_SET && __OL_SET.has(idB))) ? 1 : 0;
+          return (enA - enB) || (b.mLen - a.mLen) || (__sourceRimeBonus(b.row, mode) - __sourceRimeBonus(a.row, mode)) || (b.row[5] - a.row[5]);
+        });
+        candidates = scored.map((x) => x.row);
         skipTextFilter = true;
       } else if (mode === "assonance" && (nq || rimeKey)) {
         const ak = __assoKey(nq, rimeKey);
