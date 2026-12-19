@@ -353,7 +353,7 @@ html = f"""<!doctype html>
 
     function highlight(text, q) {{
       const safe = esc(text);
-      const terms = q.trim().split(/\\s+/).filter((t) => t.length >= 2);
+      const terms = q.trim().split(/\s+/).filter((t) => t.length >= 2);
       if (!terms.length || state.mode === "rime" || state.mode === "assonance") return safe;
       const re = new RegExp("(" + terms.map((t) => t.replace(/[.*+?^${{}}()|[\\]\\\\]/g, "\\\\$&")).join("|") + ")", "gi");
       return safe.replace(re, "<mark>$1</mark>");
