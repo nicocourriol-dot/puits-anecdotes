@@ -87,6 +87,7 @@ async function loadShard(shardId, base) {
 }
 
 self.onmessage = async (e) => {
+  await __ensureOlSet();
   const { type, payload, base } = e.data;
   if (type === "init") {
     try {
