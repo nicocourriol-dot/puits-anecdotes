@@ -442,3 +442,28 @@ main, #results, .results, .cards { padding-bottom: 96px; }
 .list-compact .card-resume, .list-compact .card-actions, .list-compact .stamp { display: none; }
 .list-sceaux { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .bottom-nav { height: 64px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* fix-filters-sheet-v16 */
+.drawer, .filters-sheet, .modal-sheet, #filtersSheet, #settingsSheet, .sheet {
+  background: rgba(8, 8, 10, 0.72) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 60 !important;
+}
+.drawer-panel, .sheet-panel, .filters-panel {
+  background: #141418 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.75);
+  opacity: 1 !important;
+}
+.dock, .floating-dock, .theme-bar, .quick-toggles, [class*="dock"] {
+  display: none !important;
+}
+.seg, .seg-btn, .mode-btn {
+  min-width: 0;
+  font-size: 12px;
+  padding: 8px 6px;
+}
+.bottom-nav, nav.bottom, .tabbar {
+  z-index: 50 !important;
+}
