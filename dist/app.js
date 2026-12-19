@@ -1039,3 +1039,25 @@ document.addEventListener("click", async (e) => {
   // Nettoie au boot si resté ouvert
   closeFilterDialog();
 })();
+
+/* v20-phonetic-filter */
+(function () {
+  function norm(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  }
+  window.__matchPhonetic = function (item, query, mode) {
+    const q = norm(query);
+    if (!q) return true;
+    const t = norm(item.titre || item.nom || "");
+    if (mode === "rimes") {
+      return Boolean(item.cle && (item.cle === q || (item.phon || "").endsWith(q)));
+    }
+    if (mode === "assonance") {
+      return Boolean(item.voy_fin && item.voy_fin === q.slice(-1));
+    }
+    if (mode === "allit") {
+      return t.startsWith(q[0]);
+    }
+    return t.includes(q) || norm(item.resume_court || "").includes(q);
+  };
+})();
