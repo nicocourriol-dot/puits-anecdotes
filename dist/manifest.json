@@ -1,0 +1,8 @@
+{
+  "name": "Atelier Noir",
+  "short_name": "Atelier",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A0A0C",
+  "theme_color": "#D7262F"
+}
