@@ -230,9 +230,23 @@ function renderView() {
   }
 
   if (state.tab === "explore") {
-    const duelLabel = `Duel ${state.duel.length}/2` + (state.duel.length === 2 ? ` : ${state.duel[0].titre} × ${state.duel[1].titre}` : "");
+    const [a1, a2] = state.duel;
+    const bridge = a1 && a2
+      ? (a1.cle_rime === a2.cle_rime
+          ? `Pont phonétique : même finale -${a1.cle_rime}`
+          : `Écart syllabique : ${Math.abs((a1.syllabes || 0) - (a2.syllabes || 0))} syll · axes ${a1.axe} / ${a2.axe}`)
+      : "Sélectionne 2 fiches via « Ajouter au duel »";
     view.innerHTML = `
-      <p class="sub" style="margin-bottom:12px;">${duelLabel}</p>
+      <canvas class="constellation" id="constCanvas" width="700" height="220"></canvas>
+      <div class="draw-row">
+        <button class="btn-filter" data-draw="histoire">Tirage Histoire</button>
+        <button class="btn-filter" data-draw="mythes">Tirage Mythes</button>
+        <button class="btn-filter" data-draw="fiction">Tirage Fiction</button>
+      </div>
+      <div class="duel-box">
+        <div class="meta-line">Duel ${state.duel.length}/2${a1 && a2 ? ` · ${a1.titre} × ${a2.titre}` : ""}</div>
+        <div>${bridge}</div>
+      </div>
       <div class="grid-axes">
         ${["histoire", "mythes", "fiction"].map((axe) => `
           <button class="tile" data-axe-pick="${axe}">
@@ -242,6 +256,47 @@ function renderView() {
         `).join("")}
       </div>
     `;
+    const cv = $("constCanvas");
+    const ctx = cv?.getContext("2d");
+    if (ctx) {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const pts = state.items.slice(0, 28).map((it, i) => ({
+        x: 36 + ((i * 97) % (cv.width - 72)),
+        y: 28 + ((i * 53) % (cv.height - 56)),
+        key: it.cle_rime || "",
+        rare: (it.score_punch || 0) >= 75,
+        item: it,
+      }));
+      ctx.strokeStyle = "rgba(236,232,225,0.14)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          if (pts[i].key && pts[i].key === pts[j].key) {
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          }
+        }
+      }
+      pts.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.rare ? 5.5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = p.rare ? "#C8A15A" : "#D7262F";
+        ctx.fill();
+      });
+      cv.onclick = (ev) => {
+        const rect = cv.getBoundingClientRect();
+        const x = ((ev.clientX - rect.left) / rect.width) * cv.width;
+        const y = ((ev.clientY - rect.top) / rect.height) * cv.height;
+        const hit = pts.find((p) => Math.hypot(p.x - x, p.y - y) < 16);
+        if (hit) openDetail(hit.item);
+      };
+    }
+    view.querySelectorAll("[data-draw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pool = state.items.filter((x) => x.axe === btn.dataset.draw);
+        const pick = (pool.length ? pool : state.items)[Math.floor(Math.random() * (pool.length || state.items.length || 1))];
+        if (pick) openDetail(pick);
+      });
+    });
     view.querySelectorAll("[data-axe-pick]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.axe = btn.dataset.axePick;
