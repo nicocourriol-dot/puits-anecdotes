@@ -102,7 +102,7 @@
   </nav>
 
   <script>
-window.addEventListener("error", function(e){ var el=document.getElementById("buildInfo"); if(el) el.textContent="JS ERR: "+(e.message||e.type); });
+window.addEventListener("error", function(e){ var el=document.getElementById("buildInfo"); if(el) el.textContent="JS ERR: "+(e.message||e.type)+" @ "+(e.filename||"").split("/").pop()+":"+(e.lineno||0)+":"+(e.colno||0); });
 window.addEventListener("unhandledrejection", function(e){ var el=document.getElementById("buildInfo"); if(el) el.textContent="PROMISE ERR: "+(e.reason&&e.reason.message||e.reason); });
 </script>
 <script type="module" src="./app.js"></script>
