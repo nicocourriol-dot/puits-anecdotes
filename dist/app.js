@@ -339,6 +339,7 @@ function openDetail(item) {
     <p class="meta-line">/${item.phon || ""}/ · ${item.syllabes || "?"} syll · clé -${item.cle_rime || ""}</p>
     <p style="line-height:1.6;">${item.texte_complet || item.resume || ""}</p>
     <div class="card-actions" style="margin-top:12px;">
+      <button class="btn-filter" id="exportPngBtn" type="button">Export PNG</button>
       <button class="btn-filter" id="duelPick">Ajouter au duel</button>
       ${item.url_wikipedia ? `<a class="btn-filter" href="${item.url_wikipedia}" target="_blank" rel="noopener">Wikipédia</a>` : ""}
     </div>
@@ -476,3 +477,56 @@ $("sobreBtn").onclick = () => {
   document.body.classList.toggle("sobre");
   toast(document.body.classList.contains("sobre") ? "Mode sobre actif" : "Matière active");
 };
+
+document.addEventListener("click", (e) => {
+  if (e.target?.id !== "exportPngBtn") return;
+  const modal = document.getElementById("detailModal");
+  const title = modal?.querySelector("h2")?.textContent?.trim() || "Atelier Noir";
+  const meta = modal?.querySelector(".meta-line")?.textContent?.trim() || "";
+  const line = (document.getElementById("punchInput")?.value || modal?.querySelector("p:not(.meta-line)")?.textContent || title).trim();
+
+  const cv = document.createElement("canvas");
+  cv.width = 1080;
+  cv.height = 1080;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#08080A";
+  ctx.fillRect(0, 0, 1080, 1080);
+  ctx.strokeStyle = "#D7262F";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(48, 48, 984, 984);
+
+  ctx.fillStyle = "#C8A15A";
+  ctx.font = "600 28px monospace";
+  ctx.fillText("ATELIER NOIR", 96, 130);
+
+  ctx.fillStyle = "#ECE8E1";
+  ctx.font = "700 68px Georgia, serif";
+  ctx.fillText(title.slice(0, 28), 96, 230);
+
+  ctx.fillStyle = "#D7262F";
+  ctx.font = "italic 34px Georgia, serif";
+  ctx.fillText(meta.slice(0, 56), 96, 295);
+
+  ctx.fillStyle = "#ECE8E1";
+  ctx.font = "44px Georgia, serif";
+  const words = line.split(/\s+/).filter(Boolean);
+  let row = "", y = 450;
+  for (const w of words) {
+    const test = row ? `${row} ${w}` : w;
+    if (ctx.measureText(test).width > 880) {
+      ctx.fillText(row, 96, y);
+      row = w;
+      y += 64;
+      if (y > 920) break;
+    } else {
+      row = test;
+    }
+  }
+  if (row && y <= 920) ctx.fillText(row, 96, y);
+
+  const link = document.createElement("a");
+  link.download = "punch-atelier-noir.png";
+  link.href = cv.toDataURL("image/png");
+  link.click();
+  toast("PNG généré");
+});
