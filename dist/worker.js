@@ -124,6 +124,17 @@ function __suffixMatchLen(word, target, maxLen) {
   return k;
 }
 
+
+function __mapAxeNoir(axe = "") {
+  const k = String(axe).toLowerCase();
+  if (k.includes("trah") || k.includes("proces") || k.includes("hist")) return "trahisons";
+  if (k.includes("milieu") || k.includes("crime") || k.includes("loi")) return "milieu";
+  if (k.includes("occult") || k.includes("pact") || k.includes("mag")) return "occulte";
+  if (k.includes("empir") || k.includes("guerr") || k.includes("bat")) return "empires";
+  if (k.includes("creat") || k.includes("best") || k.includes("anim")) return "creatures";
+  return "enfers";
+}
+
 self.onmessage = async (e) => {
   const { type, payload, base } = e.data;
   await Promise.all([__ensureOlSet(base), __ensureLangMap(base)]);
@@ -180,6 +191,7 @@ self.onmessage = async (e) => {
     for (const row of candidates) {
       const [id, titre, rowAxe, cleRime, syll, punch, shardId] = row;
       if (axe && rowAxe !== axe) continue;
+      if (axeNoir && __mapAxeNoir(rowAxe) !== axeNoir) continue;
       if (maxSyll && syll > maxSyll) continue;
       if (nq && !skipTextFilter) {
         const hay = SEARCH[id] || normalize(titre);

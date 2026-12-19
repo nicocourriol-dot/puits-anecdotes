@@ -412,7 +412,12 @@ document.querySelectorAll(".tab").forEach((btn) => {
   });
 });
 
-$("openFilters").onclick = () => $("filterSheet").showModal();
+$("openFilters").onclick = () => {
+  const dlg = $("filterSheet");
+  if (!dlg) return;
+  if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+  else dlg.setAttribute("open", "");
+};
 $("closeFilters").onclick = () => $("filterSheet").close();
 $("applyFilters").onclick = () => {
   state.axe = $("fAxe").value;
@@ -424,8 +429,10 @@ $("applyFilters").onclick = () => {
   triggerQuery();
 };
 $("clearFilters").onclick = () => {
-  state.axe = state.typeFilter = "";
+  state.axe = state.typeFilter = state.axeNoir = "";
   state.maxSyll = 0;
+  const axSel = document.getElementById("axeNoirFilter");
+  if (axSel) axSel.value = "";
   $("fAxe").value = $("fType").value = $("fSyll").value = "";
   updateFilterUI();
   triggerQuery();
