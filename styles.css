@@ -478,3 +478,12 @@ main, #results, .results, .cards { padding-bottom: 96px; }
 .sheet.open, .sheet.is-open, .drawer.open, .drawer.is-open {
   display: grid !important;
 }
+
+/* v3-fix-v18 */
+[hidden], .is-hidden, .closed { display: none !important; }
+.filters-sheet:not(.open):not(.is-open),
+.drawer:not(.open):not(.is-open),
+.modal:not(.open):not(.is-open),
+#filtersDrawer:not(.open):not(.is-open),
+#filtersSheet:not(.open):not(.is-open) { display: none !important; }
+.dock, .floating-dock, .theme-bar, .quick-dock, .papier-bar, [data-dock] { display: none !important; }

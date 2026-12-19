@@ -973,3 +973,31 @@ document.addEventListener("click", async (e) => {
   }, true);
   window.__closeSheets = closeAllSheets;
 })();
+
+/* v3-fix-v18 */
+(function () {
+  function nukeOverlays() {
+    document.querySelectorAll(
+      '[id*="filter" i][class*="sheet" i], [id*="filter" i][class*="drawer" i], [id*="filter" i][class*="modal" i], .sheet, .drawer, .modal-backdrop, .backdrop'
+    ).forEach((el) => {
+      if (el.id === "settingsSheet") return;
+      el.classList.remove("open", "is-open", "active", "visible", "show");
+      el.setAttribute("hidden", "");
+      el.setAttribute("aria-hidden", "true");
+      el.style.display = "none";
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    const txt = (t.textContent || "").trim();
+    if (txt === "×" || txt === "✕" || txt === "Fermer" || t.closest('[id*="close" i], [class*="close" i]')) {
+      if (t.closest('#settingsSheet')) return;
+      nukeOverlays();
+    }
+    if (txt === "Appliquer" || t.closest('[id*="apply" i], [data-apply]')) {
+      setTimeout(nukeOverlays, 30);
+    }
+  }, true);
+  window.__nukeOverlays = nukeOverlays;
+})();
