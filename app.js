@@ -739,3 +739,84 @@ document.addEventListener("click", (e) => {
   new MutationObserver(syncLoop).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   syncLoop();
 })();
+
+(() => {
+  const storageKey = "atelier_noir_audio_v1";
+  let enabled = localStorage.getItem(storageKey) === "1";
+  let ctx = null;
+  let lastScratch = 0;
+
+  const bar = document.getElementById("sobreBtn")?.parentElement;
+  if (bar && !document.getElementById("audioBtn")) {
+    const btn = document.createElement("button");
+    btn.className = "btn-filter";
+    btn.id = "audioBtn";
+    btn.type = "button";
+    btn.textContent = enabled ? "Son: ON" : "Son: OFF";
+    btn.onclick = () => {
+      enabled = !enabled;
+      localStorage.setItem(storageKey, enabled ? "1" : "0");
+      btn.textContent = enabled ? "Son: ON" : "Son: OFF";
+      toast(enabled ? "Sons discrets actifs" : "Sons coupés");
+    };
+    bar.appendChild(btn);
+  }
+
+  const canPlay = () => enabled && !document.body.classList.contains("sobre") && !document.hidden;
+
+  const ensureCtx = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!ctx) ctx = new AC();
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  };
+
+  const playTap = () => {
+    if (!canPlay()) return;
+    const ac = ensureCtx();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(190, now);
+    osc.frequency.exponentialRampToValueAtTime(68, now + 0.035);
+    gain.gain.setValueAtTime(0.025, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.045);
+  };
+
+  const playScratch = () => {
+    if (!canPlay()) return;
+    const nowMs = performance.now();
+    if (nowMs - lastScratch < 75) return;
+    lastScratch = nowMs;
+    const ac = ensureCtx();
+    if (!ac) return;
+    const len = Math.floor(ac.sampleRate * 0.03);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    const filter = ac.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 2600;
+    filter.Q.value = 1.6;
+    const gain = ac.createGain();
+    gain.gain.value = 0.018;
+    src.connect(filter).connect(gain).connect(ac.destination);
+    src.start();
+  };
+
+  document.addEventListener("pointerdown", (e) => {
+    if (e.target?.closest?.("button, .tab, .card, .sigil-tile, .sug-chip")) playTap();
+  }, { passive: true });
+
+  document.addEventListener("input", (e) => {
+    if (e.target?.id === "verseEditor" || e.target?.id === "punchInput") playScratch();
+  });
+})();
