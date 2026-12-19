@@ -371,3 +371,9 @@ body::after {
   font-size: 14px;
 }
 .verse-row.active { border-color: var(--crimson); }
+
+body.paper {
+  --bg: #E7E1D6; --surface: #F3EFE6; --surface-2: #EAE4D8; --line: #C8C0B2;
+  --ink: #171513; --muted: #5C564F;
+}
+body.sobre .grain-overlay, body.sobre::after { display: none; }

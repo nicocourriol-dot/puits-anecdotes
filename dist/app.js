@@ -463,3 +463,16 @@ fetch(`${DATA_BASE}/build.json`).then((r) => r.json()).then((m) => {
 await refreshCarnet();
 worker.postMessage({ type: "init", base: DATA_BASE });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+const settingsBar = document.createElement("div");
+settingsBar.style.cssText = "position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:6px;";
+settingsBar.innerHTML = `<button class="btn-filter" id="themeBtn" type="button">Papier</button><button class="btn-filter" id="sobreBtn" type="button">Sobre</button>`;
+document.body.appendChild(settingsBar);
+$("themeBtn").onclick = () => {
+  document.body.classList.toggle("paper");
+  toast(document.body.classList.contains("paper") ? "Thème papier" : "Thème encre");
+};
+$("sobreBtn").onclick = () => {
+  document.body.classList.toggle("sobre");
+  toast(document.body.classList.contains("sobre") ? "Mode sobre actif" : "Matière active");
+};
