@@ -58,8 +58,9 @@ for typ, p in silo_files.items():
 # Copie des silos vers dist/ si absents
 for typ, p in silo_files.items():
     src = p if p.exists() else ROOT / p.name
-    if src.exists():
-        shutil.copy2(src, DIST / src.name)
+    dst = DIST / src.name
+    if src.exists() and src.resolve() != dst.resolve():
+        shutil.copy2(src, dst)
 
 data_json = json.dumps(merged, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
