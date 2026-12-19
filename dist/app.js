@@ -827,7 +827,7 @@ document.addEventListener("click", async (e) => {
   const view = document.getElementById("view");
   if (!view) return;
   const renderPunchList = (list) => list.map((r) => `<article class="card"><div class="meta-line">Fiche #${r.id}</div><p style="margin:6px 0 8px;font-family:var(--serif);">${r.text}</p><div class="card-actions"><button class="btn-filter" data-copy-punch="${encodeURIComponent(r.text)}" type="button">Copier</button><button class="btn-filter" data-del-punch="${r.id}" type="button">Supprimer</button></div></article>`).join("") || `<p class="sub">Aucune punchline enregistrée.</p>`;
-  view.innerHTML = `<div class="card-actions" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;"><button class="btn-filter" id="backCarnetBtn" type="button">Retour carnet</button><button class="btn-filter" id="exportPunchTxtBtn" type="button">Export TXT</button><input class="btn-filter" id="punchFilterInput" type="search" placeholder="Filtrer punchlines…" style="flex:1;min-width:160px;text-align:left;" /></div><div class="list" id="punchList">${renderPunchList(rows)}</div>`;
+  view.innerHTML = `<div class="card-actions" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;"><button class="btn-filter" id="backCarnetBtn" type="button">Retour carnet</button><button class="btn-filter" id="exportPunchTxtBtn" type="button">Export TXT</button><button class="btn-filter" id="importPunchBtn" type="button">Importer</button><input id="importPunchFile" type="file" accept=".txt,.json,text/plain,application/json" hidden /><input class="btn-filter" id="punchFilterInput" type="search" placeholder="Filtrer punchlines…" style="flex:1;min-width:160px;text-align:left;" /></div><div class="list" id="punchList">${renderPunchList(rows)}</div>`;
   const bindPunchActions = () => {
     view.querySelectorAll("[data-copy-punch]").forEach((btn) => {
       btn.onclick = async () => {
@@ -866,4 +866,53 @@ document.addEventListener("click", async (e) => {
   aLink.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast("Export TXT prêt");
+});
+
+document.addEventListener("click", (e) => {
+  if (e.target?.id === "importPunchBtn") {
+    document.getElementById("importPunchFile")?.click();
+  }
+});
+
+document.addEventListener("change", async (e) => {
+  if (e.target?.id !== "importPunchFile") return;
+  const file = e.target.files?.[0];
+  e.target.value = "";
+  if (!file) return;
+  const raw = await file.text();
+  const entries = [];
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      const list = Array.isArray(parsed) ? parsed : (parsed.punchlines || parsed.items || [parsed]);
+      for (const item of list) {
+        if (typeof item === "string" && item.trim()) {
+          entries.push({ id: `imp_${Date.now()}_${entries.length}`, text: item.trim() });
+        } else if (item && typeof item.text === "string" && item.text.trim()) {
+          entries.push({ id: String(item.id || `imp_${Date.now()}_${entries.length}`), text: item.text.trim() });
+        }
+      }
+    } catch (_) {}
+  }
+  if (!entries.length) {
+    const blocks = trimmed.split(/\r?\n\s*\r?\n/).map((b) => b.trim()).filter(Boolean);
+    blocks.forEach((b, idx) => {
+      const m = b.match(/^#([^\s—-]+)\s*[—-]\s*([\s\S]+)$/);
+      if (m) {
+        entries.push({ id: m[1].trim(), text: m[2].trim() });
+      } else {
+        entries.push({ id: `imp_${Date.now()}_${idx}`, text: b });
+      }
+    });
+  }
+  if (!entries.length) {
+    toast("Aucune punchline détectée");
+    return;
+  }
+  for (const row of entries) {
+    await savePunchline(row.id, row.text);
+  }
+  toast(`${entries.length} punchline(s) importée(s)`);
+  document.getElementById("carnetPunchBtn")?.click();
 });
