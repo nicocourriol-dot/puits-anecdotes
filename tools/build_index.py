@@ -88,7 +88,7 @@ TRAP_EXCEPTIONS = {
 }
 
 def phonetize(titre: str):
-    key_mot = (mot or '').strip().lower()
+    key_mot = (titre or '').strip().lower()
     if key_mot in TRAP_EXCEPTIONS:
         cle, voy = TRAP_EXCEPTIONS[key_mot]
         return key_mot, cle, voy, 1
