@@ -209,8 +209,8 @@
     const $ = (id) => document.getElementById(id);
     const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/’/g, "'").trim();
     function cleanText(s) {
-      return String(s || "")
-        .replace(/\\\\[^\\\\]+\\\\/g, " ")
+      const bs = String.fromCharCode(92);
+      return String(s || "").replace(new RegExp(`${bs}[^${bs}]+${bs}`, "g"), " ")
         .replace(/\(se conjugue[^)]*\)/gi, "")
         .replace(/→\s*Modifier la liste d[’']anagrammes[\s\S]*$/i, "")
         .replace(/\s(2,)/g, " ")
@@ -277,18 +277,18 @@
       const w = last.replace(/[^a-z]/g, "");
       if (w.length < 2) return "";
       const rules = [
-        [/(eres|ere|aire|aires|erre|erres|air|airs|ert|erts|ers|est)$/, "RIME_ER"],
-        [/(ons|ont|om)$/, "RIME_ON"],
-        [/(eur|eurs|eure|eures)$/, "RIME_EUR"],
-        [/(age|ages)$/, "RIME_AGE"],
-        [/(isme|ismes)$/, "RIME_ISME"],
-        [/(tion|tions|sion|sions)$/, "RIME_TION"],
-        [/(ment|ments|ant|ants|ent|ents|and|ands|ang|angs)$/, "RIME_AN"],
-        [/(eau|eaux|ot|ots|os|au|aux)$/, "RIME_O"],
-        [/(in|ins|ain|ains|ein|eins|ien|iens)$/, "RIME_IN"],
-        [/(ou|ous|out|outs|oup|oups)$/, "RIME_OU"],
-        [/(ie|ies|is|it|its|ix)$/, "RIME_I"],
-        [/(ee|ees|er|ez|ai|ais|ait|aient)$/, "RIME_E"]
+        [/(eres|ere|aire|aires|erre|erres|air|airs|ert|erts|ers|est)$/, "rime en -er"],
+        [/(ons|ont|om)$/, "rime en -on"],
+        [/(eur|eurs|eure|eures)$/, "rime en -eur"],
+        [/(age|ages)$/, "rime en -age"],
+        [/(isme|ismes)$/, "rime en -isme"],
+        [/(tion|tions|sion|sions)$/, "rime en -tion"],
+        [/(ment|ments|ant|ants|ent|ents|and|ands|ang|angs)$/, "rime en -an"],
+        [/(eau|eaux|ot|ots|os|au|aux)$/, "rime en -o"],
+        [/(in|ins|ain|ains|ein|eins|ien|iens)$/, "rime en -in"],
+        [/(ou|ous|out|outs|oup|oups)$/, "rime en -ou"],
+        [/(ie|ies|is|it|its|ix)$/, "rime en -i"],
+        [/(ee|ees|er|ez|ai|ais|ait|aient)$/, "rime en -e"]
       ];
       for (const [re, tag] of rules) if (re.test(w)) return tag;
       return w.slice(-3);
@@ -333,8 +333,7 @@
         if (_lex === "pepite" && !isPepite(x)) return false;
         if (_lex && _lex !== "pepite" && classifyLex(x) !== _lex) return false;
         if (matchQuery(x, qN, state.mode)) return true;
-        if (state.mode === "rime" && _lex === "pepite") {
-          if (!qN) return true;
+        if (state.mode === "rime" && _lex === "pepite" && qN) {
           const hay = norm(`${x.nom || ""} ${x.accroche || ""}`);
           if (hay.includes(qN)) return true;
           const rk = rimeKey(qN);
