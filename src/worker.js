@@ -3,7 +3,7 @@
 function __assoKey(q, rimeKey) {
   const raw = (rimeKey || q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
   if (!raw) return "";
-  const m = raw.match(/[513@eoiuyEOWø]/g);
+  const m = raw.match(/[51329@aeoiuyEOWø]/g);
   return m ? m[m.length - 1] : raw.slice(-1);
 }
 function __alliKey(q) {
