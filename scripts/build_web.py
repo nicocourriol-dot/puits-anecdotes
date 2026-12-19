@@ -284,15 +284,35 @@ html = f"""<!doctype html>
       toast._id = setTimeout(() => t.classList.remove("show"), 1500);
     }}
 
+        const PEPITES = new Set([
+      "paul kern",
+      "albert roche",
+      "belisaire",
+      "victor de l'aveyron",
+      "marinus van der lubbe",
+      "nicolas jacques pelletier",
+      "pierre francois lacenaire",
+      "henri desire landru",
+      "edme-samuel castaing",
+      "lucia de berk",
+      "christian ranucci",
+      "georges paques"
+    ].map((s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()));
+
+    function isPepite(item) {{
+      return PEPITES.has(norm(item.nom));
+    }}
+
     function classifyLex(item) {{
       const s = String(item.source || "").toLowerCase();
       const n = String(item.nom || "").trim();
       const nNorm = norm(n);
       if (item.type === "RIME" || /(locution|lexique|termes|dico|expression|proverbe)/.test(s)) return "mot";
       if (!n.includes(" ") && n.length <= 18 && s.startsWith("wiktionnaire:")) return "mot";
-      if (/^(affaire|disparition|meurtre|assassinat|attentat|emeute|guerre|bataille|bombe|attaque|coup d'etat|scandale|proces|massacre|crash|naufrage|vol|braquage)\b/.test(nNorm)) return "affaire";
-      if (/^(categorie:|liste de|chronologie de)/.test(nNorm)) return "affaire";
-      return "entite";
+      if (/^(affaire|disparition|meurtre|assassinat|attentat|emeute|guerre|bataille|bombe|attaque|coup d'etat|scandale|proces|massacre|crash|naufrage|vol|braquage)(?:[\\s:,-]|$)/.test(nNorm)) return "affaire";
+      if (/^(categorie:|liste de|chronologie de|erreur judiciaire|operation )/.test(nNorm)) return "affaire";
+      if (s.includes("categorie:") || n.split(/\\s+/).length > 5) return "affaire";
+      return "personne";
     }}
 
     function rimeKey(word) {{
@@ -351,7 +371,8 @@ html = f"""<!doctype html>
       return DATA.filter((x) => {{
         if (state.type && x.type !== state.type) return false;
         if (state.src && x.source !== state.src) return false;
-        if (state.lex && classifyLex(x) !== state.lex) return false;
+        if (state.lex === "pepite" && !isPepite(x)) return false;
+        if (state.lex && state.lex !== "pepite" && classifyLex(x) !== state.lex) return false;
         return matchQuery(x, qN, state.mode);
       }}).sort((a, b) => (state.lex === "" && state.type === "")
         ? String(a.nom || "").localeCompare(String(b.nom || ""), "fr", {{ sensitivity: "base" }})
@@ -443,7 +464,7 @@ html = f"""<!doctype html>
         const key = `${{x.type}}::${{x.nom}}`;
         const saved = state.saved.has(key);
         const duel = state.duel.some((d) => `${{d.type}}::${{d.nom}}` === key);
-        const lexTag = classifyLex(x).toUpperCase();
+        const lexTag = isPepite(x) ? "PEPITE" : classifyLex(x).toUpperCase();
         return `
           <article class="card">
             <div class="card-head">
