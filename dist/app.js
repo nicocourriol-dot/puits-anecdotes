@@ -1001,3 +1001,41 @@ document.addEventListener("click", async (e) => {
   }, true);
   window.__nukeOverlays = nukeOverlays;
 })();
+
+/* v19-dialog-fix */
+(function () {
+  function closeFilterDialog() {
+    const d = document.getElementById("filterSheet");
+    if (!d) return;
+    if (typeof d.close === "function" && d.open) {
+      try { d.close(); } catch (_) {}
+    }
+    d.removeAttribute("open");
+    d.setAttribute("hidden", "");
+    d.style.display = "none";
+  }
+  function openFilterDialog() {
+    const d = document.getElementById("filterSheet");
+    if (!d) return;
+    d.removeAttribute("hidden");
+    d.style.display = "";
+    if (typeof d.showModal === "function" && !d.open) {
+      try { d.showModal(); } catch (_) { d.setAttribute("open", ""); }
+    } else {
+      d.setAttribute("open", "");
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    if (t.closest("#closeFilters, #applyFilters")) {
+      setTimeout(closeFilterDialog, 10);
+      return;
+    }
+    if (t.closest("#openFilters, [data-open-filters]") || (t.tagName === "BUTTON" && t.textContent.trim() === "Filtres")) {
+      openFilterDialog();
+    }
+  }, true);
+  // Nettoie au boot si resté ouvert
+  closeFilterDialog();
+})();
