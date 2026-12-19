@@ -224,7 +224,7 @@ function renderView() {
   if (state.tab === "carnet") {
     getAllCarnet().then((items) => {
       view.innerHTML = `
-        <div class="card-actions" style="margin-bottom:12px;">
+        <div class="card-actions" style="margin-bottom:12px;"><button class="btn-filter" id="carnetPunchBtn" type="button">Punchlines</button>
           <button class="btn-filter" id="expJson">Exporter JSON</button>
           <button class="btn-filter" id="impJson">Importer JSON</button>
         </div>
