@@ -79,7 +79,19 @@ def infer_axe(row: dict, text: str) -> str:
         return AXES[5]
     return AXES[3]
 
+
+# Exceptions phonétiques (pièges homographes / nasales / liaisons)
+TRAP_EXCEPTIONS = {
+    "fils": ("s", "i"),
+    "femme": ("am", "a"),
+    "paon": ("@", "@"),
+}
+
 def phonetize(titre: str):
+    key_mot = (mot or '').strip().lower()
+    if key_mot in TRAP_EXCEPTIONS:
+        cle, voy = TRAP_EXCEPTIONS[key_mot]
+        return key_mot, cle, voy, 1
     key = strip_accents(titre.lower()).strip()
     first = re.split(r"[\s\-’']", key)[0]
     if first in EXCEPTIONS:
