@@ -530,3 +530,27 @@ document.addEventListener("click", (e) => {
   link.click();
   toast("PNG généré");
 });
+
+
+const AXES_NOIR = {
+  trahisons: { label: "Trahisons et procès", stamp: "INSTRUIT", color: "#B91C1C" },
+  milieu: { label: "Milieu et hors-la-loi", stamp: "RECHERCHÉ", color: "#D97706" },
+  occulte: { label: "Pactes et occulte", stamp: "INTERDIT", color: "#7C3AED" },
+  empires: { label: "Empires et guerre", stamp: "CAMPAGNE", color: "#94A3B8" },
+  creatures: { label: "Créatures et totems", stamp: "BESTIAIRE", color: "#2DD4BF" },
+  enfers: { label: "Dieux et enfers", stamp: "ABÎME", color: "#38BDF8" },
+};
+function mapAxeNoir(axe = "") {
+  const k = String(axe).toLowerCase();
+  if (k.includes("trah") || k.includes("proces") || k.includes("hist")) return "trahisons";
+  if (k.includes("milieu") || k.includes("crime") || k.includes("loi")) return "milieu";
+  if (k.includes("occult") || k.includes("pact") || k.includes("mag")) return "occulte";
+  if (k.includes("empir") || k.includes("guerr") || k.includes("bat")) return "empires";
+  if (k.includes("creat") || k.includes("best") || k.includes("anim")) return "creatures";
+  return "enfers";
+}
+fetch("./data/build/build.json").then((r) => r.ok ? r.json() : null).then((b) => {
+  if (b?.version && navigator.serviceWorker?.controller) {
+    navigator.serviceWorker.controller.postMessage({ type: "BUILD_VERSION", version: b.version });
+  }
+}).catch(() => {});
