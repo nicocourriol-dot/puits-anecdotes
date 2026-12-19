@@ -631,3 +631,47 @@ document.addEventListener("change", (e) => {
     triggerQuery();
   }
 });
+
+let sigilPressTimer = null;
+let sigilLongPress = false;
+
+function openSigilFamily(svgEl) {
+  const key = svgEl?.closest?.("[data-sigil-key]")?.dataset?.sigilKey
+    || svgEl?.closest?.(".card")?.querySelector(".rime-mark")?.textContent?.replace(/^-/, "").trim()
+    || "";
+  if (!key || key === "—") return;
+  const qInput = document.getElementById("q");
+  state.q = key;
+  if (qInput) qInput.value = key;
+  state.mode = "rimes";
+  state.listView = "dossier";
+  state.tab = "search";
+  document.querySelectorAll(".seg").forEach((s) => s.classList.toggle("active", s.dataset.mode === "rimes"));
+  document.querySelectorAll("#viewSwitch button").forEach((s) => s.classList.toggle("active", s.dataset.view === "dossier"));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "search"));
+  if (typeof triggerQuery === "function") triggerQuery();
+  if (typeof renderView === "function") renderView();
+  if (typeof toast === "function") toast(`Famille -${key}`);
+}
+
+document.addEventListener("pointerdown", (e) => {
+  const svgEl = e.target?.closest?.("svg.sigil");
+  if (!svgEl) return;
+  sigilLongPress = false;
+  clearTimeout(sigilPressTimer);
+  sigilPressTimer = setTimeout(() => {
+    sigilLongPress = true;
+    openSigilFamily(svgEl);
+  }, 450);
+}, { passive: true });
+
+document.addEventListener("pointerup", () => clearTimeout(sigilPressTimer), { passive: true });
+document.addEventListener("pointercancel", () => clearTimeout(sigilPressTimer), { passive: true });
+document.addEventListener("click", (e) => {
+  if (!sigilLongPress) return;
+  if (e.target?.closest?.("svg.sigil")) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  sigilLongPress = false;
+}, true);
