@@ -827,7 +827,7 @@ document.addEventListener("click", async (e) => {
   const view = document.getElementById("view");
   if (!view) return;
   const renderPunchList = (list) => list.map((r) => `<article class="card"><div class="meta-line">Fiche #${r.id}</div><p style="margin:6px 0 8px;font-family:var(--serif);">${r.text}</p><div class="card-actions"><button class="btn-filter" data-copy-punch="${encodeURIComponent(r.text)}" type="button">Copier</button><button class="btn-filter" data-del-punch="${r.id}" type="button">Supprimer</button></div></article>`).join("") || `<p class="sub">Aucune punchline enregistrée.</p>`;
-  view.innerHTML = `<div class="card-actions" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;"><button class="btn-filter" id="backCarnetBtn" type="button">Retour carnet</button><input class="btn-filter" id="punchFilterInput" type="search" placeholder="Filtrer punchlines…" style="flex:1;min-width:160px;text-align:left;" /></div><div class="list" id="punchList">${renderPunchList(rows)}</div>`;
+  view.innerHTML = `<div class="card-actions" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;"><button class="btn-filter" id="backCarnetBtn" type="button">Retour carnet</button><button class="btn-filter" id="exportPunchTxtBtn" type="button">Export TXT</button><input class="btn-filter" id="punchFilterInput" type="search" placeholder="Filtrer punchlines…" style="flex:1;min-width:160px;text-align:left;" /></div><div class="list" id="punchList">${renderPunchList(rows)}</div>`;
   const bindPunchActions = () => {
     view.querySelectorAll("[data-copy-punch]").forEach((btn) => {
       btn.onclick = async () => {
@@ -852,4 +852,18 @@ document.addEventListener("click", async (e) => {
     if (box) { box.innerHTML = renderPunchList(filtered); bindPunchActions(); }
   });
   bindPunchActions();
+});
+
+document.addEventListener("click", async (e) => {
+  if (e.target?.id !== "exportPunchTxtBtn") return;
+  const rows = (await getAllPunchlines()).filter((r) => r.text && r.text.trim());
+  const content = rows.map((r) => `#${r.id} — ${r.text.trim()}`).join("\n\n");
+  const blob = new Blob([content || "Aucune punchline."], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const aLink = document.createElement("a");
+  aLink.href = url;
+  aLink.download = "cabinet-noir-punchlines.txt";
+  aLink.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Export TXT prêt");
 });
