@@ -399,7 +399,15 @@ html = f"""<!doctype html>
         const _lex = normLex(state.lex);
         if (_lex === "pepite" && !isPepite(x)) return false;
         if (_lex && _lex !== "pepite" && classifyLex(x) !== _lex) return false;
-        return matchQuery(x, qN, state.mode);
+        if (matchQuery(x, qN, state.mode)) return true;
+        if (state.mode === "rime" && _lex === "pepite" && qN) {{
+          const hay = norm(`${{x.nom || ""}} ${{x.accroche || ""}}`);
+          if (hay.includes(qN)) return true;
+          const rk = rimeKey(qN);
+          const fam = (RHYME_FAMILIES && rk && RHYME_FAMILIES[rk]) ? RHYME_FAMILIES[rk] : [];
+          if (fam.some((w) => norm(w) === norm(x.nom) || hay.includes(norm(w)))) return true;
+        }}
+        return false;
       }}).sort((a, b) => (state.lex === "" && state.type === "")
         ? String(a.nom || "").localeCompare(String(b.nom || ""), "fr", {{ sensitivity: "base" }})
         : 0);
