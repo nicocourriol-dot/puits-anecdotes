@@ -1,4 +1,17 @@
 
+
+/* v30-lang-map */
+let __LANG_MAP = null;
+async function __ensureLangMap() {
+  if (__LANG_MAP) return __LANG_MAP;
+  try {
+    const r = await fetch("./data/build/lang_map.json");
+    if (r.ok) __LANG_MAP = await r.json();
+  } catch (_) {}
+  if (!__LANG_MAP) __LANG_MAP = {};
+  return __LANG_MAP;
+}
+
 /* v28-ol-source-bonus */
 let __OL_SET = null;
 async function __ensureOlSet() {
@@ -14,8 +27,13 @@ function __sourceRimeBonus(row, mode) {
   if (mode !== "rimes" && mode !== "assonance" && mode !== "fiches") return 0;
   const id = Array.isArray(row) ? row[0] : (row && row.id);
   const w = mode === "fiches" ? 0.4 : 1;
-  if (__OL_SET && __OL_SET.has(id)) return -15 * w;
-  return 20 * w;
+  const lang = (__LANG_MAP && __LANG_MAP[id]) || "fr";
+  let delta = 0;
+  if (__OL_SET && __OL_SET.has(id)) delta -= 15;
+  else delta += 20;
+  if (lang === "other") delta -= 30;
+  else if (lang === "en") delta -= 10;
+  return delta * w;
 }
 
 
@@ -88,7 +106,7 @@ async function loadShard(shardId, base) {
 }
 
 self.onmessage = async (e) => {
-  await __ensureOlSet();
+  await Promise.all([__ensureOlSet(), __ensureLangMap()]);
   const { type, payload, base } = e.data;
   if (type === "init") {
     try {
