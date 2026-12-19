@@ -274,7 +274,7 @@ html = f"""<!doctype html>
     }}).catch(() => {{}});
 
     function rimeKey(word) {{
-      const last = norm(word).split(/\s+/).pop() || "";
+      const last = norm(word).split(/\\s+/).pop() || "";
       const w = last.replace(/[^a-z]/g, "");
       if (w.length < 2) return "";
       const rules = [
@@ -345,15 +345,15 @@ html = f"""<!doctype html>
         return rkQ && rimeKey(nomN) === rkQ;
       }}
       if (mode === "assonance") return vowelSig(nomN) === vowelSig(qNorm) && vowelSig(qNorm).length > 0;
-      if (mode === "alliteration") return norm(nomN.split(/\s+/)[0] || "").startsWith(qNorm.slice(0, 2));
-      const tokens = qNorm.split(/\s+/).filter(Boolean);
+      if (mode === "alliteration") return norm(nomN.split(/\\s+/)[0] || "").startsWith(qNorm.slice(0, 2));
+      const tokens = qNorm.split(/\\s+/).filter(Boolean);
       const hay = `${{nomN}} ${{accN}} ${{srcN}}`;
       return tokens.every((tok) => hay.includes(tok));
     }}
 
     function highlight(text, q) {{
       const safe = esc(text);
-      const terms = q.trim().split(/\s+/).filter((t) => t.length >= 2);
+      const terms = q.trim().split(/\\s+/).filter((t) => t.length >= 2);
       if (!terms.length || state.mode === "rime" || state.mode === "assonance") return safe;
       const re = new RegExp("(" + terms.map((t) => t.replace(/[.*+?^${{}}()|[\\]\\\\]/g, "\\\\$&")).join("|") + ")", "gi");
       return safe.replace(re, "<mark>$1</mark>");
@@ -383,7 +383,7 @@ html = f"""<!doctype html>
         if (state.lex === "mot" && !isWordEntry(x)) return false;
         if (state.lex === "nom" && isWordEntry(x)) return false;
         return matchQuery(x, qN, state.mode);
-      }}).sort((a, b) => String(a.nom || "").localeCompare(String(b.nom || ""), "fr", {{ sensitivity: "base" }}));
+      }}).sort((a, b) => (state.lex === "" && state.type === "") ? String(a.nom || "").localeCompare(String(b.nom || ""), "fr", {{ sensitivity: "base" }}) : 0);
     }}
 
     function renderHistory() {{
