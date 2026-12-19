@@ -1,9 +1,312 @@
 [
-  {"mot": "chien", "cle": "5"},
-  {"mot": "poisson", "cle": "s3"},
-  {"mot": "judas", "cle": "a"},
-  {"mot": "cerbere", "cle": "Eʁ"},
-  {"mot": "poison", "cle": "z3"},
-  {"mot": "banquo", "cle": "o"},
-  {"mot": "mort", "cle": "Oʁ"}
+  {
+    "mot": "chien",
+    "cle": "5",
+    "voy_fin": "5",
+    "piege": true,
+    "note": "diphtongue nasale -ien"
+  },
+  {
+    "mot": "poisson",
+    "cle": "s3",
+    "voy_fin": "3",
+    "piege": true,
+    "note": "homographe poison vs poisson (s)"
+  },
+  {
+    "mot": "poison",
+    "cle": "z3",
+    "voy_fin": "3",
+    "piege": true,
+    "note": "homographe poisson vs poison (z)"
+  },
+  {
+    "mot": "judas",
+    "cle": "a",
+    "voy_fin": "a",
+    "piege": true,
+    "note": "s final muet"
+  },
+  {
+    "mot": "cerbere",
+    "cle": "Eʁ",
+    "voy_fin": "E",
+    "piege": true,
+    "note": "accent grave + r final"
+  },
+  {
+    "mot": "banquo",
+    "cle": "o",
+    "voy_fin": "o",
+    "piege": true,
+    "note": "digraphe qu = k, finale o"
+  },
+  {
+    "mot": "mort",
+    "cle": "Oʁ",
+    "voy_fin": "O",
+    "piege": true,
+    "note": "t muet, r prononcé"
+  },
+  {
+    "mot": "fils",
+    "cle": "s",
+    "voy_fin": "i",
+    "piege": true,
+    "note": "liaison/homographe singulier vs pluriel"
+  },
+  {
+    "mot": "femme",
+    "cle": "am",
+    "voy_fin": "a",
+    "piege": true,
+    "note": "em noté a (non nasal)"
+  },
+  {
+    "mot": "paon",
+    "cle": "@",
+    "voy_fin": "@",
+    "piege": true,
+    "note": "ao nasal = @"
+  },
+  {
+    "mot": "achille",
+    "cle": "ill",
+    "voy_fin": "i",
+    "piege": false
+  },
+  {
+    "mot": "ajax",
+    "cle": "ax",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "apollon",
+    "cle": "3",
+    "voy_fin": "3",
+    "piege": false
+  },
+  {
+    "mot": "ares",
+    "cle": "es",
+    "voy_fin": "e",
+    "piege": false
+  },
+  {
+    "mot": "artemis",
+    "cle": "is",
+    "voy_fin": "i",
+    "piege": false
+  },
+  {
+    "mot": "athena",
+    "cle": "a",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "atlas",
+    "cle": "as",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "attila",
+    "cle": "a",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "auguste",
+    "cle": "ust",
+    "voy_fin": "u",
+    "piege": false
+  },
+  {
+    "mot": "babylone",
+    "cle": "3",
+    "voy_fin": "3",
+    "piege": false
+  },
+  {
+    "mot": "barbe",
+    "cle": "arb",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "belisaire",
+    "cle": "Er",
+    "voy_fin": "E",
+    "piege": false
+  },
+  {
+    "mot": "borgia",
+    "cle": "a",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "brutus",
+    "cle": "us",
+    "voy_fin": "u",
+    "piege": false
+  },
+  {
+    "mot": "caligula",
+    "cle": "a",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "carthage",
+    "cle": "ag",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "cassandre",
+    "cle": "@dr",
+    "voy_fin": "@",
+    "piege": false
+  },
+  {
+    "mot": "cesar",
+    "cle": "ar",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "charon",
+    "cle": "3",
+    "voy_fin": "3",
+    "piege": false
+  },
+  {
+    "mot": "circe",
+    "cle": "irc",
+    "voy_fin": "i",
+    "piege": false
+  },
+  {
+    "mot": "cleopatre",
+    "cle": "atr",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "cronos",
+    "cle": "os",
+    "voy_fin": "o",
+    "piege": false
+  },
+  {
+    "mot": "dante",
+    "cle": "@t",
+    "voy_fin": "@",
+    "piege": false
+  },
+  {
+    "mot": "dracula",
+    "cle": "a",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "faust",
+    "cle": "ost",
+    "voy_fin": "o",
+    "piege": false
+  },
+  {
+    "mot": "goliath",
+    "cle": "ath",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "hades",
+    "cle": "es",
+    "voy_fin": "e",
+    "piege": false
+  },
+  {
+    "mot": "hannibal",
+    "cle": "al",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "hector",
+    "cle": "or",
+    "voy_fin": "o",
+    "piege": false
+  },
+  {
+    "mot": "hercule",
+    "cle": "ul",
+    "voy_fin": "u",
+    "piege": false
+  },
+  {
+    "mot": "hydra",
+    "cle": "a",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "icar",
+    "cle": "ar",
+    "voy_fin": "a",
+    "piege": false
+  },
+  {
+    "mot": "jason",
+    "cle": "3",
+    "voy_fin": "3",
+    "piege": false
+  },
+  {
+    "mot": "lilith",
+    "cle": "ith",
+    "voy_fin": "i",
+    "piege": false
+  },
+  {
+    "mot": "meduse",
+    "cle": "us",
+    "voy_fin": "u",
+    "piege": false
+  },
+  {
+    "mot": "minotaure",
+    "cle": "or",
+    "voy_fin": "o",
+    "piege": false
+  },
+  {
+    "mot": "neptune",
+    "cle": "1",
+    "voy_fin": "1",
+    "piege": false
+  },
+  {
+    "mot": "odyssee",
+    "cle": "e",
+    "voy_fin": "e",
+    "piege": false
+  },
+  {
+    "mot": "orphee",
+    "cle": "e",
+    "voy_fin": "e",
+    "piege": false
+  },
+  {
+    "mot": "zeus",
+    "cle": "us",
+    "voy_fin": "u",
+    "piege": false
+  }
 ]

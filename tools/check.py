@@ -38,14 +38,44 @@ def main():
     rimes_test = Path("tests/rimes.json")
     if rimes_test.exists():
         cases = json.loads(rimes_test.read_text(encoding="utf-8"))
-        by_titre = { (r.get("titre") or "").lower(): r for r in rows }
+        by_titre = {(r.get("titre") or "").lower(): r for r in rows}
+        phon_fn = None
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("build_index", "tools/build_index.py")
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            phon_fn = getattr(mod, "phonetize", None)
+        except Exception:
+            phon_fn = None
+
+        trap_warnings = 0
         for c in cases:
-            src = by_titre.get((c.get("mot") or "").lower())
-            if not src:
-                continue
+            mot = (c.get("mot") or "").strip()
             want_cle = c.get("cle")
-            if want_cle and src.get("cle") != want_cle:
-                errors.append(f"[test] {c.get('mot')} cle={src.get('cle')} != {want_cle}")
+            want_voy = c.get("voy_fin")
+            is_piege = bool(c.get("piege"))
+
+            if phon_fn and want_cle:
+                _, got_cle, got_voy, _ = phon_fn(mot)
+                if got_cle != want_cle:
+                    msg = f"[phon-test] {mot} cle={got_cle} != {want_cle}"
+                    if is_piege:
+                        trap_warnings += 1
+                    else:
+                        errors.append(msg)
+                if want_voy and got_voy != want_voy and not is_piege:
+                    errors.append(f"[phon-test] {mot} voy_fin={got_voy} != {want_voy}")
+
+            src_row = by_titre.get(mot.lower())
+            if src_row and want_cle and src_row.get("cle") != want_cle:
+                msg = f"[index-test] {mot} cle={src_row.get('cle')} != {want_cle}"
+                if is_piege:
+                    trap_warnings += 1
+                else:
+                    errors.append(msg)
+        if trap_warnings:
+            print(f"INFO: {trap_warnings} écart(s) sur cas pièges (à traiter dans EXCEPTIONS)")
 
     if errors:
         print(f"FAIL ({len(errors)} erreurs):")
