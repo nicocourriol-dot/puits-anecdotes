@@ -220,7 +220,7 @@ html = r"""<!DOCTYPE html>
 
   <div class="controls">
     <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
-    <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="rime">Mode : Rime (sur le nom)</option><option value="mot">Mode : Mot entier (nom + accroche)</option><option value="assonance">Mode : Assonance (voyelle + finale)</option><option value="alliteration">Mode : Allitération (attaque)</option><option value="dico_rime">Mode : Dico Rimes (silo séparé)</option></select>
+    <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="mot">Mode : Mot entier (nom + accroche)</option><option value="rime">Mode : Rime (sur le nom)</option><option value="assonance">Mode : Assonance (voyelle + finale)</option><option value="alliteration">Mode : Allitération (attaque)</option><option value="dico_rime">Mode : Dico Rimes (silo séparé)</option></select>
     <div class="row">
       <button class="type-btn active" data-type="">Tous</button>
       <button class="type-btn" data-type="REEL">Réel</button>
@@ -489,3 +489,9 @@ with open(OUT_SW, "w", encoding="utf-8") as f:
 
 size_mb = os.path.getsize(OUT_HTML) / (1024 * 1024)
 print(f"OK : {len(payload)} fiches | index.html={size_mb:.2f} Mo + manifest + sw.js")
+
+import shutil
+for _f in ["index.html", "reel.json", "mythes.json", "fiction.json", "rimes.json", "manifest.webmanifest", "sw.js"]:
+    _src = Path("dist") / _f
+    if _src.exists():
+        shutil.copy2(_src, Path(_f))
