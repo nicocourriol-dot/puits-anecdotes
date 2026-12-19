@@ -333,7 +333,8 @@
         if (_lex === "pepite" && !isPepite(x)) return false;
         if (_lex && _lex !== "pepite" && classifyLex(x) !== _lex) return false;
         if (matchQuery(x, qN, state.mode)) return true;
-        if (state.mode === "rime" && _lex === "pepite" && qN) {
+        if (state.mode === "rime" && _lex === "pepite") {
+          if (!qN) return true;
           const hay = norm(`${x.nom || ""} ${x.accroche || ""}`);
           if (hay.includes(qN)) return true;
           const rk = rimeKey(qN);
@@ -443,7 +444,7 @@ ${txtAll}`);
               <span class="tag ${esc(x.type)}">${esc(x.type)} · ${lexTag}</span>
             </div>
             ${x.source ? `<div class="sub">${highlight(x.source, state.q)}</div>` : ""}
-            ${x.accroche ? `<p class="body">${highlight(x.accroche, state.q)}</p>` : ""}
+            ${x.accroche ? `<p class="body">${highlight(x.accroche.length > 220 ? x.accroche.slice(0, 220).replace(/\s+\S*$/, "") + "…" : x.accroche, state.q)}</p>` : ""}
             <div class="actions">
               <button class="act" type="button" data-i="${i}" data-a="detail">Détails</button>
               <button class="act" type="button" data-i="${i}" data-a="punch">Punchline</button>
