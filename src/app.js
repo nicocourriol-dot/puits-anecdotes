@@ -840,6 +840,14 @@ document.addEventListener("click", async (e) => {
       btn.onclick = async () => {
         await deletePunchline(btn.dataset.delPunch);
         btn.closest("article")?.remove();
+        const idx = rows.findIndex((r) => String(r.id) === String(btn.dataset.delPunch));
+        if (idx !== -1) rows.splice(idx, 1);
+        const badge = view.querySelector("#punchCountBadge");
+        if (badge) badge.textContent = String(rows.length);
+        if (!rows.length) {
+          const box = view.querySelector("#punchList");
+          if (box) box.innerHTML = `<p class="sub">Aucune punchline enregistrée.</p>`;
+        }
         toast("Punchline supprimée");
       };
     });
