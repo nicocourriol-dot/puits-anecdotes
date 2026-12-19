@@ -1,4 +1,4 @@
-const CACHE_NAME = "puits-anecdotes-bbec7fccee";
+const CACHE_NAME = "puits-anecdotes-f45fdfed8f";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,8 @@ const ASSETS = [
   "./reel.json",
   "./mythes.json",
   "./fiction.json",
-  "./rimes.json"
+  "./rimes.json",
+  "./rimes_families.json"
 ];
 
 self.addEventListener("install", (event) => {

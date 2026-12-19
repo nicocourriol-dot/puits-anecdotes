@@ -195,6 +195,7 @@ html = f"""<!doctype html>
       <div class="history" id="historyRow"></div>
     </section>
 
+    <section id="rhymeBox" style="margin-top:14px" hidden></section>
     <section class="cards" id="list"></section>
   </main>
 
@@ -265,16 +266,87 @@ html = f"""<!doctype html>
       return v.slice(-2).join("");
     }}
 
+    
+    let RHYME_FAMILIES = null;
+    fetch("rimes_families.json").then((r) => (r.ok ? r.json() : null)).then((d) => {{
+      RHYME_FAMILIES = d;
+      if (state.q && (state.mode === "rime" || state.mode === "dico_rime")) render();
+    }}).catch(() => {{}});
+
+    function rimeKey(word) {{
+      const last = norm(word).split(/\s+/).pop() || "";
+      const w = last.replace(/[^a-z]/g, "");
+      if (w.length < 2) return "";
+      const rules = [
+        [/(eres|ere|aire|aires|erre|erres|air|airs|ert|erts|ers|est)$/, "RIME_ER"],
+        [/(ons|ont|om)$/, "RIME_ON"],
+        [/(eur|eurs|eure|eures)$/, "RIME_EUR"],
+        [/(age|ages)$/, "RIME_AGE"],
+        [/(isme|ismes)$/, "RIME_ISME"],
+        [/(tion|tions|sion|sions)$/, "RIME_TION"],
+        [/(ment|ments|ant|ants|ent|ents|and|ands|ang|angs)$/, "RIME_AN"],
+        [/(eau|eaux|ot|ots|os|au|aux)$/, "RIME_O"],
+        [/(in|ins|ain|ains|ein|eins|ien|iens)$/, "RIME_IN"],
+        [/(ou|ous|out|outs|oup|oups)$/, "RIME_OU"],
+        [/(ie|ies|is|it|its|ix)$/, "RIME_I"],
+        [/(ee|ees|er|ez|ai|ais|ait|aient)$/, "RIME_E"]
+      ];
+      for (const [re, tag] of rules) {{
+        if (re.test(w)) return tag;
+      }}
+      return w.slice(-3);
+    }}
+
+    function renderRhymeBox() {{
+      const box = $("rhymeBox");
+      if (!box) return;
+      const qN = norm(state.q);
+      if (!qN || (state.mode !== "rime" && state.mode !== "dico_rime") || !RHYME_FAMILIES) {{
+        box.hidden = true;
+        box.innerHTML = "";
+        return;
+      }}
+      const key = rimeKey(qN);
+      const all = RHYME_FAMILIES[key] || [];
+      const words = all.filter((w) => state.lex === "nom" ? w.includes(" ") : state.lex === "mot" ? !w.includes(" ") : true);
+      if (!words.length) {{
+        box.hidden = true;
+        box.innerHTML = "";
+        return;
+      }}
+      box.hidden = false;
+      const sample = words.slice(0, 120);
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-top">
+            <strong class="title">Dico rimes (${{words.length}} mots/titres en ${{esc(key)}})</strong>
+            <span class="source">Tap = copier</span>
+          </div>
+          <div class="row" style="max-height:190px;overflow:auto">
+            ${{sample.map((w) => `<button type="button" class="chip" data-rword="${{esc(w)}}">${{esc(w)}}</button>`).join("")}}
+          </div>
+        </div>`;
+      box.querySelectorAll("button[data-rword]").forEach((b) => {{
+        b.onclick = async () => {{
+          await navigator.clipboard?.writeText(b.dataset.rword);
+          toast(`Copié : ${{b.dataset.rword}}`);
+        }};
+      }});
+    }}
+
     function matchQuery(item, qNorm, mode) {{
       if (!qNorm) return true;
       if (mode === "dico_rime" && item.type !== "RIME") return false;
       const nomN = norm(item.nom);
       const accN = norm(item.accroche);
       const srcN = norm(item.source);
-      if (mode === "rime") return phoneticTail(nomN, 3) === phoneticTail(qNorm, 3) || nomN.includes(qNorm);
+      if (mode === "rime") {{
+        const rkQ = rimeKey(qNorm);
+        return rkQ && rimeKey(nomN) === rkQ;
+      }}
       if (mode === "assonance") return vowelSig(nomN) === vowelSig(qNorm) && vowelSig(qNorm).length > 0;
-      if (mode === "alliteration") return norm(nomN.split(/\\s+/)[0] || "").startsWith(qNorm.slice(0, 2));
-      const tokens = qNorm.split(/\\s+/).filter(Boolean);
+      if (mode === "alliteration") return norm(nomN.split(/\s+/)[0] || "").startsWith(qNorm.slice(0, 2));
+      const tokens = qNorm.split(/\s+/).filter(Boolean);
       const hay = `${{nomN}} ${{accN}} ${{srcN}}`;
       return tokens.every((tok) => hay.includes(tok));
     }}
@@ -359,6 +431,7 @@ html = f"""<!doctype html>
     }}
 
     function render() {{
+      renderRhymeBox();
       const list = getFiltered();
       $("count").textContent = `${{list.length}} / ${{DATA.length}} fiches`;
       $("savedCount").textContent = state.saved.size;
@@ -488,7 +561,8 @@ const ASSETS = [
   "./reel.json",
   "./mythes.json",
   "./fiction.json",
-  "./rimes.json"
+  "./rimes.json",
+  "./rimes_families.json"
 ];
 
 self.addEventListener("install", (event) => {{
@@ -531,7 +605,11 @@ manifest = {
 }
 (DIST / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-for f in ["index.html", "reel.json", "mythes.json", "fiction.json", "rimes.json", "manifest.webmanifest", "sw.js"]:
+rf_src = ROOT / "data/rimes_families.json"
+if rf_src.exists():
+    shutil.copy2(rf_src, DIST / "rimes_families.json")
+
+for f in ["index.html", "reel.json", "mythes.json", "fiction.json", "rimes.json", "rimes_families.json", "manifest.webmanifest", "sw.js"]:
     src = DIST / f
     if src.exists():
         shutil.copy2(src, ROOT / f)
