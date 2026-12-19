@@ -2,7 +2,7 @@ import { renderSigilSVG, sigilColor } from "./sigil.js";
 import { getAllCarnet, toggleCarnet, saveDraft, loadDraft, exportCarnetJSON, importCarnetJSON } from "./db.js";
 
 const DATA_BASE = "./data/build";
-const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+const worker = new Worker("./worker.js");
 
 const state = {
   tab: "search",
@@ -469,8 +469,8 @@ fetch(`${DATA_BASE}/build.json`).then((r) => r.json()).then((m) => {
   $("buildInfo").textContent = `v${m.version} · ${m.total_cards} fiches`;
 }).catch(() => {});
 
-await refreshCarnet();
 worker.postMessage({ type: "init", base: DATA_BASE });
+refreshCarnet().catch(() => {});
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
 const settingsBar = document.createElement("div");
