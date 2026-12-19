@@ -383,7 +383,7 @@ html = f"""<!doctype html>
         if (state.lex === "mot" && !isWordEntry(x)) return false;
         if (state.lex === "nom" && isWordEntry(x)) return false;
         return matchQuery(x, qN, state.mode);
-      }});
+      }}).sort((a, b) => String(a.nom || "").localeCompare(String(b.nom || ""), "fr", {{ sensitivity: "base" }}));
     }}
 
     function renderHistory() {{
