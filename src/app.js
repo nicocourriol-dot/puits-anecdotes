@@ -675,3 +675,67 @@ document.addEventListener("click", (e) => {
   }
   sigilLongPress = false;
 }, true);
+
+(() => {
+  const cv = document.createElement("canvas");
+  cv.id = "smokeCanvas";
+  cv.className = "smoke-canvas";
+  cv.width = 480;
+  cv.height = 140;
+  document.body.prepend(cv);
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+
+  const puffs = Array.from({ length: 7 }, (_, i) => ({
+    x: (i * 76) % cv.width,
+    y: 40 + (i % 3) * 28,
+    r: 36 + (i % 4) * 14,
+    vx: 0.14 + (i % 3) * 0.05,
+    phase: i * 1.1,
+  }));
+
+  let rafId = 0;
+  let lastTick = 0;
+
+  const canRun = () =>
+    !document.hidden &&
+    !document.body.classList.contains("sobre") &&
+    !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches &&
+    navigator.connection?.saveData !== true;
+
+  const step = (ts) => {
+    rafId = 0;
+    if (!canRun()) return;
+    if (ts - lastTick >= 90) {
+      lastTick = ts;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (const p of puffs) {
+        p.x = (p.x + p.vx) % (cv.width + p.r * 2);
+        const y = p.y + Math.sin(ts * 0.0006 + p.phase) * 7;
+        const g = ctx.createRadialGradient(p.x - p.r, y, 4, p.x - p.r, y, p.r);
+        g.addColorStop(0, "rgba(236, 232, 225, 0.08)");
+        g.addColorStop(0.6, "rgba(215, 38, 47, 0.04)");
+        g.addColorStop(1, "rgba(8, 8, 10, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x - p.r, y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    rafId = requestAnimationFrame(step);
+  };
+
+  const syncLoop = () => {
+    if (canRun() && !rafId) rafId = requestAnimationFrame(step);
+    if (!canRun() && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+  };
+
+  document.addEventListener("visibilitychange", syncLoop);
+  window.addEventListener("focus", syncLoop);
+  new MutationObserver(syncLoop).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  syncLoop();
+})();
