@@ -7,6 +7,9 @@ const worker = new Worker("./worker.js");
 const state = {
   tab: "search",
   mode: "fiches",
+  listView: "dossier",
+  rhymeLen: 3,
+  axeNoir: "",
   q: "",
   axe: "",
   typeFilter: "",
@@ -51,6 +54,8 @@ function triggerQuery(target = "search", overrideQ = null) {
       axe: target === "atelier" ? "" : state.axe,
       typeFilter: target === "atelier" ? "" : state.typeFilter,
       maxSyll: target === "atelier" ? 0 : state.maxSyll,
+      rhymeLen: state.rhymeLen || 3,
+      axeNoir: target === "atelier" ? "" : (state.axeNoir || ""),
       sort: target === "atelier" ? "rare" : state.sort,
     },
   });
@@ -84,7 +89,11 @@ function renderView() {
   $("resultCount").textContent = `${state.totalMatches} / ${state.totalCards}`;
 
   if (state.tab === "search") {
-    view.innerHTML = `<div class="list">${state.items.map(renderCard).join("") || `<p class="sub">Aucune fiche correspondante.</p>`}</div>`;
+    const list = state.listView === "sigils"
+      ? state.items.filter((x) => (x.score_punch || 0) >= 75 || x.rare)
+      : state.items;
+    const cls = state.listView === "compact" ? "list list-compact" : "list";
+    view.innerHTML = `<div class="${cls}">${list.map(renderCard).join("") || `<p class="sub">Aucune fiche correspondante.</p>`}</div>`;
     return;
   }
 
@@ -364,6 +373,23 @@ $("q").addEventListener("input", (e) => {
   state.q = e.target.value;
   clearTimeout(debounceTimer);
   debounceTimer = setTimeout(triggerQuery, 120);
+});
+
+
+document.getElementById("viewSwitch")?.addEventListener("click", (e) => {
+  const btn = e.target?.closest?.("button[data-view]");
+  if (!btn) return;
+  state.listView = btn.dataset.view || "dossier";
+  document.querySelectorAll("#viewSwitch button").forEach((b) => b.classList.toggle("active", b === btn));
+  renderView();
+});
+document.getElementById("rhymeLen")?.addEventListener("change", (e) => {
+  state.rhymeLen = Number(e.target.value || 3);
+  triggerQuery();
+});
+document.getElementById("axeNoirFilter")?.addEventListener("change", (e) => {
+  state.axeNoir = e.target.value || "";
+  triggerQuery();
 });
 
 document.querySelectorAll(".seg").forEach((btn) => {

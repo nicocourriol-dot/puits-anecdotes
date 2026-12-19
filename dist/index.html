@@ -33,14 +33,14 @@
       <button class="seg" data-mode="alliteration">Allit.</button>
     </div>
 
-    <div class="view-switch" id="viewSwitch"><button data-view="dossier" class="active" type="button">Dossier</button><button data-view="compact" type="button">Compacte</button><button data-view="sigils" type="button">Sceaux</button></div>
+    <div class="view-switch" id="viewSwitch"><button data-view="dossier" class="active" type="button">Dossier</button><button data-view="compact" type="button">Nom</button><button data-view="sigils" type="button">Pépite</button></div>
     <select id="axeNoirFilter" class="btn-filter" aria-label="Axe Cabinet Noir"><option value="">Tous les axes</option><option value="trahisons">INSTRUIT · Trahisons</option><option value="milieu">RECHERCHÉ · Milieu</option><option value="occulte">INTERDIT · Occulte</option><option value="empires">CAMPAGNE · Empires</option><option value="creatures">BESTIAIRE · Créatures</option><option value="enfers">ABÎME · Enfers</option></select>
     <div class="filter-bar">
       <button class="btn-filter" id="openFilters" type="button">Filtres</button>
       <span class="active-summary" id="filterSummary">Tous axes</span>
       <button class="btn-clear" id="clearFilters" type="button" hidden>Effacer</button>
     </div>
-  </header>
+  <div class="rhyme-len-row" id="rhymeLenRow" hidden><label for="rhymeLen">Finale</label><select id="rhymeLen"><option value="2">2 lettres</option><option value="3" selected>3 lettres</option><option value="4">4 lettres</option><option value="5">5 lettres</option></select></div></header>
 
   <main class="main" id="view"></main>
 

@@ -107,6 +107,23 @@ async function loadShard(shardId, base) {
   return map;
 }
 
+
+function __lastWordNorm(s = "") {
+  const clean = String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  return parts.length ? parts[parts.length - 1] : "";
+}
+function __suffixMatchLen(word, target, maxLen) {
+  if (!word || !target) return 0;
+  const lim = Math.min(maxLen || 3, word.length, target.length);
+  let k = 0;
+  for (let i = 1; i <= lim; i++) {
+    if (word.slice(-i) === target.slice(-i)) k = i;
+    else break;
+  }
+  return k;
+}
+
 self.onmessage = async (e) => {
   const { type, payload, base } = e.data;
   await Promise.all([__ensureOlSet(base), __ensureLangMap(base)]);
@@ -132,7 +149,7 @@ self.onmessage = async (e) => {
   }
 
   if (type === "query") {
-    const { q = "", mode = "fiches", axe = "", typeFilter = "", maxSyll = 0, sort = "punch" } = payload;
+    const { q = "", mode = "fiches", axe = "", axeNoir = "", typeFilter = "", maxSyll = 0, rhymeLen = 3, sort = "punch" } = payload;
     const nq = normalize(q);
     const rimeKey = __phonKey(nq) || guessRimeKey(nq);
 
