@@ -210,9 +210,10 @@ html = f"""<!doctype html>
     <section class="drawer" id="drawer" hidden>
       <div class="chips" id="lexRow">
         <button class="chip active" data-lex="" type="button">Tout</button>
-        <button class="chip" data-lex="entite" type="button">Personnes / Œuvres</button>
+        <button class="chip" data-lex="personne" type="button">Personnes / Œuvres</button>
         <button class="chip" data-lex="affaire" type="button">Affaires / Faits</button>
         <button class="chip" data-lex="mot" type="button">Mots</button>
+        <button class="chip" data-lex="pepite" type="button">Pépites</button>
       </div>
       <div class="chips" id="typeRow">
         <button class="chip active" data-type="" type="button">Tous silos</button>
@@ -366,13 +367,15 @@ html = f"""<!doctype html>
       return safe.replace(re, "<mark>$1</mark>");
     }}
 
+    function normLex(v) {{ return v === "entite" ? "personne" : (v || ""); }}
     function getFiltered() {{
       const qN = norm(state.q);
       return DATA.filter((x) => {{
         if (state.type && x.type !== state.type) return false;
         if (state.src && x.source !== state.src) return false;
-        if (state.lex === "pepite" && !isPepite(x)) return false;
-        if (state.lex && state.lex !== "pepite" && classifyLex(x) !== state.lex) return false;
+        const _lex = normLex(state.lex);
+        if (_lex === "pepite" && !isPepite(x)) return false;
+        if (_lex && _lex !== "pepite" && classifyLex(x) !== _lex) return false;
         return matchQuery(x, qN, state.mode);
       }}).sort((a, b) => (state.lex === "" && state.type === "")
         ? String(a.nom || "").localeCompare(String(b.nom || ""), "fr", {{ sensitivity: "base" }})
