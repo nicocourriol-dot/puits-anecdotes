@@ -11,10 +11,11 @@ async function __ensureOlSet() {
   return __OL_SET;
 }
 function __sourceRimeBonus(row, mode) {
-  if (mode !== "rimes" && mode !== "assonance") return 0;
+  if (mode !== "rimes" && mode !== "assonance" && mode !== "fiches") return 0;
   const id = Array.isArray(row) ? row[0] : (row && row.id);
-  if (__OL_SET && __OL_SET.has(id)) return -15;
-  return 20;
+  const w = mode === "fiches" ? 0.4 : 1;
+  if (__OL_SET && __OL_SET.has(id)) return -15 * w;
+  return 20 * w;
 }
 
 
