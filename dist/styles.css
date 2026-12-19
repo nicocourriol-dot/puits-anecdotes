@@ -467,3 +467,14 @@ main, #results, .results, .cards { padding-bottom: 96px; }
 .bottom-nav, nav.bottom, .tabbar {
   z-index: 50 !important;
 }
+
+/* fix-sheet-close-v17 */
+[hidden], .sheet[hidden], .drawer[hidden], #filtersSheet[hidden], #settingsSheet[hidden], .modal-sheet[hidden] {
+  display: none !important;
+}
+.sheet:not(.open):not(.is-open):not([data-open="true"]) {
+  display: none;
+}
+.sheet.open, .sheet.is-open, .drawer.open, .drawer.is-open {
+  display: grid !important;
+}

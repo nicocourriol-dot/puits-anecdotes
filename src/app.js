@@ -945,3 +945,31 @@ document.addEventListener("click", async (e) => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast("Export JSON prêt");
 });
+
+/* fix-sheet-close-v17 */
+(function () {
+  function closeAllSheets() {
+    document.querySelectorAll(".sheet, .drawer, #filtersSheet, #settingsSheet, .modal-sheet").forEach((el) => {
+      el.classList.remove("open", "is-open", "active");
+      el.setAttribute("hidden", "");
+      el.setAttribute("aria-hidden", "true");
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.matches("#closeFilters, .close-filters, [data-close], .sheet-close, .drawer-close") || t.closest("#closeFilters, [data-close], .sheet-close, .drawer-close")) {
+      e.preventDefault();
+      closeAllSheets();
+      return;
+    }
+    if (t.matches("#applyFilters, [data-apply-filters]") || t.closest("#applyFilters, [data-apply-filters]")) {
+      setTimeout(closeAllSheets, 0);
+      return;
+    }
+    if (t.matches(".sheet, .drawer, #filtersSheet, #settingsSheet, .modal-sheet")) {
+      closeAllSheets();
+    }
+  }, true);
+  window.__closeSheets = closeAllSheets;
+})();
