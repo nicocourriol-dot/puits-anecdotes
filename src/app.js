@@ -63,7 +63,7 @@ function renderCard(c) {
   const sigil = renderSigilSVG(c.cle_rime || c.titre, 30, rare);
   const bars = [1,2,3].map(n => `<i class="${(c.score_punch||0) >= n*25 ? "on" : ""}"></i>`).join("");
   return `
-    <article class="card" data-axe="<span class="axe-stamp" style="--axe-color:${AXES_NOIR[mapAxeNoir(c.axe)]?.color || \'#C8A15A\'}">${AXES_NOIR[mapAxeNoir(c.axe)]?.stamp || "ARCHIVES"}</span> · ${c.axe || "histoire"}" data-id="${c.id}">
+    <article class="card" data-axe="${c.axe || "histoire"}" data-id="${c.id}">
       <div class="card-top">
         <div>
           <h3 class="card-title">${c.titre} ${rimeSuffix}</h3>
@@ -337,7 +337,7 @@ function openDetail(item) {
       <h2 style="margin:0;font-family:var(--serif);">${item.titre}</h2>
       <button class="icon-btn" id="closeDetail">✕</button>
     </div>
-    <span class="axe-stamp" style="--axe-color:${AXES_NOIR[mapAxeNoir(item.axe)]?.color || \'#C8A15A\'}">${AXES_NOIR[mapAxeNoir(item.axe)]?.stamp || "ARCHIVES"}</span> <p class="meta-line">/${item.phon || ""}/ · ${item.syllabes || "?"} syll · clé -${item.cle_rime || ""}</p>
+    <span class="axe-stamp" style="--axe-color:${AXES_NOIR[mapAxeNoir(item.axe)]?.color || "#C8A15A"}">${AXES_NOIR[mapAxeNoir(item.axe)]?.stamp || "ARCHIVES"}</span> <p class="meta-line">/${item.phon || ""}/ · ${item.syllabes || "?"} syll · clé -${item.cle_rime || ""}</p>
     <p style="line-height:1.6;">${item.texte_complet || item.resume || ""}</p>
     <div class="card-actions" style="margin-top:12px;">
       <button class="btn-filter" id="exportPngBtn" type="button">Export PNG</button>
