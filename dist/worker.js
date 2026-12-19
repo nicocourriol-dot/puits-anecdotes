@@ -155,7 +155,7 @@ self.onmessage = async (e) => {
 
     let candidates = INDEX;
     let skipTextFilter = false;
-    if (mode === "rimes" && rimeKey) {
+    if (mode === "rimes" && nq) {
         const exact = Array.isArray(RIMES[rimeKey]) ? RIMES[rimeKey] : [];
         const ids = new Set(exact.length ? exact : Object.keys(RIMES).filter((k) => k.endsWith(rimeKey)).flatMap((k) => RIMES[k] || []));
         candidates = INDEX.filter((row) => ids.has(Array.isArray(row) ? row[0] : row.id));

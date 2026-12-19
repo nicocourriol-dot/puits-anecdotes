@@ -86,6 +86,8 @@ function renderCard(c) {
 
 function renderView() {
   const view = $("view");
+  const rRow = document.getElementById("rhymeLenRow");
+  if (rRow) rRow.hidden = state.mode !== "rimes";
   $("resultCount").textContent = `${state.totalMatches} / ${state.totalCards}`;
 
   if (state.tab === "search") {

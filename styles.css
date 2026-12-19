@@ -504,3 +504,5 @@ dialog#filterSheet[open] {
   z-index: 80 !important;
 }
 dialog#filterSheet::backdrop { background: rgba(0, 0, 0, 0.72); }
+
+.rhyme-len-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#ccc}.rhyme-len-row select{background:#141418;color:#ece8e1;border:1px solid #333;border-radius:8px;padding:4px 8px}
