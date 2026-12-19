@@ -423,3 +423,9 @@ body.sobre .grain-overlay, body.sobre::after { display: none; }
   opacity: 0.28;
 }
 body.sobre .smoke-canvas { display: none; }
+
+/* fix-bottom-dock */
+main, #results, .results, .cards { padding-bottom: 96px; }
+.tabs, .mode-row, .view-row { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.card.is-compact .card-resume, .card.is-compact .card-actions { display: none; }
+.grid-sceaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
