@@ -115,6 +115,7 @@
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
   mark { background: rgba(167,139,250,.35); color: #fff; border-radius: 3px; padding: 0 2px; }
   #more { width: 100%; margin-top: 16px; padding: 12px; display: none; }
+.lex-btn{padding:6px 10px;border-radius:8px;border:1px solid #333;background:#16161d;color:#ddd;cursor:pointer}.lex-btn.active{background:#6d5dfc;border-color:#6d5dfc;color:#fff}
 </style>
 </head>
 <body>
@@ -126,6 +127,7 @@
   <div class="controls">
     <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
     <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="mot">Mode : Mot entier (nom + accroche)</option><option value="rime">Mode : Rime (sur le nom)</option><option value="assonance">Mode : Assonance (voyelle + finale)</option><option value="alliteration">Mode : Allitération (attaque)</option><option value="dico_rime">Mode : Dico Rimes (silo séparé)</option></select>
+    <div class="row lex-row" style="margin-bottom:8px"><button class="lex-btn active" data-lex="">Tout</button><button class="lex-btn" data-lex="nom">Noms</button><button class="lex-btn" data-lex="mot">Mots</button></div>
     <div class="row">
       <button class="type-btn active" data-type="">Tous</button>
       <button class="type-btn" data-type="REEL">Réel</button>
@@ -279,6 +281,16 @@ function cleanTitle(v) {
     .trim();
 }
 
+
+let currentLex = "";
+function isLexWord(item) {
+  const s = String((item && (item.source || item.c)) || "").toLowerCase();
+  const n = String((item && (item.nom || item.n)) || "").trim();
+  if (item && item.type === "RIME") return true;
+  if (s.includes("locution") || s.includes("lexique") || s.includes("termes") || s.includes("dico")) return true;
+  return !n.includes(" ") && n.length <= 18 && s.startsWith("wiktionnaire:");
+}
+
 function applyFilters() {
   const qRaw = qEl.value.trim();
   const sVal = srcEl.value;
@@ -289,6 +301,8 @@ function applyFilters() {
   const re = k ? new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[^a-z0-9])", "i") : null;
 
   filtered = DATA.filter((x) => {
+    if (currentLex === 'mot' && !isLexWord(x)) return false;
+    if (currentLex === 'nom' && isLexWord(x)) return false;
     if (currentType && x.type !== currentType) return false;
     if (sVal && x.source !== sVal) return false;
     if (!qRaw) return true;
@@ -313,7 +327,17 @@ document.querySelectorAll(".type-btn").forEach(btn => {
     document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     currentType = btn.dataset.type;
+    
+document.querySelectorAll(".lex-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".lex-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentLex = btn.dataset.lex || "";
     applyFilters();
+  });
+});
+
+applyFilters();
   });
 });
 
