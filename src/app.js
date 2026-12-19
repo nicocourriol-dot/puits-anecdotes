@@ -826,5 +826,13 @@ document.addEventListener("click", async (e) => {
   const rows = (await getAllPunchlines()).filter((r) => r.text && r.text.trim());
   const view = document.getElementById("view");
   if (!view) return;
-  view.innerHTML = `<div class="list">${rows.map((r) => `<article class="card"><div class="meta-line">Fiche #${r.id}</div><p style="margin:6px 0 0;font-family:var(--serif);">${r.text}</p></article>`).join("") || `<p class="sub">Aucune punchline enregistrée.</p>`}</div>`;
+  view.innerHTML = `<div class="card-actions" style="margin-bottom:10px;"><button class="btn-filter" id="backCarnetBtn" type="button">Retour carnet</button></div><div class="list">${rows.map((r) => `<article class="card"><div class="meta-line">Fiche #${r.id}</div><p style="margin:6px 0 8px;font-family:var(--serif);">${r.text}</p><div class="card-actions"><button class="btn-filter" data-del-punch="${r.id}" type="button">Supprimer</button></div></article>`).join("") || `<p class="sub">Aucune punchline enregistrée.</p>`}</div>`;
+  view.querySelector("#backCarnetBtn")?.addEventListener("click", () => renderView());
+  view.querySelectorAll("[data-del-punch]").forEach((btn) => {
+    btn.onclick = async () => {
+      await deletePunchline(btn.dataset.delPunch);
+      btn.closest("article")?.remove();
+      toast("Punchline supprimée");
+    };
+  });
 });

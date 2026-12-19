@@ -92,3 +92,9 @@ export async function getAllPunchlines() {
     req.onsuccess = () => resolve(req.result || []);
   });
 }
+
+export async function deletePunchline(id) {
+  const db = await openDB();
+  const tx = db.transaction("punchlines", "readwrite");
+  tx.objectStore("punchlines").delete(id);
+}
