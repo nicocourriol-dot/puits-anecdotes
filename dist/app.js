@@ -612,3 +612,22 @@ if (!localStorage.getItem("atelier_noir_ritual_v1")) {
   renderStep();
   document.body.appendChild(ov);
 }
+
+document.addEventListener("change", (e) => {
+  if (e.target?.id !== "axeNoirFilter") return;
+  const key = e.target.value;
+  if (!key) {
+    state.axe = "";
+    triggerQuery();
+    renderView();
+    return;
+  }
+  const filtered = state.items.filter((x) => mapAxeNoir(x.axe) === key);
+  if (filtered.length) {
+    state.items = filtered;
+    renderView();
+  } else {
+    state.axe = key;
+    triggerQuery();
+  }
+});
