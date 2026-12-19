@@ -179,7 +179,8 @@ html = f"""<!doctype html>
 
       <div class="row" id="lexRow">
         <button class="btn active" data-lex="" type="button">Tout</button>
-        <button class="btn" data-lex="nom" type="button">Noms</button>
+        <button class="btn" data-lex="entite" type="button">Personnes / Œuvres</button>
+        <button class="btn" data-lex="affaire" type="button">Affaires / Faits</button>
         <button class="btn" data-lex="mot" type="button">Mots</button>
       </div>
 
@@ -248,12 +249,15 @@ html = f"""<!doctype html>
       toast._id = setTimeout(() => t.classList.remove("show"), 1600);
     }}
 
-    function isWordEntry(item) {{
+    function classifyLex(item) {{
       const s = String(item.source || "").toLowerCase();
       const n = String(item.nom || "").trim();
-      if (item.type === "RIME") return true;
-      if (/(locution|lexique|termes|dico|expression|proverbe)/.test(s)) return true;
-      return !n.includes(" ") && n.length <= 18 && s.startsWith("wiktionnaire:");
+      const nNorm = norm(n);
+      if (item.type === "RIME" || /(locution|lexique|termes|dico|expression|proverbe)/.test(s)) return "mot";
+      if (!n.includes(" ") && n.length <= 18 && s.startsWith("wiktionnaire:")) return "mot";
+      if (/^(affaire|disparition|meurtre|assassinat|attentat|emeute|guerre|bataille|bombe|attaque|coup d'etat|scandale|proces|massacre|crash|naufrage|vol|braquage)\b/.test(nNorm)) return "affaire";
+      if (/^(categorie:|liste de|chronologie de)/.test(nNorm)) return "affaire";
+      return "entite";
     }}
 
     function phoneticTail(s, len = 3) {{
@@ -380,8 +384,7 @@ html = f"""<!doctype html>
       return DATA.filter((x) => {{
         if (state.type && x.type !== state.type) return false;
         if (state.src && x.source !== state.src) return false;
-        if (state.lex === "mot" && !isWordEntry(x)) return false;
-        if (state.lex === "nom" && isWordEntry(x)) return false;
+        if (state.lex && classifyLex(x) !== state.lex) return false;
         return matchQuery(x, qN, state.mode);
       }}).sort((a, b) => (state.lex === "" && state.type === "") ? String(a.nom || "").localeCompare(String(b.nom || ""), "fr", {{ sensitivity: "base" }}) : 0);
     }}
@@ -409,7 +412,7 @@ html = f"""<!doctype html>
       const key = `${{x.type}}::${{x.nom}}`;
       const isSaved = state.saved.has(key);
       const inDuel = state.duel.some((d) => `${{d.type}}::${{d.nom}}` === key);
-      const lexTag = isWordEntry(x) ? "MOT" : "NOM";
+      const lexTag = classifyLex(x).toUpperCase();
       return `
         <article class="card">
           <div class="card-top">
