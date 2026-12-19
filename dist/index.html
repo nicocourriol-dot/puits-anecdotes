@@ -3,153 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0b10">
+  <meta name="theme-color" content="#09090d">
   <link rel="manifest" href="manifest.webmanifest">
   <title>Puits d'Anecdotes — Atelier</title>
   <style>
     :root {
-      --bg: #0b0b10;
-      --panel: #13131b;
-      --panel-2: #1a1a25;
-      --line: #29293a;
-      --txt: #f3f3f8;
-      --muted: #9b9bb0;
-      --accent: #7c6cff;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --radius: 14px;
+      --bg: #09090d;
+      --surface: #111118;
+      --surface-2: #181822;
+      --line: rgba(255,255,255,.09);
+      --txt: #f5f5f9;
+      --muted: #8e8ea3;
+      --accent: #a78bfa;
+      --accent-ink: #0d0a1a;
+      --reel: #34d399;
+      --mythes: #c084fc;
+      --fiction: #38bdf8;
+      --rime: #fbbf24;
+      --r: 12px;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--txt); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 14px 14px calc(88px + env(safe-area-inset-bottom)); }
-    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(11,11,16,.86); border-bottom: 1px solid var(--line); padding: 12px 14px; }
-    .head-row { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    h1 { margin: 0; font-size: 1.15rem; letter-spacing: .2px; }
-    .meta { display: flex; gap: 8px; align-items: center; font-size: .82rem; color: var(--muted); }
-    .pill { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--txt); font-variant-numeric: tabular-nums; }
-    .controls { display: grid; gap: 10px; margin-top: 12px; }
-    .search-box { position: relative; display: flex; gap: 8px; }
-    input[type="search"], select {
-      width: 100%; background: var(--panel); color: var(--txt); border: 1px solid var(--line);
-      border-radius: 12px; padding: 11px 13px; font-size: .96rem; outline: none;
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--txt); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(9,9,13,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
     }
-    input[type="search"]:focus, select:focus { border-color: var(--accent); }
-    .btn {
-      background: var(--panel-2); color: var(--txt); border: 1px solid var(--line);
-      border-radius: 11px; padding: 9px 12px; font-size: .86rem; cursor: pointer; white-space: nowrap;
+    .topbar-in { max-width: 860px; margin: 0 auto; display: grid; gap: 8px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: baseline; gap: 8px; }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -.01em; }
+    .brand span { font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .search-line { display: flex; gap: 6px; }
+    .search-line input {
+      flex: 1; min-width: 0; background: var(--surface); color: var(--txt);
+      border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; font-size: .95rem; outline: none;
     }
-    .btn:hover { border-color: #464663; }
-    .btn.active, .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-    .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .history { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .chip { font-size: .78rem; padding: 5px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); cursor: pointer; white-space: nowrap; }
-    .chip:hover { color: var(--txt); border-color: var(--accent); }
-    .cards { display: grid; gap: 10px; margin-top: 14px; }
+    .search-line input:focus { border-color: var(--accent); }
+    .icon-btn {
+      background: var(--surface); color: var(--txt); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 0 12px; font-size: .84rem; cursor: pointer; white-space: nowrap;
+    }
+    .icon-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+    .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--surface); padding: 3px; border-radius: var(--r); border: 1px solid var(--line); }
+    .seg button {
+      background: transparent; color: var(--muted); border: 0; border-radius: 9px;
+      padding: 7px 6px; font-size: .8rem; font-weight: 600; cursor: pointer;
+    }
+    .seg button.active { background: var(--surface-2); color: var(--txt); box-shadow: inset 0 0 0 1px var(--line); }
+    .main { max-width: 860px; margin: 0 auto; padding: 12px 14px calc(92px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+    .drawer {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+      padding: 12px; display: grid; gap: 10px;
+    }
+    .drawer[hidden] { display: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+      border-radius: 999px; padding: 6px 11px; font-size: .8rem; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+    select.sel {
+      width: 100%; background: var(--surface-2); color: var(--txt); border: 1px solid var(--line);
+      border-radius: 10px; padding: 8px 10px; font-size: .85rem;
+    }
+    .rhyme-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: grid; gap: 10px;
+    }
+    .rhyme-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .rhyme-grid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 220px; overflow: auto; }
+    .list { display: grid; gap: 8px; }
     .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 14px; display: grid; gap: 8px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+      padding: 13px 14px; display: grid; gap: 7px;
     }
-    .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-    .title { margin: 0; font-size: 1.02rem; line-height: 1.3; }
-    .badges { display: flex; gap: 5px; flex-shrink: 0; }
-    .badge { font-size: .7rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); }
-    .badge.REEL { color: #4ade80; border-color: rgba(74,222,128,.35); }
-    .badge.MYTHES { color: #c084fc; border-color: rgba(192,132,252,.35); }
-    .badge.FICTION { color: #38bdf8; border-color: rgba(56,189,248,.35); }
-    .badge.RIME { color: #fbbf24; border-color: rgba(251,191,36,.35); }
-    .source { font-size: .8rem; color: var(--muted); }
-    .accroche { margin: 0; font-size: .92rem; line-height: 1.5; color: #dcdce8; }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 4px; }
-    mark { background: rgba(124,108,255,.28); color: #fff; border-radius: 4px; padding: 0 2px; }
-    .duel-bar {
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-title { margin: 0; font-size: .98rem; font-weight: 700; line-height: 1.25; }
+    .tag { font-size: .68rem; font-weight: 700; letter-spacing: .04em; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); flex-shrink: 0; }
+    .tag.REEL { color: var(--reel); border-color: rgba(52,211,153,.3); }
+    .tag.MYTHES { color: var(--mythes); border-color: rgba(192,132,252,.3); }
+    .tag.FICTION { color: var(--fiction); border-color: rgba(56,189,248,.3); }
+    .tag.RIME { color: var(--rime); border-color: rgba(251,191,36,.3); }
+    .sub { font-size: .78rem; color: var(--muted); }
+    .body { margin: 0; font-size: .9rem; line-height: 1.5; color: #d8d8e6; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+    .act {
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      border-radius: 8px; padding: 5px 9px; font-size: .78rem; cursor: pointer;
+    }
+    .act:hover, .act.on { color: var(--txt); border-color: var(--accent); background: rgba(167,139,250,.12); }
+    mark { background: rgba(167,139,250,.28); color: #fff; border-radius: 3px; padding: 0 2px; }
+    .dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      background: rgba(19,19,27,.95); border-top: 1px solid var(--line); backdrop-filter: blur(12px);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(17,17,24,.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line); padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
     }
-    .duel-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    dialog {
-      width: min(860px, 94vw); background: var(--panel); color: var(--txt);
-      border: 1px solid var(--line); border-radius: 16px; padding: 16px;
-    }
-    dialog::backdrop { background: rgba(0,0,0,.7); }
-    .duel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .dock-in { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    dialog { width: min(820px, 94vw); background: var(--surface); color: var(--txt); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    dialog::backdrop { background: rgba(0,0,0,.72); }
+    .duel-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
     .toast {
-      position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 50;
-      background: #1f2937; color: #fff; border: 1px solid #374151; padding: 8px 14px;
-      border-radius: 999px; font-size: .84rem; opacity: 0; pointer-events: none; transition: opacity .2s;
+      position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 60;
+      background: var(--surface-2); color: var(--txt); border: 1px solid var(--accent);
+      border-radius: 999px; padding: 7px 14px; font-size: .82rem; opacity: 0; pointer-events: none; transition: opacity .18s;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="head-row">
-      <h1>Puits d'Anecdotes</h1>
-      <div class="meta">
-        <span class="pill" id="count">0 fiche</span>
-        <button class="btn" id="openSaved" type="button">Épinglés (<span id="savedCount">0</span>)</button>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand-row">
+        <div class="brand">
+          <h1>Atelier</h1>
+          <span id="count">0</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn" id="toggleFilters" type="button">Filtres</button>
+          <button class="icon-btn" id="rand" type="button">Tirage</button>
+          <button class="icon-btn" id="openSaved" type="button">Notes (<span id="savedCount">0</span>)</button>
+        </div>
+      </div>
+      <div class="search-line">
+        <input type="search" id="q" placeholder="Mot, nom, thème ou finale à rimer…" autocomplete="off">
+        <button class="icon-btn" id="clearQ" type="button">✕</button>
+      </div>
+      <div class="seg" id="modeSeg">
+        <button class="active" data-mode="mot" type="button">Fiches</button>
+        <button data-mode="rime" type="button">Rimes</button>
+        <button data-mode="assonance" type="button">Assonance</button>
+        <button data-mode="alliteration" type="button">Allitération</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="controls">
-      <div class="search-box">
-        <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
-        <button class="btn" id="clearQ" type="button" title="Effacer">✕</button>
+  <main class="main">
+    <section class="drawer" id="drawer" hidden>
+      <div class="chips" id="lexRow">
+        <button class="chip active" data-lex="" type="button">Tout</button>
+        <button class="chip" data-lex="entite" type="button">Personnes / Œuvres</button>
+        <button class="chip" data-lex="affaire" type="button">Affaires / Faits</button>
+        <button class="chip" data-lex="mot" type="button">Mots</button>
       </div>
-
-      <div class="grid-2">
-        <select id="searchMode">
-          <option value="mot">Mode : Mot entier (nom + accroche)</option>
-          <option value="rime">Mode : Rime (sur le nom)</option>
-          <option value="assonance">Mode : Assonance (voyelle + finale)</option>
-          <option value="alliteration">Mode : Allitération (attaque)</option>
-          <option value="dico_rime">Mode : Dico Rimes (silo séparé)</option>
-        </select>
-        <button class="btn primary" id="rand" type="button">Hasard</button>
+      <div class="chips" id="typeRow">
+        <button class="chip active" data-type="" type="button">Tous silos</button>
+        <button class="chip" data-type="REEL" type="button">Réel</button>
+        <button class="chip" data-type="MYTHES" type="button">Mythes</button>
+        <button class="chip" data-type="FICTION" type="button">Fiction</button>
+        <button class="chip" data-type="RIME" type="button">Rimes</button>
       </div>
-
-      <div class="row" id="lexRow">
-        <button class="btn active" data-lex="" type="button">Tout</button>
-        <button class="btn" data-lex="entite" type="button">Personnes / Œuvres</button>
-        <button class="btn" data-lex="affaire" type="button">Affaires / Faits</button>
-        <button class="btn" data-lex="mot" type="button">Mots</button>
-      </div>
-
-      <div class="row" id="typeRow">
-        <button class="btn active" data-type="" type="button">Tous</button>
-        <button class="btn" data-type="REEL" type="button">Réel</button>
-        <button class="btn" data-type="FICTION" type="button">Fiction</button>
-        <button class="btn" data-type="MYTHES" type="button">Mythes</button>
-        <button class="btn" data-type="RIME" type="button">Rimes</button>
-        <select id="src" style="max-width:260px"><option value="">Toutes les sources</option></select>
-      </div>
-
-      <div class="history" id="historyRow"></div>
+      <select class="sel" id="src"><option value="">Toutes les sources</option></select>
+      <div class="chips" id="historyRow"></div>
     </section>
 
-    <section id="rhymeBox" style="margin-top:14px" hidden></section>
-    <section class="cards" id="list"></section>
+    <section class="rhyme-panel" id="rhymeBox" hidden></section>
+    <section class="list" id="list"></section>
   </main>
 
-  <div class="duel-bar" id="duelBar" hidden>
-    <div class="duel-inner">
-      <span id="duelStatus" class="source">Duel : 0/2 sélectionnées</span>
-      <div class="row">
-        <button class="btn primary" id="openDuel" type="button">Comparer</button>
-        <button class="btn" id="clearDuel" type="button">Vider</button>
+  <div class="dock" id="duelBar" hidden>
+    <div class="dock-in">
+      <span class="sub" id="duelStatus">Duel 0/2</span>
+      <div style="display:flex;gap:6px">
+        <button class="icon-btn active" id="openDuel" type="button">Comparer</button>
+        <button class="icon-btn" id="clearDuel" type="button">Vider</button>
       </div>
     </div>
   </div>
 
   <dialog id="dlg">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <strong id="dlgTitle">Atelier</strong>
-      <button class="btn" id="closeDlg" type="button">Fermer</button>
+      <button class="icon-btn" id="closeDlg" type="button">Fermer</button>
     </div>
-    <div class="duel-grid" id="dlgBody"></div>
+    <div class="duel-cols" id="dlgBody"></div>
   </dialog>
 
   <div class="toast" id="toast"></div>
@@ -159,20 +186,26 @@
     const STORAGE_SAVED = "puits_saved_v1";
     const STORAGE_HIST = "puits_hist_v1";
 
+    let RHYME_FAMILIES = null;
+    fetch("rimes_families.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
+      RHYME_FAMILIES = d;
+      if (state.q && state.mode === "rime") render();
+    }).catch(() => {});
+
     let state = {
       q: "",
       mode: "mot",
       lex: "",
       type: "",
       src: "",
-      limit: 60,
+      limit: 50,
       saved: new Set(JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]")),
       history: JSON.parse(localStorage.getItem(STORAGE_HIST) || "[]"),
       duel: []
     };
 
     const $ = (id) => document.getElementById(id);
-    const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/’/g, "'").trim();
+    const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/’/g, "'").trim();
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
     function toast(msg) {
@@ -180,7 +213,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(toast._id);
-      toast._id = setTimeout(() => t.classList.remove("show"), 1600);
+      toast._id = setTimeout(() => t.classList.remove("show"), 1500);
     }
 
     function classifyLex(item) {
@@ -193,23 +226,6 @@
       if (/^(categorie:|liste de|chronologie de)/.test(nNorm)) return "affaire";
       return "entite";
     }
-
-    function phoneticTail(s, len = 3) {
-      const clean = norm(s).replace(/[^a-z]/g, "");
-      return clean.slice(-len);
-    }
-
-    function vowelSig(s) {
-      const v = norm(s).match(/[aeiouy]/g) || [];
-      return v.slice(-2).join("");
-    }
-
-    
-    let RHYME_FAMILIES = null;
-    fetch("rimes_families.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
-      RHYME_FAMILIES = d;
-      if (state.q && (state.mode === "rime" || state.mode === "dico_rime")) render();
-    }).catch(() => {});
 
     function rimeKey(word) {
       const last = norm(word).split(/\s+/).pop() || "";
@@ -229,52 +245,17 @@
         [/(ie|ies|is|it|its|ix)$/, "RIME_I"],
         [/(ee|ees|er|ez|ai|ais|ait|aient)$/, "RIME_E"]
       ];
-      for (const [re, tag] of rules) {
-        if (re.test(w)) return tag;
-      }
+      for (const [re, tag] of rules) if (re.test(w)) return tag;
       return w.slice(-3);
     }
 
-    function renderRhymeBox() {
-      const box = $("rhymeBox");
-      if (!box) return;
-      const qN = norm(state.q);
-      if (!qN || (state.mode !== "rime" && state.mode !== "dico_rime") || !RHYME_FAMILIES) {
-        box.hidden = true;
-        box.innerHTML = "";
-        return;
-      }
-      const key = rimeKey(qN);
-      const all = RHYME_FAMILIES[key] || [];
-      const words = all.filter((w) => state.lex === "nom" ? w.includes(" ") : state.lex === "mot" ? !w.includes(" ") : true);
-      if (!words.length) {
-        box.hidden = true;
-        box.innerHTML = "";
-        return;
-      }
-      box.hidden = false;
-      const sample = words.slice(0, 120);
-      box.innerHTML = `
-        <div class="card">
-          <div class="card-top">
-            <strong class="title">Dico rimes (${words.length} mots/titres en ${esc(key)})</strong>
-            <span class="source">Tap = copier</span>
-          </div>
-          <div class="row" style="max-height:190px;overflow:auto">
-            ${sample.map((w) => `<button type="button" class="chip" data-rword="${esc(w)}">${esc(w)}</button>`).join("")}
-          </div>
-        </div>`;
-      box.querySelectorAll("button[data-rword]").forEach((b) => {
-        b.onclick = async () => {
-          await navigator.clipboard?.writeText(b.dataset.rword);
-          toast(`Copié : ${b.dataset.rword}`);
-        };
-      });
+    function vowelSig(s) {
+      const v = norm(s).match(/[aeiouy]/g) || [];
+      return v.slice(-2).join("");
     }
 
     function matchQuery(item, qNorm, mode) {
       if (!qNorm) return true;
-      if (mode === "dico_rime" && item.type !== "RIME") return false;
       const nomN = norm(item.nom);
       const accN = norm(item.accroche);
       const srcN = norm(item.source);
@@ -292,25 +273,9 @@
     function highlight(text, q) {
       const safe = esc(text);
       const terms = q.trim().split(/\s+/).filter((t) => t.length >= 2);
-      if (!terms.length || state.mode === "rime" || state.mode === "assonance") return safe;
-      const re = new RegExp("(" + terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+      if (!terms.length || state.mode !== "mot") return safe;
+      const re = new RegExp("(" + terms.map((t) => t.replace(/[.*+?^${}()|[\]\]/g, "\$&")).join("|") + ")", "gi");
       return safe.replace(re, "<mark>$1</mark>");
-    }
-
-    function populateSources() {
-      const counts = new Map();
-      for (const x of DATA) {
-        if (!x.source) continue;
-        counts.set(x.source, (counts.get(x.source) || 0) + 1);
-      }
-      const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 80);
-      const sel = $("src");
-      for (const [s, c] of top) {
-        const opt = document.createElement("option");
-        opt.value = s;
-        opt.textContent = `${s} (${c})`;
-        sel.appendChild(opt);
-      }
     }
 
     function getFiltered() {
@@ -320,90 +285,106 @@
         if (state.src && x.source !== state.src) return false;
         if (state.lex && classifyLex(x) !== state.lex) return false;
         return matchQuery(x, qN, state.mode);
-      }).sort((a, b) => (state.lex === "" && state.type === "") ? String(a.nom || "").localeCompare(String(b.nom || ""), "fr", { sensitivity: "base" }) : 0);
+      }).sort((a, b) => (state.lex === "" && state.type === "")
+        ? String(a.nom || "").localeCompare(String(b.nom || ""), "fr", { sensitivity: "base" })
+        : 0);
+    }
+
+    function renderRhymeBox() {
+      const box = $("rhymeBox");
+      const qN = norm(state.q);
+      if (!qN || state.mode !== "rime" || !RHYME_FAMILIES) {
+        box.hidden = true;
+        box.innerHTML = "";
+        return;
+      }
+      const key = rimeKey(qN);
+      const all = RHYME_FAMILIES[key] || [];
+      const words = all.filter((w) => state.lex === "entite" ? w.includes(" ") : state.lex === "mot" ? !w.includes(" ") : true);
+      if (!words.length) { box.hidden = true; return; }
+      box.hidden = false;
+      box.innerHTML = `
+        <div class="rhyme-head">
+          <strong>${esc(key)} · ${words.length} rimes</strong>
+          <span class="sub">Tap = copier</span>
+        </div>
+        <div class="rhyme-grid">
+          ${words.slice(0, 140).map((w) => `<button type="button" class="chip" data-rw="${esc(w)}">${esc(w)}</button>`).join("")}
+        </div>`;
+      box.querySelectorAll("[data-rw]").forEach((b) => {
+        b.onclick = async () => { await navigator.clipboard?.writeText(b.dataset.rw); toast("Copié : " + b.dataset.rw); };
+      });
     }
 
     function renderHistory() {
       const row = $("historyRow");
-      row.innerHTML = "";
-      for (const h of state.history.slice(0, 8)) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip";
-        b.textContent = h;
-        b.onclick = () => { $("q").value = h; state.q = h; state.limit = 60; render(); };
-        row.appendChild(b);
-      }
+      row.innerHTML = state.history.slice(0, 8).map((h) => `<button type="button" class="chip" data-h="${esc(h)}">${esc(h)}</button>`).join("");
+      row.querySelectorAll("[data-h]").forEach((b) => {
+        b.onclick = () => { $("q").value = b.dataset.h; state.q = b.dataset.h; state.limit = 50; render(); };
+      });
     }
 
     function renderDuelBar() {
-      const bar = $("duelBar");
-      bar.hidden = state.duel.length === 0;
-      $("duelStatus").textContent = `Duel : ${state.duel.length}/2 sélectionnées`;
-    }
-
-    function cardHTML(x, idx) {
-      const key = `${x.type}::${x.nom}`;
-      const isSaved = state.saved.has(key);
-      const inDuel = state.duel.some((d) => `${d.type}::${d.nom}` === key);
-      const lexTag = classifyLex(x).toUpperCase();
-      return `
-        <article class="card">
-          <div class="card-top">
-            <h2 class="title">${highlight(x.nom, state.q)}</h2>
-            <div class="badges">
-              <span class="badge">${lexTag}</span>
-              <span class="badge ${esc(x.type)}">${esc(x.type)}</span>
-            </div>
-          </div>
-          ${x.source ? `<div class="source">${highlight(x.source, state.q)}</div>` : ""}
-          ${x.accroche ? `<p class="accroche">${highlight(x.accroche, state.q)}</p>` : ""}
-          <div class="card-actions">
-            <button class="btn" type="button" data-act="copy" data-i="${idx}">Copier</button>
-            <button class="btn" type="button" data-act="punch" data-i="${idx}">Punchline</button>
-            <button class="btn ${isSaved ? "active" : ""}" type="button" data-act="save" data-i="${idx}">${isSaved ? "Épinglé" : "Épingler"}</button>
-            <button class="btn ${inDuel ? "active" : ""}" type="button" data-act="duel" data-i="${idx}">${inDuel ? "En duel" : "Duel"}</button>
-          </div>
-        </article>`;
+      $("duelBar").hidden = state.duel.length === 0;
+      $("duelStatus").textContent = `Duel ${state.duel.length}/2`;
     }
 
     function render() {
       renderRhymeBox();
       const list = getFiltered();
-      $("count").textContent = `${list.length} / ${DATA.length} fiches`;
+      const activeFilters = [state.lex, state.type, state.src].filter(Boolean).length;
+      $("toggleFilters").classList.toggle("active", activeFilters > 0 || !$("drawer").hidden);
+      $("toggleFilters").textContent = activeFilters ? `Filtres (${activeFilters})` : "Filtres";
+      $("count").textContent = `${list.length}/${DATA.length}`;
       $("savedCount").textContent = state.saved.size;
+
       const slice = list.slice(0, state.limit);
       const container = $("list");
-      container.innerHTML = slice.map((x, i) => cardHTML(x, i)).join("") || `<div class="card"><p class="accroche">Aucune fiche ne correspond aux filtres actifs.</p></div>`;
+      container.innerHTML = slice.map((x, i) => {
+        const key = `${x.type}::${x.nom}`;
+        const saved = state.saved.has(key);
+        const duel = state.duel.some((d) => `${d.type}::${d.nom}` === key);
+        const lexTag = classifyLex(x).toUpperCase();
+        return `
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">${highlight(x.nom, state.q)}</h2>
+              <span class="tag ${esc(x.type)}">${esc(x.type)} · ${lexTag}</span>
+            </div>
+            ${x.source ? `<div class="sub">${highlight(x.source, state.q)}</div>` : ""}
+            ${x.accroche ? `<p class="body">${highlight(x.accroche, state.q)}</p>` : ""}
+            <div class="actions">
+              <button class="act" type="button" data-i="${i}" data-a="punch">Punchline</button>
+              <button class="act ${saved ? "on" : ""}" type="button" data-i="${i}" data-a="save">${saved ? "Noté" : "Noter"}</button>
+              <button class="act ${duel ? "on" : ""}" type="button" data-i="${i}" data-a="duel">${duel ? "En duel" : "Duel"}</button>
+            </div>
+          </article>`;
+      }).join("") || `<div class="card"><p class="body">Aucune fiche.</p></div>`;
 
       if (list.length > state.limit) {
         const more = document.createElement("button");
         more.type = "button";
-        more.className = "btn";
-        more.style.width = "100%";
-        more.textContent = `Afficher plus (${list.length - state.limit} restantes)`;
-        more.onclick = () => { state.limit += 80; render(); };
+        more.className = "icon-btn";
+        more.style.padding = "11px";
+        more.textContent = `Charger plus (${list.length - state.limit})`;
+        more.onclick = () => { state.limit += 60; render(); };
         container.appendChild(more);
       }
 
-      container.querySelectorAll("button[data-act]").forEach((btn) => {
+      container.querySelectorAll("[data-a]").forEach((btn) => {
         const item = slice[Number(btn.dataset.i)];
-        const act = btn.dataset.act;
         const key = `${item.type}::${item.nom}`;
         btn.onclick = async () => {
-          if (act === "copy") {
+          if (btn.dataset.a === "punch") {
             await navigator.clipboard?.writeText(`${item.nom} — ${item.accroche}`);
-            toast("Fiche copiée");
-          } else if (act === "punch") {
-            await navigator.clipboard?.writeText(`[${item.type}] ${item.nom} (${item.source || "Archive"}) : ${item.accroche}`);
-            toast("Format punchline copié");
-          } else if (act === "save") {
+            toast("Punchline copiée");
+          } else if (btn.dataset.a === "save") {
             if (state.saved.has(key)) state.saved.delete(key); else state.saved.add(key);
             localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
             render();
-          } else if (act === "duel") {
-            const exists = state.duel.findIndex((d) => `${d.type}::${d.nom}` === key);
-            if (exists >= 0) state.duel.splice(exists, 1);
+          } else {
+            const idx = state.duel.findIndex((d) => `${d.type}::${d.nom}` === key);
+            if (idx >= 0) state.duel.splice(idx, 1);
             else state.duel = [...state.duel.slice(-1), item];
             renderDuelBar();
             render();
@@ -412,71 +393,77 @@
       });
     }
 
-    $("q").addEventListener("input", (e) => { state.q = e.target.value; state.limit = 60; render(); });
-    $("q").addEventListener("change", (e) => {
-      const v = e.target.value.trim();
-      if (v) {
-        state.history = [v, ...state.history.filter((x) => x !== v)].slice(0, 12);
-        localStorage.setItem(STORAGE_HIST, JSON.stringify(state.history));
-        renderHistory();
+    function populateSources() {
+      const counts = new Map();
+      for (const x of DATA) if (x.source) counts.set(x.source, (counts.get(x.source) || 0) + 1);
+      const sel = $("src");
+      for (const [s, c] of [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 80)) {
+        const o = document.createElement("option");
+        o.value = s; o.textContent = `${s} (${c})`; sel.appendChild(o);
       }
-    });
-    $("clearQ").onclick = () => { $("q").value = ""; state.q = ""; state.limit = 60; render(); };
-    $("searchMode").onchange = (e) => { state.mode = e.target.value; render(); };
-    $("src").onchange = (e) => { state.src = e.target.value; state.limit = 60; render(); };
+    }
 
-    document.querySelectorAll("#lexRow .btn").forEach((b) => {
+    $("toggleFilters").onclick = () => { $("drawer").hidden = !$("drawer").hidden; render(); };
+    $("q").oninput = (e) => { state.q = e.target.value; state.limit = 50; render(); };
+    $("q").onchange = (e) => {
+      const v = e.target.value.trim();
+      if (v) { state.history = [v, ...state.history.filter((x) => x !== v)].slice(0, 12); localStorage.setItem(STORAGE_HIST, JSON.stringify(state.history)); renderHistory(); }
+    };
+    $("clearQ").onclick = () => { $("q").value = ""; state.q = ""; state.limit = 50; render(); };
+    $("src").onchange = (e) => { state.src = e.target.value; state.limit = 50; render(); };
+
+    document.querySelectorAll("#modeSeg button").forEach((b) => {
       b.onclick = () => {
-        document.querySelectorAll("#lexRow .btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll("#modeSeg button").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
-        state.lex = b.dataset.lex || "";
-        state.limit = 60;
+        state.mode = b.dataset.mode;
         render();
       };
     });
-
-    document.querySelectorAll("#typeRow .btn").forEach((b) => {
+    document.querySelectorAll("#lexRow .chip").forEach((b) => {
       b.onclick = () => {
-        document.querySelectorAll("#typeRow .btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll("#lexRow .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.lex = b.dataset.lex || "";
+        state.limit = 50;
+        render();
+      };
+    });
+    document.querySelectorAll("#typeRow .chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#typeRow .chip").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
         state.type = b.dataset.type || "";
-        state.limit = 60;
+        state.limit = 50;
         render();
       };
     });
 
     $("rand").onclick = () => {
       const pool = getFiltered();
-      if (!pool.length) return toast("Aucune fiche à tirer");
+      if (!pool.length) return toast("Rien à tirer");
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      $("dlgTitle").textContent = "Tirage aléatoire";
-      $("dlgBody").innerHTML = `<article class="card"><div class="card-top"><h2 class="title">${esc(pick.nom)}</h2><span class="badge ${esc(pick.type)}">${esc(pick.type)}</span></div><div class="source">${esc(pick.source)}</div><p class="accroche">${esc(pick.accroche)}</p></article>`;
+      $("dlgTitle").textContent = "Tirage";
+      $("dlgBody").innerHTML = `<article class="card"><h2 class="card-title">${esc(pick.nom)}</h2><div class="sub">${esc(pick.source)}</div><p class="body">${esc(pick.accroche)}</p></article>`;
       $("dlg").showModal();
     };
-
     $("openDuel").onclick = () => {
-      $("dlgTitle").textContent = "Comparaison côte à côte";
-      $("dlgBody").innerHTML = state.duel.map((d) => `<article class="card"><div class="card-top"><h2 class="title">${esc(d.nom)}</h2><span class="badge ${esc(d.type)}">${esc(d.type)}</span></div><div class="source">${esc(d.source)}</div><p class="accroche">${esc(d.accroche)}</p></article>`).join("");
+      $("dlgTitle").textContent = "Duel";
+      $("dlgBody").innerHTML = state.duel.map((d) => `<article class="card"><h2 class="card-title">${esc(d.nom)}</h2><div class="sub">${esc(d.source)}</div><p class="body">${esc(d.accroche)}</p></article>`).join("");
       $("dlg").showModal();
     };
-
     $("clearDuel").onclick = () => { state.duel = []; renderDuelBar(); render(); };
-
     $("openSaved").onclick = () => {
       const items = DATA.filter((x) => state.saved.has(`${x.type}::${x.nom}`));
-      $("dlgTitle").textContent = `Fiches épinglées (${items.length})`;
+      $("dlgTitle").textContent = `Notes (${items.length})`;
       $("dlgBody").innerHTML = items.length
-        ? items.map((d) => `<article class="card"><div class="card-top"><h2 class="title">${esc(d.nom)}</h2><span class="badge ${esc(d.type)}">${esc(d.type)}</span></div><div class="source">${esc(d.source)}</div><p class="accroche">${esc(d.accroche)}</p></article>`).join("")
-        : `<p class="accroche">Aucune fiche épinglée pour l'instant.</p>`;
+        ? items.map((d) => `<article class="card"><h2 class="card-title">${esc(d.nom)}</h2><div class="sub">${esc(d.source)}</div><p class="body">${esc(d.accroche)}</p></article>`).join("")
+        : `<p class="body">Aucune fiche notée.</p>`;
       $("dlg").showModal();
     };
-
     $("closeDlg").onclick = () => $("dlg").close();
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    }
-
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
     populateSources();
     renderHistory();
     renderDuelBar();
