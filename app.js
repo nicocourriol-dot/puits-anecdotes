@@ -267,10 +267,11 @@ function renderView() {
         <div>${bridge}</div>
       </div>
       <div class="grid-axes">
-        ${["histoire", "mythes", "fiction"].map((axe) => `
-          <button class="tile" data-axe-pick="${axe}">
-            <h3>${axe}</h3>
-            <p>Filtrer cet axe</p>
+        ${Object.entries(AXES_NOIR).map(([key, cfg]) => `
+          <button class="tile" data-axe-noir="${key}" style="--axe-color:${cfg.color};border-color:${cfg.color}55;">
+            <span class="axe-stamp">${cfg.stamp}</span>
+            <h3 style="margin-top:6px;">${cfg.label}</h3>
+            <p>Tirage ou filtre</p>
           </button>
         `).join("")}
       </div>
@@ -554,3 +555,19 @@ fetch("./data/build/build.json").then((r) => r.ok ? r.json() : null).then((b) =>
     navigator.serviceWorker.controller.postMessage({ type: "BUILD_VERSION", version: b.version });
   }
 }).catch(() => {});
+
+document.addEventListener("click", (e) => {
+  const btn = e.target?.closest?.("[data-axe-noir]");
+  if (!btn) return;
+  const key = btn.dataset.axeNoir;
+  const pool = state.items.filter((x) => mapAxeNoir(x.axe) === key);
+  const pick = (pool.length ? pool : state.items)[Math.floor(Math.random() * (pool.length || state.items.length || 1))];
+  if (pick) {
+    openDetail(pick);
+  } else {
+    state.tab = "search";
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "search"));
+    triggerQuery();
+    renderView();
+  }
+});
