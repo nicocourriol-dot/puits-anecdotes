@@ -170,11 +170,11 @@ self.onmessage = async (e) => {
     }
 
     if (sort === "rare") {
-      filtered.sort((a, b) => (RIMES[a.cleRime]?.length || 999) - (RIMES[b.cleRime]?.length || 999) || b.punch - a.punch);
+      filtered.sort((a, b) => (RIMES[a.cleRime]?.length || 999) - (RIMES[b.cleRime]?.length || 999) || ((b.punch + __sourceRimeBonus(b, mode)) - (a.punch + __sourceRimeBonus(a, mode))));
     } else if (sort === "alpha") {
       filtered.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
     } else {
-      filtered.sort((a, b) => b.punch - a.punch);
+      filtered.sort((a, b) => (b.punch + __sourceRimeBonus(b, mode)) - (a.punch + __sourceRimeBonus(a, mode)));
     }
 
     const top = filtered.slice(0, 60);
