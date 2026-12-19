@@ -29,6 +29,7 @@ async function loadShard(shardId, base) {
 self.onmessage = async (e) => {
   const { type, payload, base } = e.data;
   if (type === "init") {
+    try {
     const [idxRes, rimesRes, assoRes, alliRes, searchRes] = await Promise.all([
       fetch(`${base}/index.json`),
       fetch(`${base}/rimes.json`),

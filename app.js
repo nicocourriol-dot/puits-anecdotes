@@ -420,7 +420,14 @@ $("view").addEventListener("click", async (e) => {
   }
 });
 
+
+worker.onerror = (ev) => {
+  const el = document.getElementById("buildInfo");
+  if (el) el.textContent = `Erreur worker: ${ev.message || "chargement impossible"}`;
+};
+
 worker.onmessage = (e) => {
+  if (e.data.type === "worker_error") { const el = document.getElementById("buildInfo"); if (el) el.textContent = `Erreur init: ${e.data.message}`; return; }
   if (e.data.type === "ready") {
     state.totalCards = e.data.total;
     triggerQuery();
