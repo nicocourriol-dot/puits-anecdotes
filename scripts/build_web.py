@@ -275,6 +275,29 @@ html = f"""<!doctype html>
 
     const $ = (id) => document.getElementById(id);
     const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/’/g, "'").trim();
+    function cleanText(s) {{
+      return String(s || "")
+        .replace(/\\\\\\\\[^\\\\\\\\]+\\\\\\\\/g, " ")
+        .replace(/\\(se conjugue[^)]*\\)/gi, "")
+        .replace(/→\\s*Modifier la liste d[’']anagrammes[\\s\\S]*$/i, "")
+        .replace(/\\s{2,}/g, " ")
+        .trim();
+    }}
+
+    function splitBio(raw) {{
+      const clean = cleanText(raw || "");
+      const dates = [];
+      const dateMatches = clean.match(/\b(?:1[0-9]{3}|20[0-2][0-9])\b/g);
+      if (dateMatches) {{
+        for (const d of dateMatches) if (!dates.includes(d)) dates.push(d);
+      }}
+      const bioMatch = clean.match(/^[^,.;]{1,80},\\s*(?:n[ée]e?[^.;]{0,90}(?:et\\s+mort[^.;]{0,90})?)[,.]\\s*/i);
+      const datesLine = bioMatch ? bioMatch[0].replace(/[,.]\\s*$/, "") : "";
+      let story = bioMatch ? clean.slice(bioMatch[0].length).trim() : clean;
+      if (!story || story.length < 25) story = clean;
+      return {{ datesLine, years: dates.slice(0, 4), story }};
+    }}
+
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
 
     function toast(msg) {{
@@ -384,6 +407,7 @@ html = f"""<!doctype html>
 
     function openDetail(item) {{
       const txtAll = String(item.accroche || "");
+      const bio = splitBio(txtAll);
       const dates = [...new Set((txtAll.match(/\b(?:1[0-9]{{3}}|20[0-2][0-9]|[IVX]+e?\\s+si[èe]cle)\b/gi) || []))].slice(0, 6);
       const rk = rimeKey(item.nom);
       const rhymes = (RHYME_FAMILIES && rk && RHYME_FAMILIES[rk]) ? RHYME_FAMILIES[rk].slice(0, 24) : [];
