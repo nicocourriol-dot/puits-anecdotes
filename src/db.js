@@ -83,3 +83,12 @@ export async function loadPunchline(id) {
     req.onsuccess = () => resolve(req.result?.text || "");
   });
 }
+
+export async function getAllPunchlines() {
+  const db = await openDB();
+  return new Promise((resolve) => {
+    const tx = db.transaction("punchlines", "readonly");
+    const req = tx.objectStore("punchlines").getAll();
+    req.onsuccess = () => resolve(req.result || []);
+  });
+}

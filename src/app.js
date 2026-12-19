@@ -820,3 +820,11 @@ document.addEventListener("click", (e) => {
     if (e.target?.id === "verseEditor" || e.target?.id === "punchInput") playScratch();
   });
 })();
+
+document.addEventListener("click", async (e) => {
+  if (e.target?.id !== "carnetPunchBtn") return;
+  const rows = (await getAllPunchlines()).filter((r) => r.text && r.text.trim());
+  const view = document.getElementById("view");
+  if (!view) return;
+  view.innerHTML = `<div class="list">${rows.map((r) => `<article class="card"><div class="meta-line">Fiche #${r.id}</div><p style="margin:6px 0 0;font-family:var(--serif);">${r.text}</p></article>`).join("") || `<p class="sub">Aucune punchline enregistrée.</p>`}</div>`;
+});
