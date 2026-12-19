@@ -331,3 +331,21 @@ body::after {
   gap: 8px;
 }
 .draw-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.view-switch { display: flex; gap: 6px; margin-top: 8px; }
+.view-switch button {
+  min-height: 30px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 11px;
+}
+.view-switch button.active { border-color: var(--crimson); color: var(--ink); background: var(--crimson-dark); }
+.list.compact { gap: 6px; }
+.list.compact .card { padding: 10px 14px; }
+.list.compact .resume { display: none; }
+.sigil-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.sigil-tile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 8px; display: grid; justify-items: center; gap: 6px; color: var(--ink);
+}
+.wave-bars { display: flex; align-items: flex-end; gap: 4px; height: 34px; margin: 10px 0; }
+.wave-bars i { flex: 1; border-radius: 2px 2px 0 0; background: var(--crimson); opacity: 0.85; }
+.topbar.compact .brand { font-size: 20px; }
