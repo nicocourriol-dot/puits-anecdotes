@@ -461,6 +461,11 @@ worker.onmessage = (e) => {
     } else {
       pill.hidden = true;
     }
+    if (e.data.debugMeta) {
+      const dm = e.data.debugMeta;
+      const el = document.getElementById("buildInfo");
+      if (el) el.textContent = `lang:${dm.langCount} ol:${dm.olCount} m:${dm.mode} s:${dm.sort}`;
+    }
     if (state.tab === "search") renderView();
   }
 };
