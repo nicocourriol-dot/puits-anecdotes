@@ -177,6 +177,94 @@ html = f"""<!doctype html>
       border-radius: 999px; padding: 7px 14px; font-size: .82rem; opacity: 0; pointer-events: none; transition: opacity .18s;
     }}
     .toast.show {{ opacity: 1; }}
+  <style>
+    :root {{
+      --bg: #090a0f;
+      --surface: #11131b;
+      --surface-2: #171a26;
+      --ink: #f3f5fb;
+      --muted: #98a0b8;
+      --line: rgba(255, 255, 255, 0.08);
+      --accent: #8b7dff;
+      --accent-soft: rgba(139, 125, 255, 0.16);
+      --reel: #2dd4bf;
+      --mythes: #f59e0b;
+      --fiction: #fb7185;
+      --rime: #a78bfa;
+      --radius: 16px;
+    }}
+    * {{ box-sizing: border-box; }}
+    html, body {{
+      margin: 0;
+      background: radial-gradient(1200px 520px at 50% -120px, rgba(139, 125, 255, 0.14), transparent 65%), var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Inter", "SF Pro Text", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }}
+    .topbar {{
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(16px) saturate(140%);
+      background: rgba(9, 10, 15, 0.82);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px 10px;
+    }}
+    .search-line input {{
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      color: var(--ink); font-size: 15px; padding: 11px 14px;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }}
+    .search-line input:focus {{
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }}
+    .seg, .chips {{ display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }}
+    .seg::-webkit-scrollbar, .chips::-webkit-scrollbar {{ display: none; }}
+    .chip, .seg button {{
+      flex: 0 0 auto; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--muted); font-weight: 600;
+      transition: all .14s ease;
+    }}
+    .chip.active, .seg button.active {{
+      background: var(--accent-soft); border-color: rgba(139, 125, 255, 0.55); color: var(--ink);
+    }}
+    .main {{ max-width: 820px; margin: 0 auto; padding: 14px 14px 84px; }}
+    .drawer, .rhyme-panel {{
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 12px; margin-bottom: 12px;
+    }}
+    .list {{ display: grid; gap: 10px; }}
+    .card {{
+      position: relative;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 15px;
+      display: grid; gap: 8px; transition: transform .14s ease, border-color .14s ease;
+    }}
+    .card:active {{ transform: scale(0.992); }}
+    .card-title {{ margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }}
+    .sub {{ color: var(--muted); font-size: 12px; }}
+    .card .body {{
+      margin: 0; color: rgba(243, 245, 251, 0.86); font-size: 14px; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }}
+    .tag {{
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+    }}
+    .tag.REEL {{ color: var(--reel); border-color: rgba(45, 212, 191, 0.35); }}
+    .tag.MYTHES {{ color: var(--mythes); border-color: rgba(245, 158, 11, 0.35); }}
+    .tag.FICTION {{ color: var(--fiction); border-color: rgba(251, 113, 133, 0.35); }}
+    .tag.RIME {{ color: var(--rime); border-color: rgba(167, 139, 250, 0.35); }}
+    .actions {{ display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }}
+    .act {{
+      background: rgba(255,255,255,0.03); border: 1px solid var(--line); color: var(--ink);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+    }}
+    .act.on {{ background: var(--accent-soft); border-color: rgba(139, 125, 255, 0.55); }}
+    mark {{ background: rgba(139, 125, 255, 0.28); color: #fff; border-radius: 4px; padding: 0 2px; }}
+    dialog {{
+      width: min(720px, calc(100vw - 20px)); background: var(--surface); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+    }}
+    dialog::backdrop {{ background: rgba(3, 4, 8, 0.72); backdrop-filter: blur(6px); }}
   </style>
 </head>
 <body>
