@@ -1,4 +1,12 @@
 
+/* v27-fr-score-bonus */
+function __sourceRimeBonus(row, mode) {
+  if (mode !== "rimes" && mode !== "assonance") return 0;
+  const s = String((Array.isArray(row) ? row[2] : row && (row.source || row.axe)) || "").toLowerCase();
+  if (s.startsWith("openlibrary")) return -15;
+  return 20;
+}
+
 /* v25-asso-alli-audit */
 function __assoKey(q, rimeKey) {
   const raw = (rimeKey || q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
