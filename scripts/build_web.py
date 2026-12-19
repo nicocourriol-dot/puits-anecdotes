@@ -75,196 +75,105 @@ html = f"""<!doctype html>
   <title>Puits d'Anecdotes — Atelier</title>
   <style>
     :root {{
-      --bg: #09090d;
-      --surface: #111118;
-      --surface-2: #181822;
-      --line: rgba(255,255,255,.09);
-      --txt: #f5f5f9;
-      --muted: #8e8ea3;
-      --accent: #a78bfa;
-      --accent-ink: #0d0a1a;
-      --reel: #34d399;
-      --mythes: #c084fc;
-      --fiction: #38bdf8;
-      --rime: #fbbf24;
-      --r: 12px;
-    }}
-    * {{ box-sizing: border-box; }}
-    html, body {{ margin: 0; padding: 0; background: var(--bg); color: var(--txt); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }}
-    .topbar {{ max-width: 100vw; overflow-x: clip;
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(9,9,13,.88); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-      padding: 10px 14px;
-    }}
-    .topbar-in {{ max-width: 860px; margin: 0 auto; display: grid; gap: 8px; }}
-    .brand-row {{ display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; min-width: 0; }}
-    .brand {{ display: flex; align-items: baseline; gap: 8px; }}
-    .brand h1 {{ margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -.01em; }}
-    .brand span {{ font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }}
-    .search-line {{ display: flex; gap: 6px; }}
-    .search-line input {{
-      flex: 1; min-width: 0; background: var(--surface); color: var(--txt);
-      border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; font-size: .95rem; outline: none;
-    }}
-    .search-line input:focus {{ border-color: var(--accent); }}
-    .icon-btn {{
-      background: var(--surface); color: var(--txt); border: 1px solid var(--line);
-      border-radius: var(--r); padding: 7px 10px; font-size: .8rem; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    }}
-    .icon-btn.active {{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }}
-    .seg {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--surface); padding: 3px; border-radius: var(--r); border: 1px solid var(--line); width: 100%; }}
-    .seg button {{
-      background: transparent; color: var(--muted); border: 0; border-radius: 9px;
-      padding: 7px 4px; font-size: .74rem; font-weight: 600; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }}
-    .seg button.active {{ background: var(--surface-2); color: var(--txt); box-shadow: inset 0 0 0 1px var(--line); }}
-    .main {{ max-width: 860px; margin: 0 auto; padding: 12px 14px calc(92px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }}
-    .drawer {{
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
-      padding: 12px; display: grid; gap: 10px;
-    }}
-    .drawer[hidden] {{ display: none; }}
-    .chips {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-    .chip {{
-      background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
-      border-radius: 999px; padding: 6px 11px; font-size: .8rem; cursor: pointer;
-    }}
-    .chip.active {{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }}
-    select.sel {{
-      width: 100%; background: var(--surface-2); color: var(--txt); border: 1px solid var(--line);
-      border-radius: 10px; padding: 8px 10px; font-size: .85rem;
-    }}
-    .rhyme-panel[hidden] {{ display: none; }}
-    .rhyme-panel {{
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: grid; gap: 10px;
-    }}
-    .rhyme-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; }}
-    .rhyme-grid {{ display: flex; flex-wrap: wrap; gap: 6px; max-height: 220px; overflow: auto; }}
-    .list {{ display: grid; gap: 8px; }}
-    .card {{
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
-      padding: 13px 14px; display: grid; gap: 7px;
-    }}
-    .card-head {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }}
-    .card-title {{ margin: 0; font-size: .98rem; font-weight: 700; line-height: 1.25; }}
-    .tag {{ font-size: .68rem; font-weight: 700; letter-spacing: .04em; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); flex-shrink: 0; }}
-    .tag.REEL {{ color: var(--reel); border-color: rgba(52,211,153,.3); }}
-    .tag.MYTHES {{ color: var(--mythes); border-color: rgba(192,132,252,.3); }}
-    .tag.FICTION {{ color: var(--fiction); border-color: rgba(56,189,248,.3); }}
-    .tag.RIME {{ color: var(--rime); border-color: rgba(251,191,36,.3); }}
-    .sub {{ font-size: .78rem; color: var(--muted); }}
-    .body {{ margin: 0; font-size: .9rem; line-height: 1.5; color: #d8d8e6; }}
-    .actions {{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }}
-    .act {{
-      background: transparent; color: var(--muted); border: 1px solid var(--line);
-      border-radius: 8px; padding: 5px 9px; font-size: .78rem; cursor: pointer;
-    }}
-    .act:hover, .act.on {{ color: var(--txt); border-color: var(--accent); background: rgba(167,139,250,.12); }}
-    mark {{ background: rgba(167,139,250,.28); color: #fff; border-radius: 3px; padding: 0 2px; }}
-    .dock {{
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      background: rgba(17,17,24,.94); backdrop-filter: blur(14px);
-      border-top: 1px solid var(--line); padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
-    }}
-    .dock-in {{ max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }}
-    dialog {{ width: min(820px, 94vw); background: var(--surface); color: var(--txt); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }}
-    dialog::backdrop {{ background: rgba(0,0,0,.72); }}
-    .duel-cols {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }}
-    .toast {{
-      position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 60;
-      background: var(--surface-2); color: var(--txt); border: 1px solid var(--accent);
-      border-radius: 999px; padding: 7px 14px; font-size: .82rem; opacity: 0; pointer-events: none; transition: opacity .18s;
-    }}
-    .toast.show {{ opacity: 1; }}
-  <style>
-    :root {{
-      --bg: #090a0f;
-      --surface: #11131b;
-      --surface-2: #171a26;
-      --ink: #f3f5fb;
-      --muted: #98a0b8;
-      --line: rgba(255, 255, 255, 0.08);
-      --accent: #8b7dff;
-      --accent-soft: rgba(139, 125, 255, 0.16);
-      --reel: #2dd4bf;
-      --mythes: #f59e0b;
-      --fiction: #fb7185;
-      --rime: #a78bfa;
-      --radius: 16px;
+      --bg: #110b0d;
+      --surface: #1a1114;
+      --surface-2: #24161b;
+      --ink: #f6f1f1;
+      --muted: #b39ea3;
+      --line: rgba(246, 241, 241, 0.12);
+      --crimson: #d92638;
+      --crimson-soft: rgba(217, 38, 56, 0.18);
+      --gold: #e0b15a;
+      --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Inter", sans-serif;
     }}
     * {{ box-sizing: border-box; }}
     html, body {{
-      margin: 0;
-      background: radial-gradient(1200px 520px at 50% -120px, rgba(139, 125, 255, 0.14), transparent 65%), var(--bg);
-      color: var(--ink);
-      font-family: ui-sans-serif, system-ui, -apple-system, "Inter", "SF Pro Text", sans-serif;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; min-height: 100%;
+      background:
+        radial-gradient(950px 440px at 15% -90px, rgba(217, 38, 56, 0.24), transparent 62%),
+        radial-gradient(700px 360px at 90% 10%, rgba(224, 177, 90, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased;
     }}
     .topbar {{
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(16px) saturate(140%);
-      background: rgba(9, 10, 15, 0.82);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 14px 10px;
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(17, 11, 13, 0.88); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line); padding: 14px 16px 12px;
     }}
+    .brand-row {{
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 10px;
+    }}
+    .brand-title {{
+      margin: 0; font-family: var(--serif); font-size: 28px; line-height: 0.98;
+      letter-spacing: -0.03em; font-weight: 700;
+    }}
+    .brand-title span {{ color: var(--crimson); display: block; }}
+    .brand-sub {{ font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; }}
+    .count-pill {{
+      font-family: var(--mono); font-size: 12px; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    }}
+    .search-wrap {{ position: relative; display: flex; align-items: center; }}
     .search-line input {{
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      color: var(--ink); font-size: 15px; padding: 11px 14px;
-      transition: border-color .15s ease, box-shadow .15s ease;
+      width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      color: var(--ink); font-family: var(--serif); font-size: 18px; padding: 12px 74px 12px 14px;
     }}
-    .search-line input:focus {{
-      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    .search-line input:focus {{ outline: none; border-color: var(--crimson); box-shadow: 0 0 0 3px var(--crimson-soft); }}
+    .rime-badge {{
+      position: absolute; right: 10px; font-family: var(--mono); font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 8px; background: var(--crimson); color: #fff;
     }}
-    .seg, .chips {{ display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }}
+    .seg, .chips {{ display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; }}
     .seg::-webkit-scrollbar, .chips::-webkit-scrollbar {{ display: none; }}
     .chip, .seg button {{
       flex: 0 0 auto; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--surface); color: var(--muted); font-weight: 600;
-      transition: all .14s ease;
+      background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; padding: 7px 12px;
     }}
-    .chip.active, .seg button.active {{
-      background: var(--accent-soft); border-color: rgba(139, 125, 255, 0.55); color: var(--ink);
-    }}
-    .main {{ max-width: 820px; margin: 0 auto; padding: 14px 14px 84px; }}
-    .drawer, .rhyme-panel {{
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 12px; margin-bottom: 12px;
-    }}
-    .list {{ display: grid; gap: 10px; }}
+    .chip.active, .seg button.active {{ background: var(--crimson); border-color: var(--crimson); color: #fff; }}
+    .main {{ max-width: 780px; margin: 0 auto; padding: 14px 14px 104px; }}
+    .list {{ display: grid; gap: 12px; }}
     .card {{
-      position: relative;
       background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 15px;
-      display: grid; gap: 8px; transition: transform .14s ease, border-color .14s ease;
+      border: 1px solid var(--line); border-left: 3px solid var(--crimson);
+      border-radius: 16px; padding: 16px; display: grid; gap: 9px;
     }}
-    .card:active {{ transform: scale(0.992); }}
-    .card-title {{ margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }}
-    .sub {{ color: var(--muted); font-size: 12px; }}
+    .card-head {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }}
+    .card-title {{ margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.15; }}
+    .card-title mark {{ background: transparent; color: var(--crimson); }}
+    .sub {{ font-family: var(--mono); font-size: 11px; color: var(--muted); }}
     .card .body {{
-      margin: 0; color: rgba(243, 245, 251, 0.86); font-size: 14px; line-height: 1.5;
+      margin: 0; font-size: 14px; line-height: 1.52; color: rgba(246, 241, 241, 0.9);
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }}
+    .meta-row {{ display: flex; flex-wrap: wrap; gap: 6px; }}
     .tag {{
-      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+      font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.03); color: var(--muted);
     }}
-    .tag.REEL {{ color: var(--reel); border-color: rgba(45, 212, 191, 0.35); }}
-    .tag.MYTHES {{ color: var(--mythes); border-color: rgba(245, 158, 11, 0.35); }}
-    .tag.FICTION {{ color: var(--fiction); border-color: rgba(251, 113, 133, 0.35); }}
-    .tag.RIME {{ color: var(--rime); border-color: rgba(167, 139, 250, 0.35); }}
-    .actions {{ display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }}
+    .tag.hot {{ border-color: rgba(217, 38, 56, 0.5); background: var(--crimson-soft); color: #ff9ca6; }}
+    .punchline {{
+      margin: 2px 0 0; padding-top: 10px; border-top: 1px solid var(--line);
+      font-family: var(--serif); font-style: italic; font-size: 14px; color: #f0dfe2;
+    }}
+    .actions {{ display: flex; flex-wrap: wrap; gap: 6px; }}
     .act {{
       background: rgba(255,255,255,0.03); border: 1px solid var(--line); color: var(--ink);
       border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 600;
     }}
-    .act.on {{ background: var(--accent-soft); border-color: rgba(139, 125, 255, 0.55); }}
-    mark {{ background: rgba(139, 125, 255, 0.28); color: #fff; border-radius: 4px; padding: 0 2px; }}
-    dialog {{
-      width: min(720px, calc(100vw - 20px)); background: var(--surface); color: var(--ink);
-      border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+    .act.on {{ background: var(--crimson-soft); border-color: var(--crimson); }}
+    .dock {{
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 40;
+      display: flex; gap: 4px; padding: 6px; border-radius: 999px;
+      background: rgba(26, 17, 20, 0.92); backdrop-filter: blur(18px);
+      border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0,0,0,0.45);
     }}
-    dialog::backdrop {{ background: rgba(3, 4, 8, 0.72); backdrop-filter: blur(6px); }}
+    .dock button {{
+      border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px;
+    }}
+    .dock button.active {{ background: var(--crimson-soft); color: var(--ink); }}
   </style>
 </head>
 <body>
