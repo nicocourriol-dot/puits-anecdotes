@@ -1,5 +1,20 @@
 
-/* v21-worker-phon */
+/* v22-worker-phon */
+function __phonKey(q) {
+  let s = (q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  s = s.split(/\s+/).pop() || "";
+  if (s === "chien" || s === "chiens") return "5";
+  s = s.replace(/e$/, "");
+  s = s.replace(/(ien|yen|ain|ein|in|im)(?![aeiouy])/g, "5");
+  s = s.replace(/(un|um)(?![aeiouy])/g, "1");
+  s = s.replace(/(on|om)(?![aeiouy])/g, "3");
+  s = s.replace(/(an|am|en|em)(?![aeiouy])/g, "@");
+  s = s.replace(/ou/g, "u").replace(/oi/g, "wa").replace(/(au|eau)/g, "o").replace(/(ai|ei|et|er|ez)/g, "E");
+  const m = s.match(/[aeiouy29@513EOW][^aeiouy29@513EOW]*$/);
+  return m ? m[0] : s.slice(-2);
+}
+
+
 function __phonKey(q) {
   let s = (q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
   s = s.replace(/e$/, "");
@@ -65,16 +80,16 @@ self.onmessage = async (e) => {
   if (type === "query") {
     const { q = "", mode = "fiches", axe = "", typeFilter = "", maxSyll = 0, sort = "punch" } = payload;
     const nq = normalize(q);
-    const rimeKey = guessRimeKey(nq);
+    const rimeKey = __phonKey(nq) || guessRimeKey(nq);
 
     let candidates = INDEX;
     let skipTextFilter = false;
-    if (mode === "rimes") { const pk = __phonKey(q); filtered = filtered.filter((x) => (x.cle_rime && (x.cle_rime === pk || x.cle_rime === rimeKey)) || (Array.isArray(RIMES?.[pk]) && RIMES[pk].includes(x.id)));
-      const matchingKeys = Object.keys(RIMES).filter((k) => k.includes(rimeKey) || rimeKey.includes(k));
-      const ids = new Set(matchingKeys.flatMap((k) => RIMES[k] || []));
-      candidates = INDEX.filter((row) => ids.has(row[0]));
-      skipTextFilter = true;
-    } else if (mode === "assonance") { const pk = __phonKey(q); const v = pk.slice(-1); filtered = filtered.filter((x) => x.voy_fin && x.voy_fin === v);
+    if (mode === "rimes" && rimeKey) {
+        const exact = Array.isArray(RIMES[rimeKey]) ? RIMES[rimeKey] : [];
+        const ids = new Set(exact.length ? exact : Object.keys(RIMES).filter((k) => k.endsWith(rimeKey)).flatMap((k) => RIMES[k] || []));
+        candidates = INDEX.filter((row) => ids.has(Array.isArray(row) ? row[0] : row.id));
+        skipTextFilter = true;
+      } else if (mode === "assonance") { const pk = __phonKey(q); const v = pk.slice(-1); filtered = filtered.filter((x) => x.voy_fin && x.voy_fin === v);
       const vowels = rimeKey.replace(/[^aeiouyɑɛɔøə̃]/g, "");
       const target = vowels.slice(-2) || vowels.slice(-1);
       const keys = Object.keys(ASSOS).filter((k) => target && (k.includes(target) || target.includes(k)));
