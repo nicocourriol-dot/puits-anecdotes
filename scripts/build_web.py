@@ -1,521 +1,538 @@
+import hashlib
+import json
+import shutil
 from pathlib import Path
-import json, os
 
-IDX = "data/puits_index.json"
-OUT_DIR = "dist"
-OUT_HTML = os.path.join(OUT_DIR, "index.html")
-OUT_MANIFEST = os.path.join(OUT_DIR, "manifest.webmanifest")
-OUT_SW = os.path.join(OUT_DIR, "sw.js")
+ROOT = Path(".")
+DIST = ROOT / "dist"
+DIST.mkdir(parents=True, exist_ok=True)
 
-os.makedirs(OUT_DIR, exist_ok=True)
+def load_json_list(path: Path):
+    if not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, list):
+        return raw
+    if isinstance(raw, dict):
+        for k in ("items", "data", "entries"):
+            if isinstance(raw.get(k), list):
+                return raw[k]
+    return []
 
-with open(IDX, encoding="utf-8") as f:
-    data = json.load(f)
+def norm_item(item: dict, default_type: str):
+    nom = str(item.get("nom") or item.get("n") or item.get("titre") or "").strip()
+    accroche = str(item.get("accroche") or item.get("a") or item.get("resume") or item.get("texte") or "").strip()
+    source = str(item.get("source") or item.get("s") or item.get("categorie") or "").strip()
+    typ = str(item.get("type") or default_type or "REEL").upper().strip()
+    if typ == "RÉEL":
+        typ = "REEL"
+    if not nom:
+        return None
+    return {"nom": nom, "accroche": accroche, "source": source, "type": typ}
 
-payload = [
-    {
-        "nom": (x.get("nom") or "").strip(),
-        "accroche": (x.get("accroche") or "").strip(),
-        "type": (x.get("type") or "").strip(),
-        "source": (x.get("source") or "").strip(),
-    }
-    for x in data
-]
-
-
-lex_path = Path("data/lexique_punchlines.json")
-if lex_path.exists():
-    import json
-    lex_items = json.loads(lex_path.read_text(encoding="utf-8"))
-    if isinstance(payload, list):
-        payload.extend(lex_items)
-    elif isinstance(payload, dict) and "items" in payload:
-        payload["items"].extend(lex_items)
-
-
-_stop = {"assassinat", "meurtre", "vol", "mort", "chapitre", "annexe", "glossaire"}
-if isinstance(payload, list):
-    payload = [x for x in payload if not (isinstance(x, dict) and str(x.get("nom", "")).strip().lower() in _stop)]
-elif isinstance(payload, dict) and isinstance(payload.get("items"), list):
-    payload["items"] = [x for x in payload["items"] if not (isinstance(x, dict) and str(x.get("nom", "")).strip().lower() in _stop)]
-
-json_str = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
-
-manifest = {
-    "name": "Puits d'Anecdotes",
-    "short_name": "Anecdotes",
-    "start_url": "./",
-    "scope": "./",
-    "display": "standalone",
-    "background_color": "#0d0d0f",
-    "theme_color": "#0d0d0f",
-    "icons": [
-        {
-            "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230d0d0f'/%3E%3Ctext x='96' y='124' font-size='96' text-anchor='middle' fill='%23a78bfa' font-family='sans-serif'%3EP%3C/text%3E%3C/svg%3E",
-            "sizes": "192x192",
-            "type": "image/svg+xml",
-            "purpose": "any"
-        }
-    ]
+index_items = [x for x in (norm_item(r, "REEL") for r in load_json_list(ROOT / "data/puits_index.json")) if x]
+silo_files = {
+    "REEL": ROOT / "dist/reel.json",
+    "MYTHES": ROOT / "dist/mythes.json",
+    "FICTION": ROOT / "dist/fiction.json",
+    "RIME": ROOT / "dist/rimes.json",
 }
 
-sw_js = """const CACHE = "puits-anecdotes-v16";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
+merged = []
+seen = set()
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
-  self.skipWaiting();
-});
+def push_items(items):
+    for it in items:
+        key = (it["type"], it["nom"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(it)
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
+push_items(index_items)
+for typ, p in silo_files.items():
+    if not p.exists():
+        p = ROOT / p.name
+    push_items([x for x in (norm_item(r, typ) for r in load_json_list(p)) if x])
 
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    caches.match(e.request).then((cached) =>
-      cached ||
-      fetch(e.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-          return res;
-        })
-        .catch(() => cached)
-    )
-  );
-});
-"""
+# Copie des silos vers dist/ si absents
+for typ, p in silo_files.items():
+    src = p if p.exists() else ROOT / p.name
+    if src.exists():
+        shutil.copy2(src, DIST / src.name)
 
-html = r"""<!DOCTYPE html>
+data_json = json.dumps(merged, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+html = f"""<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Anecdotes">
-<meta name="theme-color" content="#0d0d0f">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>Puits d'Anecdotes</title>
-<style>
-  :root {
-    --bg: #0d0d0f;
-    --card: #16161a;
-    --border: #26262e;
-    --text: #e8e8ed;
-    --muted: #9494a3;
-    --accent: #a78bfa;
-    --reel: #34d399;
-    --fiction: #f59e0b;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5;
-    padding: 16px;
-    max-width: 780px;
-    margin: 0 auto;
-  }
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 14px;
-  }
-  h1 { font-size: 1.25rem; letter-spacing: -0.02em; }
-  #count { font-size: 0.85rem; color: var(--muted); }
-  .controls {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 18px;
-    position: sticky;
-    top: 0;
-    background: var(--bg);
-    padding: 8px 0 12px;
-    z-index: 10;
-    border-bottom: 1px solid var(--border);
-  }
-  input[type="search"] {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 1rem;
-    outline: none;
-  }
-  input[type="search"]:focus { border-color: var(--accent); }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  button, select {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
-  button.active {
-    background: var(--accent);
-    color: #0d0d0f;
-    border-color: var(--accent);
-    font-weight: 600;
-  }
-  select { flex: 1; min-width: 150px; }
-  .btn-random {
-    margin-left: auto;
-    border-color: var(--accent);
-    color: var(--accent);
-    font-weight: 600;
-  }
-  #results { display: flex; flex-direction: column; gap: 12px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .title { font-weight: 700; font-size: 1.05rem; }
-  .badge {
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 99px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    flex-shrink: 0;
-  }
-  .badge.REEL { background: rgba(52,211,153,.15); color: var(--reel); }
-  .badge.FICTION { background: rgba(245,158,11,.15); color: var(--fiction); }
-  .source { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
-  .accroche { font-size: 0.95rem; color: #d4d4dc; }
-  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
-  mark { background: rgba(167,139,250,.35); color: #fff; border-radius: 3px; padding: 0 2px; }
-  #more { width: 100%; margin-top: 16px; padding: 12px; display: none; }
-.lex-btn{padding:6px 10px;border-radius:8px;border:1px solid #333;background:#16161d;color:#ddd;cursor:pointer}.lex-btn.active{background:#6d5dfc;border-color:#6d5dfc;color:#fff}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Puits d'Anecdotes — Atelier</title>
+  <style>
+    :root {{
+      --bg: #0b0b10;
+      --panel: #13131b;
+      --panel-2: #1a1a25;
+      --line: #29293a;
+      --txt: #f3f3f8;
+      --muted: #9b9bb0;
+      --accent: #7c6cff;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --radius: 14px;
+    }}
+    * {{ box-sizing: border-box; }}
+    html, body {{ margin: 0; padding: 0; background: var(--bg); color: var(--txt); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }}
+    .wrap {{ max-width: 920px; margin: 0 auto; padding: 14px 14px calc(88px + env(safe-area-inset-bottom)); }}
+    header {{ position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(11,11,16,.86); border-bottom: 1px solid var(--line); padding: 12px 14px; }}
+    .head-row {{ max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }}
+    h1 {{ margin: 0; font-size: 1.15rem; letter-spacing: .2px; }}
+    .meta {{ display: flex; gap: 8px; align-items: center; font-size: .82rem; color: var(--muted); }}
+    .pill {{ background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--txt); font-variant-numeric: tabular-nums; }}
+    .controls {{ display: grid; gap: 10px; margin-top: 12px; }}
+    .search-box {{ position: relative; display: flex; gap: 8px; }}
+    input[type="search"], select {{
+      width: 100%; background: var(--panel); color: var(--txt); border: 1px solid var(--line);
+      border-radius: 12px; padding: 11px 13px; font-size: .96rem; outline: none;
+    }}
+    input[type="search"]:focus, select:focus {{ border-color: var(--accent); }}
+    .btn {{
+      background: var(--panel-2); color: var(--txt); border: 1px solid var(--line);
+      border-radius: 11px; padding: 9px 12px; font-size: .86rem; cursor: pointer; white-space: nowrap;
+    }}
+    .btn:hover {{ border-color: #464663; }}
+    .btn.active, .btn.primary {{ background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }}
+    .row {{ display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }}
+    .grid-2 {{ display: grid; grid-template-columns: 1fr auto; gap: 8px; }}
+    .history {{ display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }}
+    .chip {{ font-size: .78rem; padding: 5px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); cursor: pointer; white-space: nowrap; }}
+    .chip:hover {{ color: var(--txt); border-color: var(--accent); }}
+    .cards {{ display: grid; gap: 10px; margin-top: 14px; }}
+    .card {{
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; display: grid; gap: 8px;
+    }}
+    .card-top {{ display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }}
+    .title {{ margin: 0; font-size: 1.02rem; line-height: 1.3; }}
+    .badges {{ display: flex; gap: 5px; flex-shrink: 0; }}
+    .badge {{ font-size: .7rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); }}
+    .badge.REEL {{ color: #4ade80; border-color: rgba(74,222,128,.35); }}
+    .badge.MYTHES {{ color: #c084fc; border-color: rgba(192,132,252,.35); }}
+    .badge.FICTION {{ color: #38bdf8; border-color: rgba(56,189,248,.35); }}
+    .badge.RIME {{ color: #fbbf24; border-color: rgba(251,191,36,.35); }}
+    .source {{ font-size: .8rem; color: var(--muted); }}
+    .accroche {{ margin: 0; font-size: .92rem; line-height: 1.5; color: #dcdce8; }}
+    .card-actions {{ display: flex; flex-wrap: wrap; gap: 7px; padding-top: 4px; }}
+    mark {{ background: rgba(124,108,255,.28); color: #fff; border-radius: 4px; padding: 0 2px; }}
+    .duel-bar {{
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: rgba(19,19,27,.95); border-top: 1px solid var(--line); backdrop-filter: blur(12px);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }}
+    .duel-inner {{ max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }}
+    dialog {{
+      width: min(860px, 94vw); background: var(--panel); color: var(--txt);
+      border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+    }}
+    dialog::backdrop {{ background: rgba(0,0,0,.7); }}
+    .duel-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }}
+    .toast {{
+      position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 50;
+      background: #1f2937; color: #fff; border: 1px solid #374151; padding: 8px 14px;
+      border-radius: 999px; font-size: .84rem; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }}
+    .toast.show {{ opacity: 1; }}
+  </style>
 </head>
 <body>
   <header>
-    <h1>Puits d'Anecdotes</h1>
-    <span id="count"></span>
+    <div class="head-row">
+      <h1>Puits d'Anecdotes</h1>
+      <div class="meta">
+        <span class="pill" id="count">0 fiche</span>
+        <button class="btn" id="openSaved" type="button">Épinglés (<span id="savedCount">0</span>)</button>
+      </div>
+    </div>
   </header>
 
-  <div class="controls">
-    <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
-    <select id="searchMode" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#16161d;color:#fff;width:100%"><option value="mot">Mode : Mot entier (nom + accroche)</option><option value="rime">Mode : Rime (sur le nom)</option><option value="assonance">Mode : Assonance (voyelle + finale)</option><option value="alliteration">Mode : Allitération (attaque)</option><option value="dico_rime">Mode : Dico Rimes (silo séparé)</option></select>
-    <div class="row lex-row" style="margin-bottom:8px"><button class="lex-btn active" data-lex="">Tout</button><button class="lex-btn" data-lex="nom">Noms</button><button class="lex-btn" data-lex="mot">Mots</button></div>
-    <div class="row">
-      <button class="type-btn active" data-type="">Tous</button>
-      <button class="type-btn" data-type="REEL">Réel</button>
-      <button class="type-btn" data-type="FICTION">Fiction</button>
-      <button class="type-btn" data-type="MYTHES">Mythes</button>
-      <button class="type-btn" data-type="RIME">Rimes</button>
-      <select id="src"><option value="">Toutes les sources</option></select>
-      <button class="btn-random" id="rand">Hasard</button>
+  <main class="wrap">
+    <section class="controls">
+      <div class="search-box">
+        <input type="search" id="q" placeholder="Rechercher un mot, un nom, un thème…" autocomplete="off">
+        <button class="btn" id="clearQ" type="button" title="Effacer">✕</button>
+      </div>
+
+      <div class="grid-2">
+        <select id="searchMode">
+          <option value="mot">Mode : Mot entier (nom + accroche)</option>
+          <option value="rime">Mode : Rime (sur le nom)</option>
+          <option value="assonance">Mode : Assonance (voyelle + finale)</option>
+          <option value="alliteration">Mode : Allitération (attaque)</option>
+          <option value="dico_rime">Mode : Dico Rimes (silo séparé)</option>
+        </select>
+        <button class="btn primary" id="rand" type="button">Hasard</button>
+      </div>
+
+      <div class="row" id="lexRow">
+        <button class="btn active" data-lex="" type="button">Tout</button>
+        <button class="btn" data-lex="nom" type="button">Noms</button>
+        <button class="btn" data-lex="mot" type="button">Mots</button>
+      </div>
+
+      <div class="row" id="typeRow">
+        <button class="btn active" data-type="" type="button">Tous</button>
+        <button class="btn" data-type="REEL" type="button">Réel</button>
+        <button class="btn" data-type="FICTION" type="button">Fiction</button>
+        <button class="btn" data-type="MYTHES" type="button">Mythes</button>
+        <button class="btn" data-type="RIME" type="button">Rimes</button>
+        <select id="src" style="max-width:260px"><option value="">Toutes les sources</option></select>
+      </div>
+
+      <div class="history" id="historyRow"></div>
+    </section>
+
+    <section class="cards" id="list"></section>
+  </main>
+
+  <div class="duel-bar" id="duelBar" hidden>
+    <div class="duel-inner">
+      <span id="duelStatus" class="source">Duel : 0/2 sélectionnées</span>
+      <div class="row">
+        <button class="btn primary" id="openDuel" type="button">Comparer</button>
+        <button class="btn" id="clearDuel" type="button">Vider</button>
+      </div>
     </div>
   </div>
 
-  <div id="results"></div>
-  <button id="more">Afficher plus</button>
+  <dialog id="dlg">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <strong id="dlgTitle">Atelier</strong>
+      <button class="btn" id="closeDlg" type="button">Fermer</button>
+    </div>
+    <div class="duel-grid" id="dlgBody"></div>
+  </dialog>
 
-<script>
-const DATA = __JSON_PAYLOAD__;
-const qEl = document.getElementById("q");
-const srcEl = document.getElementById("src");
-const resEl = document.getElementById("results");
-const countEl = document.getElementById("count");
-const moreEl = document.getElementById("more");
-const randEl = document.getElementById("rand");
+  <div class="toast" id="toast"></div>
 
-let currentType = "";
-let filtered = [];
-let shown = 0;
-const STEP = 30;
+  <script>
+    const DATA = {data_json};
+    const STORAGE_SAVED = "puits_saved_v1";
+    const STORAGE_HIST = "puits_hist_v1";
 
-const sources = [...new Set(DATA.map(x => x.source).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-sources.forEach(s => {
-  const opt = document.createElement("option");
-  opt.value = s;
-  opt.textContent = s.replace(/^Catégorie:/, "");
-  srcEl.appendChild(opt);
-});
+    let state = {{
+      q: "",
+      mode: "mot",
+      lex: "",
+      type: "",
+      src: "",
+      limit: 60,
+      saved: new Set(JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]")),
+      history: JSON.parse(localStorage.getItem(STORAGE_HIST) || "[]"),
+      duel: []
+    }};
 
-function esc(s) {
-  return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
+    const $ = (id) => document.getElementById(id);
+    const norm = (s) => String(s || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/’/g, "'").trim();
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
 
-function highlight(text, q) {
-  const safe = esc(text);
-  const k = (q || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-  if (!k) return safe;
-  const escK = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp("(^|[^a-z0-9])(" + escK + ")(?=$|[^a-z0-9])", "gi");
-  const normSafe = safe.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  let out = "", lastIdx = 0, m;
-  re.lastIndex = 0;
-  while ((m = re.exec(normSafe)) !== null) {
-    const start = m.index + m[1].length;
-    const end = start + m[2].length;
-    out += safe.slice(lastIdx, start) + "<mark>" + safe.slice(start, end) + "</mark>";
-    lastIdx = end;
-  }
-  return out + safe.slice(lastIdx);
-}
+    function toast(msg) {{
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._id);
+      toast._id = setTimeout(() => t.classList.remove("show"), 1600);
+    }}
 
+    function isWordEntry(item) {{
+      const s = String(item.source || "").toLowerCase();
+      const n = String(item.nom || "").trim();
+      if (item.type === "RIME") return true;
+      if (/(locution|lexique|termes|dico|expression|proverbe)/.test(s)) return true;
+      return !n.includes(" ") && n.length <= 18 && s.startsWith("wiktionnaire:");
+    }}
 
-const modeEl = document.getElementById("searchMode");
-if (modeEl) modeEl.addEventListener("change", applyFilters);
+    function phoneticTail(s, len = 3) {{
+      const clean = norm(s).replace(/[^a-z]/g, "");
+      return clean.slice(-len);
+    }}
 
-function renderBatch(reset = false) {
-  if (reset) { resEl.innerHTML = ""; shown = 0; }
-  const q = qEl.value.trim();
-  const slice = filtered.slice(shown, shown + STEP);
-  if (!slice.length && reset) {
-    resEl.innerHTML = '<div class="empty">Aucun résultat.</div>';
-  }
-  slice.forEach(x => {
-    const div = document.createElement("div");
-    div.className = "card";
-    div.innerHTML = `
-      <div class="card-head">
-        <span class="title">${highlight(cleanTitle(x.nom), q)}</span>
-        <span class="badge ${esc(x.type)}">${esc(x.type)}</span>
-      </div>
-      <div class="source">${esc(x.source.replace(/^Catégorie:/, ""))}</div>
-      <div class="accroche">${highlight(x.accroche, q)}</div>
-    `;
-    resEl.appendChild(div);
-  });
-  shown += slice.length;
-  moreEl.style.display = shown < filtered.length ? "block" : "none";
-}
+    function vowelSig(s) {{
+      const v = norm(s).match(/[aeiouy]/g) || [];
+      return v.slice(-2).join("");
+    }}
 
-function rimeKey(t) {
-  const clean = cleanTitle(t)
-    .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().replace(/[^a-z0-9\s-]/g, " ").trim();
-  const last = (clean.split(/[\s-]+/).filter(Boolean).pop() || "");
-  const match = last.match(/([aeiouy]+[^aeiouy]*)$/);
-  return match ? match[1] : last;
-}
+    function matchQuery(item, qNorm, mode) {{
+      if (!qNorm) return true;
+      if (mode === "dico_rime" && item.type !== "RIME") return false;
+      const nomN = norm(item.nom);
+      const accN = norm(item.accroche);
+      const srcN = norm(item.source);
+      if (mode === "rime") return phoneticTail(nomN, 3) === phoneticTail(qNorm, 3) || nomN.includes(qNorm);
+      if (mode === "assonance") return vowelSig(nomN) === vowelSig(qNorm) && vowelSig(qNorm).length > 0;
+      if (mode === "alliteration") return norm(nomN.split(/\\s+/)[0] || "").startsWith(qNorm.slice(0, 2));
+      const tokens = qNorm.split(/\\s+/).filter(Boolean);
+      const hay = `${{nomN}} ${{accN}} ${{srcN}}`;
+      return tokens.every((tok) => hay.includes(tok));
+    }}
 
-function phonScore(nom, qRaw, mode) {
-  const norm = (t) => (t || "")
-    .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .trim();
-  const lastNom = (norm(nom).split(/[\s-]+/).filter(Boolean).pop() || "");
-  const lastQ = (norm(qRaw).split(/[\s-]+/).filter(Boolean).pop() || "");
-  if (!lastNom || !lastQ) return 0;
-  let score = 0;
-  const maxLen = Math.min(lastNom.length, lastQ.length, 8);
-  for (let i = 1; i <= maxLen; i++) {
-    if (lastNom[lastNom.length - i] === lastQ[lastQ.length - i]) score += i * 25;
-    else break;
-  }
-  const keyFn = mode === "assonance" ? assonanceKey : rimeKey;
-  if (keyFn(nom) === keyFn(qRaw)) score += 40;
-  if (lastNom === lastQ) score += 200;
-  return score;
-}
+    function highlight(text, q) {{
+      const safe = esc(text);
+      const terms = q.trim().split(/\\s+/).filter((t) => t.length >= 2);
+      if (!terms.length || state.mode === "rime" || state.mode === "assonance") return safe;
+      const re = new RegExp("(" + terms.map((t) => t.replace(/[.*+?^${{}}()|[\\]\\\\]/g, "\\\\$&")).join("|") + ")", "gi");
+      return safe.replace(re, "<mark>$1</mark>");
+    }}
 
-function assonanceKey(t) {
-  const clean = (t || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, " ").trim();
-  const last = (clean.split(/[\s-]+/).filter(Boolean).pop() || "");
-  const m = last.match(/([aeiouy]+[^aeiouy]*)$/);
-  if (!m) return "";
-  return m[1].replace(/(es|s|x|z|e)$/i, "");
-}
-function allitKey(t) {
-  const clean = (t || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  const m = clean.match(/[a-z0-9]+/);
-  return m ? m[0].slice(0, 2) : "";
-}
+    function populateSources() {{
+      const counts = new Map();
+      for (const x of DATA) {{
+        if (!x.source) continue;
+        counts.set(x.source, (counts.get(x.source) || 0) + 1);
+      }}
+      const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 80);
+      const sel = $("src");
+      for (const [s, c] of top) {{
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = `${{s}} (${{c}})`;
+        sel.appendChild(opt);
+      }}
+    }}
 
+    function getFiltered() {{
+      const qN = norm(state.q);
+      return DATA.filter((x) => {{
+        if (state.type && x.type !== state.type) return false;
+        if (state.src && x.source !== state.src) return false;
+        if (state.lex === "mot" && !isWordEntry(x)) return false;
+        if (state.lex === "nom" && isWordEntry(x)) return false;
+        return matchQuery(x, qN, state.mode);
+      }});
+    }}
 
-let RIMES_POOL = null;
-async function ensureRimesPool() {
-  if (RIMES_POOL) return RIMES_POOL;
-  const r = await fetch("./rimes.json");
-  const arr = await r.json();
-  RIMES_POOL = arr.map(x => ({ nom: x.n, phon: x.p || "", type: "RIME", source: x.c ? "Dico (" + x.c + ")" : "Dico Rimes", accroche: x.p ? "/" + x.p + "/" : "Entrée dictionnaire" }));
-  return RIMES_POOL;
-}
+    function renderHistory() {{
+      const row = $("historyRow");
+      row.innerHTML = "";
+      for (const h of state.history.slice(0, 8)) {{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = h;
+        b.onclick = () => {{ $("q").value = h; state.q = h; state.limit = 60; render(); }};
+        row.appendChild(b);
+      }}
+    }}
 
-function cleanTitle(v) {
-  return String(v || "")
-    .replace(/['"]{2,}/g, " ")
-    .replace(/^['"«»\s]+|['"«»\s]+$/g, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-}
+    function renderDuelBar() {{
+      const bar = $("duelBar");
+      bar.hidden = state.duel.length === 0;
+      $("duelStatus").textContent = `Duel : ${{state.duel.length}}/2 sélectionnées`;
+    }}
 
+    function cardHTML(x, idx) {{
+      const key = `${{x.type}}::${{x.nom}}`;
+      const isSaved = state.saved.has(key);
+      const inDuel = state.duel.some((d) => `${{d.type}}::${{d.nom}}` === key);
+      const lexTag = isWordEntry(x) ? "MOT" : "NOM";
+      return `
+        <article class="card">
+          <div class="card-top">
+            <h2 class="title">${{highlight(x.nom, state.q)}}</h2>
+            <div class="badges">
+              <span class="badge">${{lexTag}}</span>
+              <span class="badge ${{esc(x.type)}}">${{esc(x.type)}}</span>
+            </div>
+          </div>
+          ${{x.source ? `<div class="source">${{highlight(x.source, state.q)}}</div>` : ""}}
+          ${{x.accroche ? `<p class="accroche">${{highlight(x.accroche, state.q)}}</p>` : ""}}
+          <div class="card-actions">
+            <button class="btn" type="button" data-act="copy" data-i="${{idx}}">Copier</button>
+            <button class="btn" type="button" data-act="punch" data-i="${{idx}}">Punchline</button>
+            <button class="btn ${{isSaved ? "active" : ""}}" type="button" data-act="save" data-i="${{idx}}">${{isSaved ? "Épinglé" : "Épingler"}}</button>
+            <button class="btn ${{inDuel ? "active" : ""}}" type="button" data-act="duel" data-i="${{idx}}">${{inDuel ? "En duel" : "Duel"}}</button>
+          </div>
+        </article>`;
+    }}
 
-let currentLex = "";
-function isLexWord(item) {
-  const s = String((item && (item.source || item.c)) || "").toLowerCase();
-  const n = String((item && (item.nom || item.n)) || "").trim();
-  if (item && item.type === "RIME") return true;
-  if (s.includes("locution") || s.includes("lexique") || s.includes("termes") || s.includes("dico")) return true;
-  return !n.includes(" ") && n.length <= 18 && s.startsWith("wiktionnaire:");
-}
+    function render() {{
+      const list = getFiltered();
+      $("count").textContent = `${{list.length}} / ${{DATA.length}} fiches`;
+      $("savedCount").textContent = state.saved.size;
+      const slice = list.slice(0, state.limit);
+      const container = $("list");
+      container.innerHTML = slice.map((x, i) => cardHTML(x, i)).join("") || `<div class="card"><p class="accroche">Aucune fiche ne correspond aux filtres actifs.</p></div>`;
 
-function applyFilters() {
-  const qRaw = qEl.value.trim();
-  const sVal = srcEl.value;
-  const mode = (modeEl && modeEl.value) || "rime";
-  const norm = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const rk = mode === "rime" ? rimeKey(qRaw) : "";
-  const k = norm(qRaw);
-  const re = k ? new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[^a-z0-9])", "i") : null;
+      if (list.length > state.limit) {{
+        const more = document.createElement("button");
+        more.type = "button";
+        more.className = "btn";
+        more.style.width = "100%";
+        more.textContent = `Afficher plus (${{list.length - state.limit}} restantes)`;
+        more.onclick = () => {{ state.limit += 80; render(); }};
+        container.appendChild(more);
+      }}
 
-  filtered = DATA.filter((x) => {
-    if (currentLex === 'mot' && !isLexWord(x)) return false;
-    if (currentLex === 'nom' && isLexWord(x)) return false;
-    if (currentType && x.type !== currentType) return false;
-    if (sVal && x.source !== sVal) return false;
-    if (!qRaw) return true;
-    if (mode === "rime") return Boolean(rk && rimeKey(cleanTitle(x.nom)) === rk);
-    if (mode === "assonance") { const ak = assonanceKey(qRaw); return Boolean(ak && assonanceKey(cleanTitle(x.nom)) === ak); }
-    if (mode === "alliteration") { const lk = allitKey(qRaw); return Boolean(lk && allitKey(cleanTitle(x.nom)) === lk); }
-    return re.test(norm(cleanTitle(x.nom))) || re.test(norm(x.accroche));
-  });
-  if (qRaw && (mode === "rime" || mode === "assonance")) {
-    filtered.sort((a, b) => phonScore(b.nom, qRaw, mode) - phonScore(a.nom, qRaw, mode) || a.nom.localeCompare(b.nom, "fr"));
-  }
-  countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-  renderBatch(true);
-}
+      container.querySelectorAll("button[data-act]").forEach((btn) => {{
+        const item = slice[Number(btn.dataset.i)];
+        const act = btn.dataset.act;
+        const key = `${{item.type}}::${{item.nom}}`;
+        btn.onclick = async () => {{
+          if (act === "copy") {{
+            await navigator.clipboard?.writeText(`${{item.nom}} — ${{item.accroche}}`);
+            toast("Fiche copiée");
+          }} else if (act === "punch") {{
+            await navigator.clipboard?.writeText(`[${{item.type}}] ${{item.nom}} (${{item.source || "Archive"}}) : ${{item.accroche}}`);
+            toast("Format punchline copié");
+          }} else if (act === "save") {{
+            if (state.saved.has(key)) state.saved.delete(key); else state.saved.add(key);
+            localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
+            render();
+          }} else if (act === "duel") {{
+            const exists = state.duel.findIndex((d) => `${{d.type}}::${{d.nom}}` === key);
+            if (exists >= 0) state.duel.splice(exists, 1);
+            else state.duel = [...state.duel.slice(-1), item];
+            renderDuelBar();
+            render();
+          }}
+        }};
+      }});
+    }}
 
-qEl.addEventListener("input", applyFilters);
-srcEl.addEventListener("change", applyFilters);
-moreEl.addEventListener("click", () => renderBatch(false));
+    $("q").addEventListener("input", (e) => {{ state.q = e.target.value; state.limit = 60; render(); }});
+    $("q").addEventListener("change", (e) => {{
+      const v = e.target.value.trim();
+      if (v) {{
+        state.history = [v, ...state.history.filter((x) => x !== v)].slice(0, 12);
+        localStorage.setItem(STORAGE_HIST, JSON.stringify(state.history));
+        renderHistory();
+      }}
+    }});
+    $("clearQ").onclick = () => {{ $("q").value = ""; state.q = ""; state.limit = 60; render(); }};
+    $("searchMode").onchange = (e) => {{ state.mode = e.target.value; render(); }};
+    $("src").onchange = (e) => {{ state.src = e.target.value; state.limit = 60; render(); }};
 
-document.querySelectorAll(".type-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentType = btn.dataset.type;
-    
-document.querySelectorAll(".lex-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".lex-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentLex = btn.dataset.lex || "";
-    applyFilters();
-  });
-});
+    document.querySelectorAll("#lexRow .btn").forEach((b) => {{
+      b.onclick = () => {{
+        document.querySelectorAll("#lexRow .btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.lex = b.dataset.lex || "";
+        state.limit = 60;
+        render();
+      }};
+    }});
 
-applyFilters();
-  });
-});
+    document.querySelectorAll("#typeRow .btn").forEach((b) => {{
+      b.onclick = () => {{
+        document.querySelectorAll("#typeRow .btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.type = b.dataset.type || "";
+        state.limit = 60;
+        render();
+      }};
+    }});
 
-randEl.addEventListener("click", () => {
-  const pool = filtered.length ? filtered : DATA;
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  filtered = [pick];
-  countEl.textContent = "Tirage au hasard";
-  renderBatch(true);
-});
+    $("rand").onclick = () => {{
+      const pool = getFiltered();
+      if (!pool.length) return toast("Aucune fiche à tirer");
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      $("dlgTitle").textContent = "Tirage aléatoire";
+      $("dlgBody").innerHTML = `<article class="card"><div class="card-top"><h2 class="title">${{esc(pick.nom)}}</h2><span class="badge ${{esc(pick.type)}}">${{esc(pick.type)}}</span></div><div class="source">${{esc(pick.source)}}</div><p class="accroche">${{esc(pick.accroche)}}</p></article>`;
+      $("dlg").showModal();
+    }};
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-}
+    $("openDuel").onclick = () => {{
+      $("dlgTitle").textContent = "Comparaison côte à côte";
+      $("dlgBody").innerHTML = state.duel.map((d) => `<article class="card"><div class="card-top"><h2 class="title">${{esc(d.nom)}}</h2><span class="badge ${{esc(d.type)}}">${{esc(d.type)}}</span></div><div class="source">${{esc(d.source)}}</div><p class="accroche">${{esc(d.accroche)}}</p></article>`).join("");
+      $("dlg").showModal();
+    }};
 
-applyFilters();
+    $("clearDuel").onclick = () => {{ state.duel = []; renderDuelBar(); render(); }};
 
-function normWord(t){return (t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
-function matchExactWord(text,q){const k=normWord(q).trim();if(!k)return true;const esc=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp(`(^|[^a-z0-9])${esc}(?=$|[^a-z0-9])`,"i").test(normWord(text));}
-function highlightExactWord(text,q){const k=normWord(q).trim();if(!k||!text)return text;const esc=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return String(text).replace(new RegExp(`(^|[^a-z0-9])(${esc})(?=$|[^a-z0-9])`,"gi"),(m,pre,w)=>`${pre}<mark>${w}</mark>`);}
+    $("openSaved").onclick = () => {{
+      const items = DATA.filter((x) => state.saved.has(`${{x.type}}::${{x.nom}}`));
+      $("dlgTitle").textContent = `Fiches épinglées (${{items.length}})`;
+      $("dlgBody").innerHTML = items.length
+        ? items.map((d) => `<article class="card"><div class="card-top"><h2 class="title">${{esc(d.nom)}}</h2><span class="badge ${{esc(d.type)}}">${{esc(d.type)}}</span></div><div class="source">${{esc(d.source)}}</div><p class="accroche">${{esc(d.accroche)}}</p></article>`).join("")
+        : `<p class="accroche">Aucune fiche épinglée pour l'instant.</p>`;
+      $("dlg").showModal();
+    }};
 
-</script>
-<script>(function () {
-  const SILO_URLS = { REEL: "./reel.json", MYTHES: "./mythes.json", FICTION: "./fiction.json" };
-  const SILO_CACHE = {};
-  async function loadSiloFile(type) {
-    if (SILO_CACHE[type]) return SILO_CACHE[type];
-    const r = await fetch(SILO_URLS[type]);
-    const arr = await r.json();
-    SILO_CACHE[type] = arr.map(x => ({
-      nom: cleanTitle(x.nom) || "",
-      accroche: x.accroche || "",
-      type: type,
-      source: x.source || type.toLowerCase()
-    }));
-    return SILO_CACHE[type];
-  }
-  const origApply = typeof applyFilters === "function" ? applyFilters : null;
-  if (origApply) {
-    window.applyFilters = async function () {
-      const active = document.querySelector(".type-btn.active");
-      const t = active ? (active.dataset.type || "") : "";
-      if (t === "RIME" && typeof ensureRimesPool === "function") {
-        const pool = await ensureRimesPool();
-        const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
-        window.filtered = q ? pool.filter(x => (cleanTitle(x.nom) + " " + x.accroche).toLowerCase().includes(q)) : pool.slice();
-        if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-        if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
-        return;
-      }
-      if (SILO_URLS[t]) {
-        const pool = await loadSiloFile(t);
-        const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
-        const src = document.getElementById("src")?.value || "";
-        window.filtered = pool.filter(x => (!q || (cleanTitle(x.nom) + " " + x.accroche).toLowerCase().includes(q)) && (!src || x.source === src));
-        if (typeof countEl !== "undefined") countEl.textContent = filtered.length + " fiche" + (filtered.length > 1 ? "s" : "");
-        if (typeof filtered !== "undefined") filtered = window.filtered; if (typeof renderBatch === "function") renderBatch(true);
-        return;
-      }
-      return origApply();
-    };
-    document.querySelectorAll(".type-btn").forEach(btn => {
-      btn.addEventListener("click", () => { setTimeout(() => window.applyFilters(), 0); });
-    });
-  }
-})();</script>
+    $("closeDlg").onclick = () => $("dlg").close();
+
+    if ("serviceWorker" in navigator) {{
+      navigator.serviceWorker.register("sw.js").catch(() => {{}});
+    }}
+
+    populateSources();
+    renderHistory();
+    renderDuelBar();
+    render();
+  </script>
 </body>
 </html>
 """
 
-html = html.replace("__JSON_PAYLOAD__", json_str)
-with open(OUT_HTML, "w", encoding="utf-8") as f:
-    f.write(html)
-with open(OUT_MANIFEST, "w", encoding="utf-8") as f:
-    json.dump(manifest, f, ensure_ascii=False, indent=2)
-with open(OUT_SW, "w", encoding="utf-8") as f:
-    f.write(sw_js)
+out_html = DIST / "index.html"
+out_html.write_text(html, encoding="utf-8")
 
-size_mb = os.path.getsize(OUT_HTML) / (1024 * 1024)
-print(f"OK : {len(payload)} fiches | index.html={size_mb:.2f} Mo + manifest + sw.js")
+ver = hashlib.sha256((data_json + html).encode("utf-8")).hexdigest()[:10]
+sw_code = f"""const CACHE_NAME = "puits-anecdotes-{ver}";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./reel.json",
+  "./mythes.json",
+  "./fiction.json",
+  "./rimes.json"
+];
 
-import shutil
-for _f in ["index.html", "reel.json", "mythes.json", "fiction.json", "rimes.json", "manifest.webmanifest", "sw.js"]:
-    _src = Path("dist") / _f
-    if _src.exists():
-        shutil.copy2(_src, Path(_f))
+self.addEventListener("install", (event) => {{
+  event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {{}}));
+  self.skipWaiting();
+}});
+
+self.addEventListener("activate", (event) => {{
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+  );
+  self.clients.claim();
+}});
+
+self.addEventListener("fetch", (event) => {{
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {{
+      const net = fetch(event.request).then((res) => {{
+        if (res && res.ok) {{
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {{}});
+        }}
+        return res;
+      }}).catch(() => cached);
+      return cached || net;
+    }})
+  );
+}});
+"""
+(DIST / "sw.js").write_text(sw_code, encoding="utf-8")
+
+manifest = {
+    "name": "Puits d'Anecdotes",
+    "short_name": "Puits",
+    "start_url": "./",
+    "display": "standalone",
+    "background_color": "#0b0b10",
+    "theme_color": "#0b0b10",
+}
+(DIST / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+for f in ["index.html", "reel.json", "mythes.json", "fiction.json", "rimes.json", "manifest.webmanifest", "sw.js"]:
+    src = DIST / f
+    if src.exists():
+        shutil.copy2(src, ROOT / f)
+
+print(f"OK : {len(merged)} fiches fusionnées | version SW={ver} | dist/ -> racine synchronisé")
