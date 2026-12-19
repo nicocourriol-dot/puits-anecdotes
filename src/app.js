@@ -571,3 +571,44 @@ document.addEventListener("click", (e) => {
     renderView();
   }
 });
+
+if (!localStorage.getItem("atelier_noir_ritual_v1")) {
+  const steps = [
+    { tag: "I · SCEAUX", title: "Chaque son grave son propre sceau", text: "Même finale phonétique, même symbole SVG. Les rimes rares portent un liseré or." },
+    { tag: "II · DOSSIERS", title: "Six axes du Cabinet Noir", text: "Trahisons, milieu, occulte, empires, créatures ou enfers : chaque pièce porte son tampon." },
+    { tag: "III · SCÈNE", title: "Écris face aux arcs de rime", text: "Compte tes syllabes, relie tes rimes en direct et exporte tes punchlines en PNG." },
+  ];
+  let idx = 0;
+  const ov = document.createElement("div");
+  ov.className = "ritual-overlay";
+  const renderStep = () => {
+    const st = steps[idx];
+    ov.innerHTML = `
+      <div class="ritual-box">
+        <div class="meta-line" style="color:var(--gold);">${st.tag}</div>
+        ${renderSigilSVG(st.tag, 52, true)}
+        <h2 style="margin:0;font-family:var(--serif);font-size:26px;">${st.title}</h2>
+        <p class="sub" style="line-height:1.55;">${st.text}</p>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:6px;">
+          <button class="btn-filter" id="ritualSkip" type="button">Passer</button>
+          <button class="btn-primary" id="ritualNext" type="button">${idx < steps.length - 1 ? "Suivant" : "Entrer"}</button>
+        </div>
+      </div>
+    `;
+    ov.querySelector("#ritualSkip").onclick = () => {
+      localStorage.setItem("atelier_noir_ritual_v1", "1");
+      ov.remove();
+    };
+    ov.querySelector("#ritualNext").onclick = () => {
+      if (idx < steps.length - 1) {
+        idx += 1;
+        renderStep();
+      } else {
+        localStorage.setItem("atelier_noir_ritual_v1", "1");
+        ov.remove();
+      }
+    };
+  };
+  renderStep();
+  document.body.appendChild(ov);
+}

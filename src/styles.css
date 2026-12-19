@@ -390,3 +390,24 @@ body.sobre .grain-overlay, body.sobre::after { display: none; }
   color: var(--axe-color, var(--muted));
   transform: rotate(-2deg);
 }
+
+.ritual-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(8, 8, 10, 0.96);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  text-align: center;
+}
+.ritual-box {
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px 22px;
+  display: grid;
+  gap: 14px;
+}
