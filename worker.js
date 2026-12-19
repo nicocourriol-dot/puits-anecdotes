@@ -1,3 +1,5 @@
+let ASSOS = {};
+let ALLIS = {};
 let INDEX = [];
 let RIMES = {};
 let SEARCH = {};
@@ -27,13 +29,17 @@ async function loadShard(shardId, base) {
 self.onmessage = async (e) => {
   const { type, payload, base } = e.data;
   if (type === "init") {
-    const [idxRes, rimesRes, searchRes] = await Promise.all([
+    const [idxRes, rimesRes, assoRes, alliRes, searchRes] = await Promise.all([
       fetch(`${base}/index.json`),
       fetch(`${base}/rimes.json`),
+      fetch(`${base}/assonance.json`),
+      fetch(`${base}/alliteration.json`),
       fetch(`${base}/search.json`),
     ]);
     INDEX = await idxRes.json();
     RIMES = await rimesRes.json();
+    ASSOS = await assoRes.json();
+    ALLIS = await alliRes.json();
     SEARCH = await searchRes.json();
     self.postMessage({ type: "ready", total: INDEX.length });
     return;
@@ -45,10 +51,25 @@ self.onmessage = async (e) => {
     const rimeKey = guessRimeKey(nq);
 
     let candidates = INDEX;
+    let skipTextFilter = false;
     if (mode === "rimes" && rimeKey) {
       const matchingKeys = Object.keys(RIMES).filter((k) => k.includes(rimeKey) || rimeKey.includes(k));
       const ids = new Set(matchingKeys.flatMap((k) => RIMES[k] || []));
       candidates = INDEX.filter((row) => ids.has(row[0]));
+      skipTextFilter = true;
+    } else if (mode === "assonance" && rimeKey) {
+      const vowels = rimeKey.replace(/[^aeiouyɑɛɔøə̃]/g, "");
+      const target = vowels.slice(-2) || vowels.slice(-1);
+      const keys = Object.keys(ASSOS).filter((k) => target && (k.includes(target) || target.includes(k)));
+      const ids = new Set(keys.flatMap((k) => ASSOS[k] || []));
+      candidates = INDEX.filter((row) => ids.has(row[0]));
+      skipTextFilter = true;
+    } else if (mode === "alliteration" && nq) {
+      const atk = nq[0];
+      const keys = Object.keys(ALLIS).filter((k) => k === atk || k.startsWith(atk));
+      const ids = new Set(keys.flatMap((k) => ALLIS[k] || []));
+      candidates = INDEX.filter((row) => ids.has(row[0]));
+      skipTextFilter = true;
     }
 
     const filtered = [];
@@ -56,7 +77,7 @@ self.onmessage = async (e) => {
       const [id, titre, rowAxe, cleRime, syll, punch, shardId] = row;
       if (axe && rowAxe !== axe) continue;
       if (maxSyll && syll > maxSyll) continue;
-      if (nq && mode !== "rimes") {
+      if (nq && !skipTextFilter) {
         const hay = SEARCH[id] || normalize(titre);
         if (!hay.includes(nq)) continue;
       }

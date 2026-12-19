@@ -88,9 +88,27 @@ function renderView() {
         <div class="meta-line" id="verseStats" style="margin-top:8px;"></div>
       `;
       const ed = $("verseEditor");
+      const preview = document.createElement("div");
+      preview.className = "verse-wrap";
+      preview.style.marginTop = "12px";
+      ed.insertAdjacentElement("afterend", preview);
+      const countSyll = (line) => {
+        const clean = line.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+        const groups = clean.match(/[aeiouy]+/g);
+        return groups ? Math.max(1, groups.length) : 0;
+      };
       const updateStats = () => {
-        const lines = ed.value.split("\n").filter((l) => l.trim());
-        $("verseStats").textContent = `${lines.length} vers · ${ed.value.trim().split(/\s+/).filter(Boolean).length} mots`;
+        const rawLines = ed.value.split("\n");
+        const nonEmpty = rawLines.filter((l) => l.trim());
+        const totalSyl = nonEmpty.reduce((acc, l) => acc + countSyll(l), 0);
+        $("verseStats").textContent = `${nonEmpty.length} vers · ${totalSyl} syll · ${ed.value.trim().split(/\s+/).filter(Boolean).length} mots`;
+        preview.innerHTML = nonEmpty.map((l) => {
+          const words = l.trim().split(/\s+/);
+          const last = words.pop() || "";
+          const head = words.join(" ");
+          const syl = countSyll(l);
+          return `<div class="verse-row"><div class="verse-text">${head ? head + " " : ""}<span class="verse-end">${last}</span></div><div class="verse-syl">${syl} syl</div></div>`;
+        }).join("");
       };
       updateStats();
       ed.addEventListener("input", () => {
