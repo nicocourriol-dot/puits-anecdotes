@@ -1,3 +1,4 @@
+import re
 import hashlib
 import json
 import shutil
@@ -62,7 +63,7 @@ for typ, p in silo_files.items():
     if src.exists() and src.resolve() != dst.resolve():
         shutil.copy2(src, dst)
 
-data_json = json.dumps(merged, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+data_json = re.sub(r"</(script)", r"<\\/\1", json.dumps(merged, ensure_ascii=False, separators=(",", ":")), flags=re.I)
 
 html = f"""<!doctype html>
 <html lang="fr">
