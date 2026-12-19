@@ -127,12 +127,12 @@ function renderView() {
 
       let sceneIdx = 0;
       const countSyll = (line) => {
-        const clean = line.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+        const clean = line.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         const groups = clean.match(/[aeiouy]+/g);
         return groups ? Math.max(1, groups.length) : 0;
       };
       const endKey = (line) => {
-        const last = (line.trim().split(/\s+/).pop() || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z]/g, "");
+        const last = (line.trim().split(/\s+/).pop() || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
         const m = last.match(/[aeiouy]+[^aeiouy]*$/);
         return m ? m[0] : last.slice(-2);
       };

@@ -6,7 +6,7 @@ let SEARCH = {};
 const SHARD_CACHE = new Map();
 
 function normalize(s) {
-  return (s || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").trim();
+  return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 }
 
 function guessRimeKey(query) {
@@ -44,6 +44,9 @@ self.onmessage = async (e) => {
     SEARCH = await searchRes.json();
     self.postMessage({ type: "ready", total: INDEX.length });
     return;
+    } catch (err) {
+      self.postMessage({ type: "worker_error", message: String((err && err.message) || err) });
+    }
   }
 
   if (type === "query") {
