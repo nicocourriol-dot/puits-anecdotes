@@ -102,6 +102,6 @@ self.onmessage = async (e) => {
       return card || { id: x.id, titre: x.titre, axe: x.axe, cle_rime: x.cleRime, syllabes: x.syll, score_punch: x.punch, resume: "" };
     }).filter(Boolean);
 
-    self.postMessage({ type: "results", items, totalMatches: filtered.length, rimeKey });
+    self.postMessage({ type: "results", target: e.data.target || "search", items, totalMatches: filtered.length, rimeKey });
   }
 };

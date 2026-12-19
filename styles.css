@@ -349,3 +349,25 @@ body::after {
 .wave-bars { display: flex; align-items: flex-end; gap: 4px; height: 34px; margin: 10px 0; }
 .wave-bars i { flex: 1; border-radius: 2px 2px 0 0; background: var(--crimson); opacity: 0.85; }
 .topbar.compact .brand { font-size: 20px; }
+
+.sug-drawer {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.sug-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.sug-chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 14px;
+}
+.verse-row.active { border-color: var(--crimson); }

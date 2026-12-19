@@ -17,6 +17,8 @@ const state = {
   totalCards: 0,
   carnetIds: new Set(),
   duel: [],
+  sugTarget: "atelier",
+  sugItems: [],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -38,17 +40,18 @@ function updateFilterUI() {
   $("clearFilters").hidden = parts.length === 0;
 }
 
-function triggerQuery() {
+function triggerQuery(target = "search", overrideQ = null) {
   worker.postMessage({
     type: "query",
+    target,
     base: DATA_BASE,
     payload: {
-      q: state.q,
-      mode: state.mode,
-      axe: state.axe,
-      typeFilter: state.typeFilter,
-      maxSyll: state.maxSyll,
-      sort: state.sort,
+      q: overrideQ ?? state.q,
+      mode: target === "atelier" ? "rimes" : state.mode,
+      axe: target === "atelier" ? "" : state.axe,
+      typeFilter: target === "atelier" ? "" : state.typeFilter,
+      maxSyll: target === "atelier" ? 0 : state.maxSyll,
+      sort: target === "atelier" ? "rare" : state.sort,
     },
   });
 }
@@ -116,6 +119,12 @@ function renderView() {
       sceneBox.hidden = true;
       stage.insertAdjacentElement("afterend", sceneBox);
 
+      const drawer = document.createElement("section");
+      drawer.className = "sug-drawer";
+      drawer.innerHTML = `<div class="meta-line" id="sugTitle">Suggestions de rimes (touche un vers)</div><div class="sug-list" id="sugList"></div>`;
+      sceneBox.insertAdjacentElement("afterend", drawer);
+      state.activeLine = 0;
+
       let sceneIdx = 0;
       const countSyll = (line) => {
         const clean = line.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
@@ -149,7 +158,7 @@ function renderView() {
           const head = words.join(" ");
           const k = keys[i];
           const col = k ? sigilColor(k) : "var(--crimson)";
-          return `<div class="verse-row"><div class="verse-text">${head ? head + " " : ""}<span class="verse-end" style="color:${col}">${last}</span></div><div class="verse-syl">${countSyll(l)} syl</div></div>`;
+          const activeCls = state.activeLine === i ? " active" : ""; return `<div class="verse-row${activeCls}" data-line="${i}"><div class="verse-text">${head ? head + " " : ""}<span class="verse-end" style="color:${col}">${last}</span></div><div class="verse-syl">${countSyll(l)} syl</div></div>`;
         }).join("");
 
         const rowH = 54;
@@ -171,6 +180,16 @@ function renderView() {
         }
         arcsSvg.innerHTML = paths;
 
+        preview.querySelectorAll("[data-line]").forEach((row) => {
+          row.onclick = () => {
+            const idx = Number(row.dataset.line);
+            state.activeLine = idx;
+            const lastWord = (nonEmpty[idx] || "").trim().split(/\s+/).pop() || "";
+            $("sugTitle").textContent = `Rimes sur « ${lastWord} »`;
+            triggerQuery("atelier", lastWord);
+            updateStats();
+          };
+        });
         if (!sceneBox.hidden && nonEmpty.length) {
           sceneIdx = sceneIdx % nonEmpty.length;
           sceneBox.textContent = nonEmpty[sceneIdx];
@@ -404,6 +423,26 @@ worker.onmessage = (e) => {
     state.totalCards = e.data.total;
     triggerQuery();
   } else if (e.data.type === "results") {
+    if (e.data.target === "atelier") {
+      state.sugItems = e.data.items.slice(0, 12);
+      const box = $("sugList");
+      if (box) {
+        box.innerHTML = state.sugItems.map((it) => `<button class="sug-chip" type="button" data-ins="${it.titre.replace(/"/g, "&quot;")}">${it.titre} <span class="rime-mark">-${it.cle_rime || ""}</span></button>`).join("") || `<span class="sub">Aucune rime trouvée.</span>`;
+        box.querySelectorAll("[data-ins]").forEach((b) => {
+          b.onclick = () => {
+            const ed = $("verseEditor");
+            if (!ed) return;
+            const lines = ed.value.split("\n");
+            const idx = state.activeLine ?? Math.max(0, lines.length - 1);
+            lines[idx] = `${lines[idx] || ""} ${b.dataset.ins}`.trim();
+            ed.value = lines.join("\n");
+            ed.dispatchEvent(new Event("input"));
+            toast(`Inséré : ${b.dataset.ins}`);
+          };
+        });
+      }
+      return;
+    }
     state.items = e.data.items;
     state.totalMatches = e.data.totalMatches;
     const pill = $("rimePill");
