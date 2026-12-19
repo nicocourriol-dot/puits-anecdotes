@@ -106,5 +106,16 @@ window.addEventListener("error", function(e){ var el=document.getElementById("bu
 window.addEventListener("unhandledrejection", function(e){ var el=document.getElementById("buildInfo"); if(el) el.textContent="PROMISE ERR: "+(e.reason&&e.reason.message||e.reason); });
 </script>
 <script type="module" src="./app.js"></script>
+
+<aside id="settingsSheet" class="sheet" hidden aria-label="Réglages">
+  <div class="sheet-panel">
+    <div class="sheet-head"><strong>Réglages</strong><button type="button" id="closeSettings">Fermer</button></div>
+    <label><input type="checkbox" id="optPaper"> Papier</label>
+    <label><input type="checkbox" id="optSobriety"> Sobre</label>
+    <label><input type="checkbox" id="optSound"> Son</label>
+    <details><summary>À propos</summary><p id="aboutMeta">atelier-noir-v14</p></details>
+  </div>
+</aside>
+
 </body>
 </html>
