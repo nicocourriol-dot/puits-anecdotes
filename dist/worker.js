@@ -1,4 +1,17 @@
 
+/* v25-asso-alli-audit */
+function __assoKey(q, rimeKey) {
+  const raw = (rimeKey || q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  if (!raw) return "";
+  const m = raw.match(/[513@eoiuyEOWø]/g);
+  return m ? m[m.length - 1] : raw.slice(-1);
+}
+function __alliKey(q) {
+  const s = (q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const m = s.match(/[a-z]/);
+  return m ? m[0] : "";
+}
+
 /* v22-worker-phon */
 function __phonKey(q) {
   let s = (q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
@@ -89,20 +102,21 @@ self.onmessage = async (e) => {
         const ids = new Set(exact.length ? exact : Object.keys(RIMES).filter((k) => k.endsWith(rimeKey)).flatMap((k) => RIMES[k] || []));
         candidates = INDEX.filter((row) => ids.has(Array.isArray(row) ? row[0] : row.id));
         skipTextFilter = true;
-      } else if (mode === "assonance") { const pk = __phonKey(q); const v = pk.slice(-1); filtered = filtered.filter((x) => x.voy_fin && x.voy_fin === v);
-      const vowels = rimeKey.replace(/[^aeiouyɑɛɔøə̃]/g, "");
-      const target = vowels.slice(-2) || vowels.slice(-1);
-      const keys = Object.keys(ASSOS).filter((k) => target && (k.includes(target) || target.includes(k)));
-      const ids = new Set(keys.flatMap((k) => ASSOS[k] || []));
-      candidates = INDEX.filter((row) => ids.has(row[0]));
-      skipTextFilter = true;
-    } else if (mode === "alliteration" && nq) {
-      const atk = nq[0];
-      const keys = Object.keys(ALLIS).filter((k) => k === atk || k.startsWith(atk));
-      const ids = new Set(keys.flatMap((k) => ALLIS[k] || []));
-      candidates = INDEX.filter((row) => ids.has(row[0]));
-      skipTextFilter = true;
-    }
+      } else if (mode === "assonance" && (nq || rimeKey)) {
+        const ak = __assoKey(nq, rimeKey);
+        const exact = Array.isArray(ASSOS[ak]) ? ASSOS[ak] : [];
+        const keys = exact.length ? [ak] : Object.keys(ASSOS).filter((k) => ak && k.includes(ak));
+        const ids = new Set(exact.length ? exact : keys.flatMap((k) => ASSOS[k] || []));
+        candidates = INDEX.filter((row) => ids.has(Array.isArray(row) ? row[0] : row.id));
+        skipTextFilter = true;
+      } else if (mode === "alliteration" && nq) {
+        const atk = __alliKey(nq);
+        const exact = atk && Array.isArray(ALLIS[atk]) ? ALLIS[atk] : [];
+        const keys = exact.length ? [atk] : Object.keys(ALLIS).filter((k) => atk && (k === atk || k.startsWith(atk)));
+        const ids = new Set(exact.length ? exact : keys.flatMap((k) => ALLIS[k] || []));
+        candidates = INDEX.filter((row) => ids.has(Array.isArray(row) ? row[0] : row.id));
+        skipTextFilter = true;
+      }
 
     const filtered = [];
     for (const row of candidates) {
