@@ -180,7 +180,7 @@ self.onmessage = async (e) => {
           const mLen = typeof __suffixMatchLen === "function"
             ? __suffixMatchLen(__lastWordNorm(titre), targetWord, maxN)
             : 0;
-          if (mLen >= 1) scored.push({ row, mLen });
+          if (mLen >= 2) scored.push({ row, mLen });
         }
         scored.sort((a, b) => {
           const idA = a.row[0], idB = b.row[0];
@@ -225,7 +225,7 @@ self.onmessage = async (e) => {
         : 0;
       const __lang = (__LANG_MAP && __LANG_MAP[id]) || "fr";
       const __rhymeEn = (__lang === "en" || __lang === "other" || (__OL_SET && __OL_SET.has(id))) ? 1 : 0;
-      if (mode === "rimes" && nq && __rhymeScore < 1) continue;
+      if (mode === "rimes" && nq && __rhymeScore < 2) continue;
       filtered.push({ id, titre, axe: rowAxe, cleRime, syll, punch, shardId, __rhymeScore, __rhymeEn });
     }
 
@@ -251,7 +251,12 @@ self.onmessage = async (e) => {
     const items = top.map((x) => {
       const card = SHARD_CACHE.get(x.shardId)?.get(x.id);
       if (typeFilter && card?.type !== typeFilter) return null;
-      return card || { id: x.id, titre: x.titre, axe: x.axe, cle_rime: x.cleRime, syllabes: x.syll, score_punch: x.punch, resume: "" };
+      const baseCard = card || { id: x.id, titre: x.titre, axe: x.axe, cle_rime: x.cleRime, syllabes: x.syll, score_punch: x.punch, resume: "" };
+      if (mode === "rimes" && nq && x.__rhymeScore >= 2 && typeof __lastWordNorm === "function") {
+        const w = __lastWordNorm(x.titre);
+        return { ...baseCard, cle_rime: w.slice(-x.__rhymeScore) };
+      }
+      return baseCard;
     }).filter(Boolean);
 
     const __debugMeta = { langCount: Object.keys(__LANG_MAP || {}).length, olCount: __OL_SET ? __OL_SET.size : -1, mode, sort, base: base || "" }; self.postMessage({ type: "results", target: e.data.target || "search", items, totalMatches: filtered.length, rimeKey, debugMeta: __debugMeta });
