@@ -1090,3 +1090,90 @@ document.addEventListener("click", async (e) => {
     return t.includes(q) || norm(item.resume_court || "").includes(q);
   };
 })();
+
+
+// === v44: Navigation catégories SVG & fiabilisation tactile iOS ===
+(function initV44UI() {
+  const AXE_CATALOG = [
+    { key: "trahisons", tag: "INSTRUIT", name: "Trahisons & Procès", sub: "Rois, complots, affaires, parjures", color: "#E0405A", svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3v18M5 7h14M6 7l-3 6h6l-3-6zm12 0l-3 6h6l-3-6z"/></svg>' },
+    { key: "milieu", tag: "RECHERCHÉ", name: "Milieu & Hors-la-loi", sub: "Bandits, casseurs, bas-fonds", color: "#F0A030", svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="10" r="6"/><path d="M9 16v3h6v-3M10 10h.01M14 10h.01"/></svg>' },
+    { key: "occulte", tag: "INTERDIT", name: "Pactes & Occulte", sub: "Grimoires, sociétés secrètes, rituels", color: "#C04DFF", svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3L2 20h20L12 3z"/><circle cx="12" cy="14" r="2.5"/></svg>' },
+    { key: "empires", tag: "CAMPAGNE", name: "Empires & Guerre", sub: "Conquêtes, sièges, stratèges", color: "#7FA3D9", svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4"/></svg>' },
+    { key: "creatures", tag: "BESTIAIRE", name: "Créatures & Totems", sub: "Monstres, bêtes mythiques, chimères", color: "#3ECF8E", svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M6 19c2-6 4-10 12-14-1 5-3 9-7 14M10 19c2-4 5-7 10-9"/></svg>' },
+    { key: "enfers", tag: "ABÎME", name: "Dieux & Enfers", sub: "Divinités sombres, malédictions, au-delà", color: "#4F6BFF", svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 2c2 4 6 6 6 11a6 6 0 1 1-12 0c0-3 2-5 3-7 0 2 1 3 3 3 0-3 0-5 0-7z"/></svg>' },
+  ];
+
+  function selectAxeNoir(key) {
+    state.axeNoir = key || "";
+    document.querySelectorAll("#axeStrip .axe-pill-card").forEach((b) => {
+      b.classList.toggle("active", (b.dataset.axeKey || "") === state.axeNoir);
+    });
+    const found = AXE_CATALOG.find((x) => x.key === state.axeNoir);
+    const sum = document.getElementById("filterSummary");
+    if (sum) sum.textContent = found ? found.name : "Tous axes";
+    const clr = document.getElementById("clearFilters");
+    if (clr) clr.hidden = !state.axeNoir && !state.axe && !state.typeFilter && !state.maxSyll;
+    triggerQuery();
+  }
+
+  document.getElementById("axeStrip")?.addEventListener("click", (e) => {
+    const btn = e.target?.closest?.(".axe-pill-card");
+    if (!btn) return;
+    selectAxeNoir(btn.dataset.axeKey || "");
+  });
+
+  // Fiabilisation de la feuille Filtres sur Safari iOS
+  const openBtn = document.getElementById("openFilters");
+  const closeBtn = document.getElementById("closeFilters");
+  const sheet = document.getElementById("filterSheet");
+  if (openBtn && sheet) {
+    openBtn.onclick = () => {
+      try {
+        if (typeof sheet.showModal === "function" && !sheet.open) sheet.showModal();
+        else sheet.setAttribute("open", "");
+      } catch (_) {
+        sheet.setAttribute("open", "");
+      }
+    };
+  }
+  if (closeBtn && sheet) {
+    closeBtn.onclick = () => {
+      try { if (typeof sheet.close === "function") sheet.close(); } catch (_) {}
+      sheet.removeAttribute("open");
+    };
+  }
+  document.getElementById("clearFilters")?.addEventListener("click", () => {
+    selectAxeNoir("");
+  });
+
+  // Injecter les 6 grandes cartes d'axes dans l'onglet Explorer
+  const view = document.getElementById("view");
+  if (view) {
+    const obs = new MutationObserver(() => {
+      if (state.tab !== "explore" || view.querySelector(".axe-grid-full")) return;
+      const box = document.createElement("section");
+      box.className = "axe-grid-full";
+      box.innerHTML = AXE_CATALOG.map((a) => `
+        <button type="button" class="axe-big-card" data-jump-axe="${a.key}" style="--axe-c:${a.color}">
+          <span class="axe-thumb">${a.svg}</span>
+          <span class="axe-big-meta">
+            <span class="axe-pill-tag" style="color:${a.color}">${a.tag}</span>
+            <h3 class="axe-big-title">${a.name}</h3>
+            <p class="axe-big-sub">${a.sub}</p>
+          </span>
+          <span class="axe-chev">›</span>
+        </button>
+      `).join("");
+      box.addEventListener("click", (e) => {
+        const card = e.target?.closest?.("[data-jump-axe]");
+        if (!card) return;
+        state.tab = "search";
+        document.querySelectorAll(".dock .tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "search"));
+        selectAxeNoir(card.dataset.jumpAxe || "");
+        renderView();
+      });
+      view.prepend(box);
+    });
+    obs.observe(view, { childList: true });
+  }
+})();
