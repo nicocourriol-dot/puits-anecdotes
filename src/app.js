@@ -417,8 +417,12 @@ document.querySelectorAll(".tab").forEach((btn) => {
 $("openFilters").onclick = () => {
   const dlg = $("filterSheet");
   if (!dlg) return;
-  if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
-  else dlg.setAttribute("open", "");
+  try {
+    if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+    else dlg.setAttribute("open", "");
+  } catch (_) {
+    dlg.setAttribute("open", "");
+  }
 };
 $("closeFilters").onclick = () => $("filterSheet").close();
 $("applyFilters").onclick = () => {

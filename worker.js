@@ -125,7 +125,9 @@ function __suffixMatchLen(word, target, maxLen) {
 }
 
 
+const __AXE_KEYS = new Set(["trahisons","milieu","occulte","empires","creatures","enfers"]);
 function __mapAxeNoir(axe = "") {
+  if (__AXE_KEYS.has(axe)) return axe;
   const k = String(axe).toLowerCase();
   if (k.includes("trah") || k.includes("proces") || k.includes("hist")) return "trahisons";
   if (k.includes("milieu") || k.includes("crime") || k.includes("loi")) return "milieu";
@@ -223,6 +225,7 @@ self.onmessage = async (e) => {
         : 0;
       const __lang = (__LANG_MAP && __LANG_MAP[id]) || "fr";
       const __rhymeEn = (__lang === "en" || __lang === "other" || (__OL_SET && __OL_SET.has(id))) ? 1 : 0;
+      if (mode === "rimes" && nq && __rhymeScore < 1) continue;
       filtered.push({ id, titre, axe: rowAxe, cleRime, syll, punch, shardId, __rhymeScore, __rhymeEn });
     }
 
